@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mr. Al's Game Library — Play &amp; Learn English</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:linear-gradient(180deg,#0b1e3a,#123a6b 55%,#7c4a21);color:#fff7e6;min-height:100vh;overflow-x:hidden}
+.stars{position:fixed;inset:0;pointer-events:none}.stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffe9a8;animation:tw 2.4s infinite alternate}
+@keyframes tw{from{opacity:.25}to{opacity:1}}
+header{padding:44px 20px 6px;text-align:center;position:relative}
+h1{margin:0;font-size:clamp(32px,7vw,58px);text-shadow:0 4px 0 rgba(0,0,0,.35)}
+.sub{opacity:.9;font-size:clamp(15px,2.6vw,19px)}
+.hero{font-size:54px;animation:bob 2s ease-in-out infinite;display:inline-block}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.wrap{max-width:1020px;margin:0 auto;padding:18px;position:relative}
+h2{margin:30px 0 14px;font-size:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.card{background:#fff7e6;color:#233;border-radius:20px;padding:22px;box-shadow:0 14px 34px rgba(0,0,0,.4);transition:transform .18s,box-shadow .18s;cursor:pointer}
+.card:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 22px 44px rgba(0,0,0,.5)}
+.card .icon{font-size:46px}.card h3{margin:8px 0;font-size:23px}.card p{margin:0 0 16px;line-height:1.5}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}.tag{background:#ffe1a8;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:800}
+a.btn{display:inline-block;background:#e9a13b;color:#1c1200;font-weight:900;text-decoration:none;padding:13px 20px;border-radius:13px;font-size:17px}
+a.btn.alt{background:#2a9d8f;color:#fff}a.btn:active{transform:scale(.97)}
+footer{text-align:center;padding:30px;opacity:.8}
+@media (prefers-reduced-motion:reduce){.hero,.stars i{animation:none}.card{transition:none}}
+</style></head><body>
+<div class="stars" id="stars"></div>
+<header><div class="hero">🎮</div><h1>Mr. Al's Game Library</h1>
+<p class="sub">English games made for my students — explore, listen, answer, and level up!</p></header>
+<div class="wrap">
+<h2>▶ Ready to Play</h2><div class="grid">
+<div class="card" onclick="location.href='/play/talk-to-neighbor'"><div class="icon">🏠</div><h3>Talk to Neighbor</h3>
+<p>Explore the village, find every neighbor, listen carefully, and answer their questions.</p>
+<div class="tags"><span class="tag">🎧 Listening</span><span class="tag">40 questions</span><span class="tag">👥 Online co-op ×4</span><span class="tag">🏆 Leaderboard</span></div>
+<a class="btn" href="/play/talk-to-neighbor">▶ Play now</a></div>
+<div class="card" onclick="location.href='/play/dungeon-b5-week1-exam'"><div class="icon">⚔️</div><h3>Dungeon Door Quiz</h3>
+<p>The B5 Week 1 exam dungeon. Read carefully, choose the correct door, and escape the dungeon.</p>
+<div class="tags"><span class="tag">🚪 Door quiz</span><span class="tag">1412 IEP B5</span><span class="tag">🏆 Exam</span></div>
+<a class="btn" href="/play/dungeon-b5-week1-exam">▶ Play now</a></div>
+</div>
+<h2>🛠 Game Makers <small style="font-size:15px;opacity:.8">(for the teacher)</small></h2><div class="grid">
+<div class="card" onclick="location.href='/makers/talk-to-neighbor-maker'"><div class="icon">🏘️</div><h3>Talk to Neighbor Maker</h3>
+<p>Build listening quests: questions, studio voices, your own arena, one-file export.</p>
+<div class="tags"><span class="tag">🎙 Voice Studio</span><span class="tag">🧱 Arena Editor</span></div>
+<a class="btn alt" href="/makers/talk-to-neighbor-maker">Open maker</a></div>
+<div class="card" onclick="location.href='/makers/dungeon-quiz-maker'"><div class="icon">🏰</div><h3>Dungeon Quiz Maker</h3>
+<p>Build door-quiz games: questions, listening audio, battle rooms, and exam mode.</p>
+<div class="tags"><span class="tag">⚔️ Battle</span><span class="tag">📝 Exam mode</span></div>
+<a class="btn alt" href="/makers/dungeon-quiz-maker">Open maker</a></div>
+</div></div>
+<footer>Talk to Neighbor · Dungeon Door Quiz — made with ❤️ by Mr. Al</footer>
+<script>const s=document.getElementById('stars');for(let i=0;i<70;i++){const d=document.createElement('i');d.style.left=Math.random()*100+'%';d.style.top=Math.random()*70+'%';d.style.animationDelay=(Math.random()*2)+'s';s.appendChild(d)}</script>
+</body></html>
