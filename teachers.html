@@ -141,7 +141,7 @@ footer p{margin:0;color:var(--muted);font-weight:800}
         </li>
         <li>
           <span class="ic" style="background:#f1eafd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.2L21 9l-4.8 4.3L17.6 20 12 16.7 6.4 20l1.4-6.7L3 9l6.4-.8z" fill="#ffc800"/></svg></span>
-          <span><h3>more game types coming</h3><p>Reading, vocabulary, speaking, and grammar games are on the way for subscribers.</p></span>
+          <span><h3>template studio</h3><p>Six ready-made templates — Quiz, Match up, Unjumble free; Group sort, Gameshow quiz, and Balloon pop for subscribers.</p></span>
         </li>
       </ul>
     </div>
@@ -163,7 +163,7 @@ footer p{margin:0;color:var(--muted);font-weight:800}
         <input id="password" type="password" autocomplete="current-password" required minlength="6" placeholder="At least 6 characters">
         <button class="btn" type="submit" id="submit-btn">Sign in</button>
       </form>
-      <p class="fine" id="fine">Free account · open both game makers right away</p>
+      <p class="fine" id="fine">Free account · open the makers and 3 free templates right away</p>
     </div>
   </div>
 </main>
@@ -254,7 +254,7 @@ footer p{margin:0;color:var(--muted);font-weight:800}
     nameRow.style.display=m==='signup'?'block':'none';
     submitBtn.textContent=m==='signup'?'Create my account':'Sign in';
     document.getElementById('password').autocomplete=m==='signup'?'new-password':'current-password';
-    fine.textContent=m==='signup'?'Free account · open both game makers right away':'Welcome back, teacher!';
+    fine.textContent=m==='signup'?'Free account · open the makers and 3 free templates right away':'Welcome back, teacher!';
     msg.className='msg';msg.textContent='';
   }
   tabIn.addEventListener('click',function(){setMode('signin')});
