@@ -194,10 +194,61 @@ footer .spacer{flex:1}
   *,*:before,*:after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
 }
+
+/* ambient side decoration — fills wide-screen margins, hidden on smaller screens */
+.ambient{display:none}
+@media(min-width:1280px){
+  .ambient{display:block;position:fixed;top:0;bottom:0;width:110px;z-index:0;pointer-events:none}
+  .ambient.left{left:8px}.ambient.right{right:8px}
+  .ambient .shape{position:absolute;animation:floaty 7s ease-in-out infinite}
+  .ambient .word{position:absolute;background:#fff;border:2px solid var(--line);border-radius:999px;
+    padding:6px 14px;font-weight:900;font-size:13px;color:var(--muted);white-space:nowrap;
+    box-shadow:0 3px 0 var(--line);animation:floaty 8s ease-in-out infinite}
+  .ambient .word b{color:var(--violet)}
+}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-12px) rotate(var(--r,0deg))}}
+.hero{background-image:radial-gradient(var(--violet-soft) 2.2px,transparent 2.3px);background-size:26px 26px}
+.hero .wrap,.path,.makers{position:relative;z-index:1}
+/* category bubbles */
+.cats{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;padding:34px 20px 0}
+.cats a{display:inline-flex;align-items:center;gap:9px;background:#fff;border:2px solid var(--line);
+  border-radius:999px;padding:11px 22px;font-weight:900;font-size:14px;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--body);box-shadow:0 4px 0 var(--line);
+  transition:transform .12s,box-shadow .12s,color .12s}
+.cats a:hover{transform:translateY(-3px);box-shadow:0 7px 0 var(--line);color:var(--violet)}
+.cats a:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.cats i{width:11px;height:11px;border-radius:50%}
+/* quest badges */
+.ribbon{position:absolute;top:6px;right:2px;z-index:3;background:var(--yellow);color:#7a5b00;
+  font-weight:900;font-size:12px;letter-spacing:.08em;padding:5px 13px;border-radius:999px;
+  border:2px solid #fff;box-shadow:0 3px 0 var(--line);transform:rotate(8deg)}
+.disc.start-ring{box-shadow:0 0 0 5px #fff,0 0 0 11px var(--yellow),0 8px 0 var(--line)}
+.trail-star{position:absolute;z-index:0;opacity:.9}
+.wave{display:block;width:100%;height:56px;margin-top:64px}
+footer{margin-top:0}
 </style>
 </head>
 <body>
 
+
+<div class="ambient left" aria-hidden="true">
+  <span class="word" style="top:16%;left:6px;--r:-6deg"><b>hello!</b></span>
+  <svg class="shape" style="top:27%;left:38px;--r:12deg" width="34" height="34" viewBox="0 0 24 24"><path d="M12 2l2.6 6.2L21 9l-4.8 4.3L17.6 20 12 16.7 6.4 20l1.4-6.7L3 9l6.4-.8z" fill="#ffc800"/></svg>
+  <span class="shape" style="top:40%;left:16px;width:20px;height:20px;border-radius:50%;background:#0fb5ae;--r:0deg"></span>
+  <span class="word" style="top:52%;left:2px;--r:4deg;animation-delay:-2s">great job!</span>
+  <svg class="shape" style="top:65%;left:44px;--r:-10deg;animation-delay:-3s" width="30" height="30" viewBox="0 0 24 24"><path d="M12 3l9 16a2 2 0 0 1-1.7 3H4.7A2 2 0 0 1 3 19z" fill="#ff9600"/></svg>
+  <span class="shape" style="top:78%;left:22px;width:14px;height:14px;border-radius:5px;background:#7c3aed;--r:18deg;animation-delay:-1s"></span>
+  <span class="word" style="top:88%;left:8px;--r:-4deg;animation-delay:-4s">you can do it!</span>
+</div>
+<div class="ambient right" aria-hidden="true">
+  <span class="word" style="top:14%;right:6px;--r:5deg">level up!</span>
+  <span class="shape" style="top:26%;right:40px;width:18px;height:18px;border-radius:50%;background:#ff4b4b;--r:0deg;animation-delay:-2s"></span>
+  <svg class="shape" style="top:38%;right:18px;--r:-14deg;animation-delay:-1s" width="32" height="32" viewBox="0 0 24 24"><path d="M12 2l2.6 6.2L21 9l-4.8 4.3L17.6 20 12 16.7 6.4 20l1.4-6.7L3 9l6.4-.8z" fill="#1cb0f6"/></svg>
+  <span class="word" style="top:51%;right:2px;--r:-5deg;animation-delay:-3s"><b>nice!</b></span>
+  <span class="shape" style="top:64%;right:46px;width:22px;height:22px;border-radius:7px;background:#ffc800;--r:-16deg"></span>
+  <svg class="shape" style="top:76%;right:20px;--r:10deg;animation-delay:-4s" width="28" height="28" viewBox="0 0 24 24"><path d="M12 3l9 16a2 2 0 0 1-1.7 3H4.7A2 2 0 0 1 3 19z" fill="#0fb5ae"/></svg>
+  <span class="word" style="top:87%;right:8px;--r:3deg;animation-delay:-2s">keep going!</span>
+</div>
 <header class="topbar">
   <div class="wrap">
     <a class="logo" href="/">
@@ -240,6 +291,13 @@ footer .spacer{flex:1}
   </div>
 </div>
 
+
+<nav class="cats" aria-label="Quest categories">
+  <a href="#quest-listening"><i style="background:var(--teal)"></i>Listening</a>
+  <a href="#quest-structure"><i style="background:var(--orange)"></i>Structure</a>
+  <a href="#quest-exam"><i style="background:var(--blue)"></i>Exam</a>
+  <a href="#makers"><i style="background:var(--violet)"></i>Game makers</a>
+</nav>
 <section id="play">
   <div class="wrap">
     <div class="unit">
@@ -256,7 +314,10 @@ footer .spacer{flex:1}
         <path d="M50 2 C 62 18, 62 30, 50 46 C 38 62, 38 76, 50 98" vector-effect="non-scaling-stroke"/>
       </svg>
 
-      <article class="node" data-offset="0">
+
+      <svg class="trail-star" style="left:57%;top:31%" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.2L21 9l-4.8 4.3L17.6 20 12 16.7 6.4 20l1.4-6.7L3 9l6.4-.8z" fill="#ffc800"/></svg>
+      <svg class="trail-star" style="left:40%;top:63%" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.2L21 9l-4.8 4.3L17.6 20 12 16.7 6.4 20l1.4-6.7L3 9l6.4-.8z" fill="#ffc800"/></svg>
+      <article class="node" data-offset="0" id="quest-listening">
         <div class="info left">
           <h3>listening — simple present &amp; past</h3>
           <p>Talk to Neighbor: explore the village, find every neighbor, listen carefully, and answer their questions.</p>
@@ -272,14 +333,15 @@ footer .spacer{flex:1}
         </div>
         <div class="disc-cell">
           <span class="start-bubble">START</span>
-          <a class="disc" href="/play/talk-to-neighbor" aria-label="Play Listening — Simple Present and Simple Past">
+          <a class="disc start-ring" href="/play/talk-to-neighbor" aria-label="Play Listening — Simple Present and Simple Past">
             <img src="/assets/opt-cover-ttn.webp" width="560" height="560" alt="A boy with headphones waving in a colorful Indonesian village">
           </a>
         </div>
       </article>
 
-      <article class="node" data-offset="40">
+      <article class="node" data-offset="40" id="quest-structure">
         <div class="disc-cell" style="grid-column:2">
+          <span class="ribbon">NEW</span>
           <a class="disc" href="/play/structure-test-1" aria-label="Play Structure Test 1">
             <img src="/assets/opt-cover-structure.webp" width="560" height="560" loading="lazy" alt="A young knight before three dungeon doors, one glowing gold">
           </a>
@@ -299,7 +361,7 @@ footer .spacer{flex:1}
         </div>
       </article>
 
-      <article class="node" data-offset="-40">
+      <article class="node" data-offset="-40" id="quest-exam">
         <div class="info left">
           <h3>dungeon — b5 week 1 exam</h3>
           <p>The dungeon exam for class 1412 IEP B5. Read carefully, choose the right door, and escape the dungeon.</p>
@@ -359,6 +421,8 @@ footer .spacer{flex:1}
   </div>
 </section>
 
+
+<svg class="wave" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 56V28c180-26 360-26 540-6s360 22 540 4 270-16 360-2v32z" fill="#f7f7f7"/><path d="M0 56V40c200-20 400-18 600-4s380 16 560 0 220-12 280-4v24z" fill="#f1eafd" opacity=".65"/></svg>
 <footer>
   <div class="wrap">
     <a class="logo" href="/">
