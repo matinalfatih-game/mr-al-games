@@ -273,7 +273,7 @@ footer p{margin:0;color:var(--muted);font-weight:800}
           var jobs=[];
           if(name)jobs.push(cred.user.updateProfile({displayName:name}));
           jobs.push(db.ref('users/'+cred.user.uid).set({
-            name:name||'',email:email,plan:'free',createdAt:Date.now()
+            name:name||'',email:email,createdAt:Date.now()
           }).catch(function(){}));
           return Promise.all(jobs);
         })
