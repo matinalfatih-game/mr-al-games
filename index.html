@@ -62,10 +62,15 @@ a.btn{animation:pulse 1.9s ease-in-out infinite}
 <p class="sub">Explore, listen, answer, and level up your English!</p></header>
 <div class="wrap">
 <h2>▶ Ready to Play</h2><div class="grid">
-<div class="card tilt" onclick="location.href='/play/talk-to-neighbor'"><span class="icon">🏠</span><h3>Talk to Neighbor</h3>
+<div class="card tilt" onclick="location.href='/play/talk-to-neighbor'"><span class="icon">🏠</span><h3>Talk to Neighbor</h3><p style="font-weight:900;color:#ffd76e;margin:-4px 0 8px">🎧 Listening — Simple Present &amp; Simple Past</p>
 <p>Explore the village, find every neighbor, listen carefully, and answer their questions.</p>
 <div class="tags"><span class="tag">🎧 Listening</span><span class="tag">40 questions</span><span class="tag">👥 Online co-op ×4</span><span class="tag">🏆 Leaderboard</span></div>
-<a class="btn" href="/play/talk-to-neighbor">▶ PLAY NOW</a></div>
+<a class="btn" href="/play/talk-to-neighbor">▶ PLAY NOW</a>
+<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+<button class="btn alt" style="border:0;cursor:pointer;font-size:14px;padding:10px 14px" onclick="event.stopPropagation();navigator.clipboard.writeText(location.origin+'/play/talk-to-neighbor').then(()=>this.textContent='✔ Link copied!')">🔗 Share link</button>
+<button class="btn alt" style="border:0;cursor:pointer;font-size:14px;padding:10px 14px" onclick="event.stopPropagation();const q=document.getElementById('qrTtn');q.style.display=q.style.display==='none'?'block':'none'">▦ Barcode / QR</button></div>
+<img id="qrTtn" alt="QR Talk to Neighbor" style="display:none;margin-top:14px;width:180px;height:180px;border-radius:14px;background:#fff;padding:8px" src="https://api.qrserver.com/v1/create-qr-code/?size=360x360&data=https://mr-al-games.vercel.app/play/talk-to-neighbor">
+</div>
 <div class="card tilt" onclick="location.href='/play/dungeon-b5-week1-exam'"><span class="icon">⚔️</span><h3>Dungeon Door Quiz</h3>
 <p>The B5 Week 1 exam dungeon. Read carefully, choose the correct door, and escape.</p>
 <div class="tags"><span class="tag">🚪 Door quiz</span><span class="tag">1412 IEP B5</span><span class="tag">🏆 Exam</span></div>
