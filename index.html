@@ -75,6 +75,16 @@ a.btn{animation:pulse 1.9s ease-in-out infinite}
 <p>The B5 Week 1 exam dungeon. Read carefully, choose the correct door, and escape.</p>
 <div class="tags"><span class="tag">🚪 Door quiz</span><span class="tag">1412 IEP B5</span><span class="tag">🏆 Exam</span></div>
 <a class="btn" href="/play/dungeon-b5-week1-exam">▶ PLAY NOW</a></div>
+<div class="card tilt" onclick="location.href='/play/structure-test-1'"><span class="icon">🏰</span><h3>Structure Test 1</h3>
+<p style="font-weight:900;color:#ffd76e;margin:-4px 0 8px">⚔️ Dungeon Door Quiz — TOEFL Structure</p>
+<p>Enter the dungeon and choose the correct door: complete the sentence, then find the error.</p>
+<div class="tags"><span class="tag">📝 Structure</span><span class="tag">40 questions</span><span class="tag">🚪 Door quiz</span><span class="tag">🏆 Leaderboard</span></div>
+<a class="btn" href="/play/structure-test-1">▶ PLAY NOW</a>
+<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+<button class="btn alt" style="border:0;cursor:pointer;font-size:14px;padding:10px 14px" onclick="event.stopPropagation();navigator.clipboard.writeText(location.origin+'/play/structure-test-1').then(()=>this.textContent='✔ Link copied!')">🔗 Share link</button>
+<button class="btn alt" style="border:0;cursor:pointer;font-size:14px;padding:10px 14px" onclick="event.stopPropagation();const q=document.getElementById('qrStructure1');q.style.display=q.style.display==='none'?'block':'none'">▦ Barcode / QR</button></div>
+<img id="qrStructure1" alt="QR Structure Test 1" style="display:none;margin-top:14px;width:180px;height:180px;border-radius:14px;background:#fff;padding:8px" src="https://api.qrserver.com/v1/create-qr-code/?size=360x360&data=https://mr-al-games.vercel.app/play/structure-test-1">
+</div>
 </div>
 <h2>🛠 Game Makers <small style="font-size:15px;opacity:.85">(for the teacher)</small></h2><div class="grid">
 <div class="card tilt" onclick="location.href='/makers/talk-to-neighbor-maker'"><span class="icon">🏘️</span><h3>Talk to Neighbor Maker</h3>
