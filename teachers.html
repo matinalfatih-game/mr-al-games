@@ -3,144 +3,225 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>For Teachers — Mr. Al's Game Library</title>
+<title>For Teachers — al-ternative learning</title>
 <meta name="description" content="Create your own English listening quests and dungeon quizzes. Sign in to open the game makers.">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --violet:#7c3aed; --violet-dark:#5b21b6; --violet-soft:#f1eafd;
-  --yellow:#ffc800; --orange:#ff9600; --blue:#1cb0f6; --teal:#0fb5ae;
-  --ink:#3c3c3c; --body:#4b4b4b; --muted:#6b6b6b;
-  --line:#e5e5e5; --polar:#f7f7f7; --white:#fff;
+  --grape:#6d28d9; --grape-dark:#4c1d95; --grape-soft:#ede9fe; --grape-mid:#a78bfa;
+  --lime:#8ee000; --lime-dark:#6ab000; --lime-soft:#f0fbd8;
+  --ink:#2e1065; --muted:#6b5b95; --line:#e9e2fb; --white:#fff;
+  --shadow:0 4px 0 var(--line);
 }
-*{box-sizing:border-box}
-body{margin:0;background:var(--white);color:var(--body);
-  font-family:'Nunito',system-ui,sans-serif;font-weight:700;font-size:17px;line-height:1.45;
-  -webkit-font-smoothing:antialiased}
-a{text-decoration:none}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-h1,h2,h3,.logo{font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-weight:800;
-  text-transform:lowercase;letter-spacing:-.02em;line-height:1.05;color:var(--ink)}
-.topbar{position:sticky;top:0;z-index:50;background:var(--white);border-bottom:2px solid var(--line)}
-.topbar .wrap{display:flex;align-items:center;gap:28px;height:70px}
-.logo{display:flex;align-items:center;gap:10px;font-size:26px;color:var(--violet);white-space:nowrap}
-.logo svg{width:38px;height:38px;flex:none}
-.back{margin-left:auto;color:var(--muted);font-weight:900;font-size:14px;letter-spacing:.05em;text-transform:uppercase}
-.back:hover{color:var(--violet)}
-.hero{background-image:radial-gradient(var(--violet-soft) 2.2px,transparent 2.3px);background-size:26px 26px;
-  padding:52px 0 64px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Nunito',system-ui,sans-serif;font-weight:700;font-size:17px;line-height:1.45;color:var(--ink);
+  background:var(--white);
+  background-image:
+    radial-gradient(circle,rgba(109,40,217,.14) 3px,transparent 3.5px),
+    radial-gradient(circle,rgba(142,224,0,.28) 3px,transparent 3.5px),
+    radial-gradient(circle,rgba(167,139,250,.18) 2px,transparent 2.5px);
+  background-size:110px 110px,140px 140px,76px 76px;
+  background-position:0 0,55px 70px,30px 18px;
+  overflow-x:hidden;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,.display{font-family:'Lilita One',cursive;font-weight:400;letter-spacing:.01em;line-height:1.02;text-transform:lowercase}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--lime-dark);outline-offset:3px;border-radius:10px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px}
+
+/* ---------- top bar (matches index/exam-materials) ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:3px solid var(--line)}
+.topbar-in{max-width:1060px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;gap:11px;min-height:48px}
+.logo-img{height:54px;width:auto;display:block;flex:none}
+.nav{margin-left:auto;display:flex;gap:6px;align-items:center}
+.nav a{min-height:48px;display:inline-flex;align-items:center;padding:8px 14px;border-radius:14px;font-weight:900;font-size:.92rem;color:var(--muted);border:3px solid transparent}
+.nav a:hover{background:var(--grape-soft);color:var(--grape)}
+.nav a.active{color:var(--grape);border-color:var(--grape-mid);background:var(--grape-soft)}
+.nav a.teachers{background:var(--lime);color:var(--ink);border-color:var(--lime-dark);box-shadow:0 4px 0 var(--lime-dark)}
+.nav a.teachers:active{transform:translateY(3px);box-shadow:0 1px 0 var(--lime-dark)}
+@media(max-width:640px){.nav a{padding:8px 9px;font-size:.82rem}.logo-img{height:44px}}
+@media(max-width:430px){.nav a:not(.teachers):not(.active){display:none}}
+
+/* ---------- auth loading (no sign-in/greeting flash) ---------- */
+#landing{display:none}
+.auth-loading{padding:90px 18px 110px;text-align:center}
+.auth-loading .spin{width:64px;height:64px;margin:0 auto 20px;border-radius:20px;background:var(--grape);
+  border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);display:grid;place-items:center;
+  font-family:'Lilita One',cursive;font-size:1.7rem;color:var(--lime);animation:loadbob 1s ease-in-out infinite}
+.auth-loading p{font-weight:900;color:var(--muted)}
+@keyframes loadbob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(4deg)}}
+body:has(>#landing[style*="block"]) .auth-loading,
+body:has(>#dashboard[style*="block"]) .auth-loading{display:none}
+
+/* ---------- hero / landing ---------- */
+.hero{padding:46px 0 64px}
 .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:start}
-.eyebrow{display:flex;align-items:center;gap:10px;color:var(--violet-dark);
-  font-weight:900;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:6px 0 18px}
-.eyebrow:before{content:"";width:26px;height:6px;border-radius:3px;background:var(--violet)}
-h1{font-size:clamp(40px,5.6vw,60px);margin:0 0 18px}
-h1 .hl{color:var(--violet)}
-.lead{font-size:19px;color:var(--muted);margin:0 0 30px;max-width:46ch}
-.perks{display:grid;gap:16px;margin:0;padding:0;list-style:none}
-.perks li{display:flex;gap:16px;align-items:flex-start;background:#fff;border:2px solid var(--line);
-  border-radius:20px;padding:18px 20px;box-shadow:0 4px 0 var(--line)}
-.perks .ic{width:48px;height:48px;flex:none;border-radius:14px;display:flex;align-items:center;justify-content:center}
-.perks .ic svg{width:28px;height:28px}
-.perks h3{font-size:21px;margin:0 0 3px}
-.perks p{margin:0;color:var(--muted);font-size:15.5px}
-.card{background:#fff;border:2px solid var(--line);border-radius:24px;padding:30px;
-  box-shadow:0 6px 0 var(--line)}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--polar);
-  border:2px solid var(--line);border-radius:16px;padding:6px;margin-bottom:24px}
-.tabs button{border:0;background:transparent;cursor:pointer;border-radius:11px;padding:12px;
-  font-family:'Nunito',sans-serif;font-weight:900;font-size:14px;letter-spacing:.05em;
-  text-transform:uppercase;color:var(--muted)}
-.tabs button.on{background:var(--violet);color:#fff;box-shadow:0 3px 0 var(--violet-dark)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--lime-soft);border:3px solid var(--lime);
+  color:#3f6212;font-weight:900;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:7px 16px;border-radius:999px;transform:rotate(-1.5deg);margin-bottom:20px}
+h1{font-size:clamp(2.7rem,6.4vw,4.3rem);margin:0 0 18px}
+h1 .hl{color:var(--grape)}
+h1 .hl2{color:var(--lime-dark)}
+.lead{font-size:19px;font-weight:800;color:var(--muted);margin:0 0 30px;max-width:46ch;line-height:1.55}
+.perks{display:grid;gap:16px;list-style:none}
+.perks li{display:flex;gap:16px;align-items:flex-start;background:#fff;border:3px solid var(--line);
+  border-radius:24px;padding:20px;box-shadow:var(--shadow);transition:transform .15s ease,border-color .15s ease}
+.perks li:hover{transform:translateY(-3px) rotate(-.4deg);border-color:var(--grape-mid)}
+.perks .ic{width:54px;height:54px;flex:none;border-radius:18px;border:3px solid var(--ink);
+  display:flex;align-items:center;justify-content:center;transform:rotate(-3deg)}
+.perks .ic svg{width:30px;height:30px}
+.perks h3{font-size:1.35rem;margin:0 0 4px}
+.perks p{color:var(--muted);font-weight:700;font-size:15.5px;line-height:1.5}
+
+/* ---------- auth card ---------- */
+.card{position:relative;background:#fff;border:3px solid var(--line);border-radius:28px;padding:32px 30px 28px;
+  box-shadow:0 7px 0 var(--grape-soft),0 18px 36px rgba(46,16,101,.10)}
+.card::before{content:"free to start!";position:absolute;top:-17px;right:20px;background:var(--lime);color:var(--ink);
+  font-family:'Lilita One',cursive;text-transform:lowercase;padding:7px 16px;border:3px solid var(--ink);
+  border-radius:14px;box-shadow:0 4px 0 var(--ink);transform:rotate(4deg);z-index:2}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--grape-soft);
+  border:3px solid var(--line);border-radius:18px;padding:6px;margin-bottom:24px}
+.tabs button{border:0;background:transparent;border-radius:12px;padding:12px;min-height:48px;
+  font-weight:900;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.tabs button.on{background:var(--grape);color:#fff;box-shadow:0 3px 0 var(--grape-dark)}
 label{display:block;font-weight:900;font-size:13px;letter-spacing:.05em;text-transform:uppercase;
   color:var(--muted);margin:0 0 8px}
-input{width:100%;border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:18px;
+input{width:100%;border:3px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:18px;
   font-family:'Nunito',sans-serif;font-weight:800;font-size:16px;color:var(--ink);background:#fff}
-input:focus{outline:3px solid var(--violet-soft);border-color:var(--violet)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;cursor:pointer;width:100%;
-  font-family:'Nunito',system-ui,sans-serif;font-weight:900;font-size:15px;letter-spacing:.05em;text-transform:uppercase;
-  min-height:54px;padding:14px 30px;border-radius:14px;color:#fff;background:var(--violet);
-  box-shadow:0 4px 0 var(--violet-dark);transition:transform .08s,box-shadow .08s,filter .15s}
-.btn:hover{filter:brightness(1.07)}
-.btn:active{transform:translateY(4px);box-shadow:0 0 0 var(--violet-dark)}
+input:focus{outline:3px solid var(--lime-soft);border-color:var(--lime-dark)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;width:100%;
+  font-weight:900;font-size:15px;letter-spacing:.06em;text-transform:uppercase;
+  min-height:54px;padding:14px 30px;border-radius:16px;border:3px solid var(--grape-dark);
+  color:#fff;background:var(--grape);box-shadow:0 5px 0 var(--grape-dark);
+  transition:transform .08s ease,box-shadow .08s ease,filter .15s ease}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--grape-dark)}
 .btn[disabled]{opacity:.6;cursor:wait}
-.btn.ghost{background:#fff;color:var(--violet);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
-.btn.ghost:active{box-shadow:0 0 0 var(--line)}
-.msg{display:none;border-radius:14px;padding:13px 16px;font-weight:800;font-size:15px;margin-bottom:18px}
-.msg.err{display:block;background:#ffecec;color:#c62828;border:2px solid #ffc9c9}
-.msg.ok{display:block;background:#e8f8ee;color:#1e7e3c;border:2px solid #bdeed0}
-.fine{color:var(--muted);font-size:14px;font-weight:800;text-align:center;margin:16px 0 0}
-.dash{display:none;padding:52px 0 72px}
-.dash .head{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:8px}
-.dash h2{font-size:clamp(30px,4.4vw,42px);margin:0}
-.plan{display:inline-flex;align-items:center;gap:8px;background:var(--violet-soft);color:var(--violet-dark);
-  border-radius:999px;padding:8px 16px;font-weight:900;font-size:13px;letter-spacing:.05em;text-transform:uppercase}
-.dash .sub{color:var(--muted);margin:0 0 30px;font-size:17px}
+#submit-btn{background:var(--lime);border-color:var(--lime-dark);color:var(--ink);box-shadow:0 5px 0 var(--lime-dark)}
+#submit-btn:active{box-shadow:0 1px 0 var(--lime-dark)}
+.btn.ghost{background:#fff;color:var(--grape);border-color:var(--line);box-shadow:0 5px 0 var(--line)}
+.btn.ghost:active{box-shadow:0 1px 0 var(--line)}
+.msg{display:none;border-radius:16px;padding:13px 16px;font-weight:800;font-size:15px;margin-bottom:18px}
+.msg.err{display:block;background:#ffecec;color:#c62828;border:3px solid #ffc9c9}
+.msg.ok{display:block;background:var(--lime-soft);color:#3f6212;border:3px solid var(--lime)}
+.fine{color:var(--muted);font-size:14px;font-weight:800;text-align:center;margin:16px 0 0;line-height:1.5}
+
+/* ---------- dashboard ---------- */
+.dash{display:none;padding:40px 0 72px}
+.dash .head{background:var(--grape);border:3px solid var(--grape-dark);border-radius:24px;
+  box-shadow:0 6px 0 var(--grape-dark);color:#fff;padding:24px 28px;display:flex;align-items:center;
+  gap:18px;flex-wrap:wrap;position:relative;overflow:hidden;margin-bottom:18px}
+.dash .head::after{content:"";position:absolute;right:-30px;top:-30px;width:150px;height:150px;border-radius:50%;background:rgba(142,224,0,.35)}
+.dash .head::before{content:"";position:absolute;right:80px;bottom:-60px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.14)}
+.dash h2{font-size:clamp(2rem,5vw,3rem);color:#fff;position:relative;z-index:1}
+.plan{position:relative;z-index:1;margin-left:auto;display:inline-flex;align-items:center;gap:8px;
+  background:var(--lime);color:var(--ink);border:3px solid var(--ink);border-radius:14px;
+  box-shadow:0 4px 0 var(--ink);padding:8px 18px;font-family:'Lilita One',cursive;font-size:1rem;
+  text-transform:lowercase;transform:rotate(2deg);animation:planpop .35s ease .45s both}
+@keyframes planpop{from{opacity:0;transform:rotate(2deg) scale(.8)}to{opacity:1;transform:rotate(2deg) scale(1)}}
+.dash .sub{color:var(--muted);font-weight:800;margin:0 0 34px;font-size:17px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.maker{display:flex;gap:18px;align-items:flex-start;background:#fff;border:2px solid var(--line);
-  border-radius:20px;padding:26px;box-shadow:0 4px 0 var(--line);color:var(--body);
-  transition:transform .15s,box-shadow .15s}
-.maker:hover{transform:translateY(-3px);box-shadow:0 7px 0 var(--line)}
-.maker .m-ic{width:60px;height:60px;flex:none;border-radius:16px;display:flex;align-items:center;justify-content:center}
-.maker .m-ic svg{width:34px;height:34px}
-.maker h3{font-size:24px;margin:0 0 6px}
-.maker p{margin:0 0 14px;color:var(--muted);font-size:16px}
-.maker .open{font-weight:900;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--violet)}
-.locked{margin-top:44px;background:var(--polar);border:2px solid var(--line);border-radius:24px;padding:30px}
-.locked h3{font-size:27px;margin:0 0 6px}
-.locked>p{color:var(--muted);margin:0 0 22px;max-width:60ch}
-.types{display:flex;gap:11px;flex-wrap:wrap;margin-bottom:26px}
-.type{display:inline-flex;align-items:center;gap:9px;background:#fff;border:2px solid var(--line);
-  border-radius:999px;padding:10px 18px;font-weight:900;font-size:14px;color:var(--muted)}
+.maker{position:relative;display:flex;gap:18px;align-items:flex-start;background:#fff;border:3px solid var(--line);
+  border-radius:26px;padding:28px 26px;box-shadow:var(--shadow);color:var(--ink);
+  transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.maker:hover{transform:translateY(-4px) rotate(-.4deg);border-color:var(--grape-mid);box-shadow:0 8px 0 var(--line)}
+.maker .m-ic{width:64px;height:64px;flex:none;border-radius:20px;border:3px solid var(--ink);
+  display:flex;align-items:center;justify-content:center;transform:rotate(-3deg)}
+.maker .m-ic svg{width:36px;height:36px}
+.maker h3{font-size:1.55rem;margin:0 0 7px;padding-right:86px}
+.maker p{margin:0 0 16px;color:var(--muted);font-weight:700;line-height:1.55}
+.maker .open{font-weight:900;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--grape)}
+.plan-tag{position:absolute;top:-15px;right:18px;font-family:'Lilita One',cursive;text-transform:lowercase;
+  padding:6px 16px;border:3px solid var(--ink);border-radius:12px;box-shadow:0 3px 0 var(--ink);transform:rotate(3deg);z-index:2}
+.plan-free{background:var(--lime);color:var(--ink)}
+.plan-sub{background:var(--grape);color:#fff}
+.locked{margin-top:48px;background:linear-gradient(145deg,#7c3aed,var(--grape) 55%,var(--grape-dark));
+  border:3px solid var(--grape-dark);border-radius:28px;box-shadow:0 7px 0 var(--grape-dark);
+  padding:34px 32px;color:#fff;position:relative;overflow:hidden}
+.locked::after{content:"";position:absolute;right:-36px;bottom:-56px;width:170px;height:170px;border-radius:50%;background:rgba(142,224,0,.30)}
+.locked h3{font-size:1.9rem;margin:0 0 8px;color:#fff}
+.locked>p{color:#e9e2fb;font-weight:700;margin:0 0 24px;max-width:62ch;line-height:1.55;position:relative;z-index:1}
+.types{display:flex;gap:11px;flex-wrap:wrap;margin-bottom:28px;position:relative;z-index:1}
+.type{display:inline-flex;align-items:center;gap:9px;background:#fff;border:3px solid var(--ink);
+  border-radius:999px;padding:10px 18px;font-weight:900;font-size:14px;color:var(--muted);box-shadow:0 3px 0 var(--ink)}
 .type svg{width:16px;height:16px}
-.type i{width:10px;height:10px;border-radius:50%}
-.locked .btn{width:auto;background:var(--yellow);color:#7a5b00;box-shadow:0 4px 0 #e0a800}
-.locked .btn:active{box-shadow:0 0 0 #e0a800}
-.signout{margin-top:36px;max-width:240px}
-footer{border-top:2px solid var(--line);background:var(--polar)}
-footer .wrap{padding:30px 20px 40px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
-footer .logo{font-size:22px}
-footer p{margin:0;color:var(--muted);font-weight:800}
-:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:8px}
+.type i{width:10px;height:10px;border-radius:50%;flex:none}
+.locked .btn{position:relative;z-index:1;width:auto;background:var(--lime);color:var(--ink);
+  border-color:var(--ink);box-shadow:0 5px 0 var(--ink)}
+.locked .btn:active{box-shadow:0 1px 0 var(--ink)}
+.signout{margin-top:38px;max-width:240px}
+
+/* ---------- footer (matches index) ---------- */
+footer{margin-top:56px;background:var(--ink);color:#e9e2fb;border-top:6px solid var(--lime)}
+.foot-in{max-width:1060px;margin:0 auto;padding:40px 18px 30px;display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.foot-brand{max-width:320px}
+.foot-logo{display:inline-block;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:8px 14px;box-shadow:0 5px 0 rgba(0,0,0,.35)}
+.foot-logo img{height:56px;width:auto;display:block}
+.foot-brand p{font-weight:700;color:#c4b5fd;line-height:1.55;margin-top:14px}
+.foot-col h4{font-family:'Lilita One',cursive;font-weight:400;text-transform:lowercase;color:#d9f99d;font-size:1.1rem;margin-bottom:12px}
+.foot-col a{display:flex;align-items:center;min-height:48px;font-weight:800;color:#e9e2fb}
+.foot-col a:hover{color:var(--lime)}
+.foot-base{border-top:2px solid rgba(255,255,255,.14);padding:18px;text-align:center;font-weight:800;color:#a78bfa;font-size:.88rem}
+
 @media(max-width:860px){
   .hero{padding:34px 0 48px}
-  .hero .wrap{grid-template-columns:1fr;gap:34px}
+  .hero .wrap{grid-template-columns:1fr;gap:40px}
   .grid{grid-template-columns:1fr}
-  .card{padding:24px}
+  .card{padding:28px 22px 24px}
+  .maker h3{padding-right:0}
+  .plan{margin-left:0}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .plan{animation:none}
+}
 </style>
 </head>
 <body>
 
 <header class="topbar">
-  <div class="wrap">
-    <a class="logo" href="/">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="13" width="42" height="24" rx="12" fill="#7c3aed"/><path d="M15 20v10M10 25h10" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="22" r="3" fill="#ffc800"/><circle cx="38" cy="28" r="3" fill="#ff9600"/></svg>
-      mr. al's games
-    </a>
-    <a class="back" href="/">← Back to games</a>
+  <div class="topbar-in">
+    <a class="logo" href="/" aria-label="al-ternative learning home"><img class="logo-img" src="/assets/logo-al-ternative.png" alt="al-ternative learning" width="641" height="168"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/exam-materials">Exam &amp; Materials</a>
+      <a href="/teachers" class="teachers active" aria-current="page">For Teachers</a>
+    </nav>
   </div>
 </header>
+
+<div class="auth-loading" aria-hidden="true">
+  <div class="spin">★</div>
+  <p>loading your teacher studio…</p>
+</div>
 
 <main id="landing" class="hero">
   <div class="wrap">
     <div>
-      <p class="eyebrow">For teachers</p>
-      <h1>build your own <span class="hl">english games</span></h1>
+      <span class="eyebrow">★ for teachers</span>
+      <h1>build your own <span class="hl">english</span> <span class="hl2">games!</span></h1>
       <p class="lead">Create listening quests and dungeon quizzes for your class, share them with one link or QR code, and watch your students play.</p>
       <ul class="perks">
         <li>
-          <span class="ic" style="background:#e0f7f6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11V6a2 2 0 0 1 2-2h2l4 5-4 5H6a2 2 0 0 1-2-2z" fill="#0fb5ae"/><path d="M15 9a4 4 0 0 1 0 6M17.5 6.5a8 8 0 0 1 0 11" fill="none" stroke="#078a84" stroke-width="2.1" stroke-linecap="round"/></svg></span>
+          <span class="ic" style="background:#f0fbd8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11V6a2 2 0 0 1 2-2h2l4 5-4 5H6a2 2 0 0 1-2-2z" fill="#46c40a"/><path d="M15 9a4 4 0 0 1 0 6M17.5 6.5a8 8 0 0 1 0 11" fill="none" stroke="#3f6212" stroke-width="2.1" stroke-linecap="round"/></svg></span>
           <span><h3>talk to neighbor maker ★ subscribe</h3><p>Listening quests with studio voices, your own arena, co-op and battle modes.</p></span>
         </li>
         <li>
-          <span class="ic" style="background:#fff1de"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V9a7 7 0 0 1 14 0v12" fill="#ffd9a8"/><path d="M9.5 21v-8a2.5 2.5 0 0 1 5 0v8M3 21h18" fill="none" stroke="#e08600" stroke-width="2.1" stroke-linecap="round"/></svg></span>
+          <span class="ic" style="background:#ede9fe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V9a7 7 0 0 1 14 0v12" fill="#c4b5fd"/><path d="M9.5 21v-8a2.5 2.5 0 0 1 5 0v8M3 21h18" fill="none" stroke="#6d28d9" stroke-width="2.1" stroke-linecap="round"/></svg></span>
           <span><h3>dungeon quiz maker ★ subscribe</h3><p>Door-quiz games with listening audio, battle rooms, leaderboards, and exam mode.</p></span>
         </li>
         <li>
-          <span class="ic" style="background:#f1eafd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.2L21 9l-4.8 4.3L17.6 20 12 16.7 6.4 20l1.4-6.7L3 9l6.4-.8z" fill="#ffc800"/></svg></span>
+          <span class="ic" style="background:#f0fbd8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.2L21 9l-4.8 4.3L17.6 20 12 16.7 6.4 20l1.4-6.7L3 9l6.4-.8z" fill="#ffc800"/></svg></span>
           <span><h3>template studio — free</h3><p>All six templates free: Quiz, Match up, Unjumble, Group sort, Gameshow quiz, and Balloon pop.</p></span>
         </li>
       </ul>
@@ -177,8 +258,9 @@ footer p{margin:0;color:var(--muted);font-weight:800}
     <p class="sub">Your game makers are ready. Pick one and start building.</p>
     <div class="grid">
       <a class="maker" data-subscribe href="/makers/talk-to-neighbor-maker">
-        <span class="m-ic" style="background:#e0f7f6">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11V6a2 2 0 0 1 2-2h2l4 5-4 5H6a2 2 0 0 1-2-2z" fill="#0fb5ae"/><path d="M15 9a4 4 0 0 1 0 6M17.5 6.5a8 8 0 0 1 0 11" fill="none" stroke="#078a84" stroke-width="2.1" stroke-linecap="round"/></svg>
+        <span class="plan-tag plan-sub">★ subscribe</span>
+        <span class="m-ic" style="background:#f0fbd8">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11V6a2 2 0 0 1 2-2h2l4 5-4 5H6a2 2 0 0 1-2-2z" fill="#46c40a"/><path d="M15 9a4 4 0 0 1 0 6M17.5 6.5a8 8 0 0 1 0 11" fill="none" stroke="#3f6212" stroke-width="2.1" stroke-linecap="round"/></svg>
         </span>
         <span>
           <h3>talk to neighbor maker</h3>
@@ -187,8 +269,9 @@ footer p{margin:0;color:var(--muted);font-weight:800}
         </span>
       </a>
       <a class="maker" data-subscribe href="/makers/dungeon-quiz-maker">
-        <span class="m-ic" style="background:#fff1de">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V9a7 7 0 0 1 14 0v12" fill="#ffd9a8"/><path d="M9.5 21v-8a2.5 2.5 0 0 1 5 0v8M3 21h18" fill="none" stroke="#e08600" stroke-width="2.1" stroke-linecap="round"/></svg>
+        <span class="plan-tag plan-sub">★ subscribe</span>
+        <span class="m-ic" style="background:#ede9fe">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V9a7 7 0 0 1 14 0v12" fill="#c4b5fd"/><path d="M9.5 21v-8a2.5 2.5 0 0 1 5 0v8M3 21h18" fill="none" stroke="#6d28d9" stroke-width="2.1" stroke-linecap="round"/></svg>
         </span>
         <span>
           <h3>dungeon quiz maker</h3>
@@ -197,11 +280,12 @@ footer p{margin:0;color:var(--muted);font-weight:800}
         </span>
       </a>
       <a class="maker" href="/makers/template-studio" style="grid-column:1/-1">
-        <span class="m-ic" style="background:#f1eafd">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.5" fill="#7c3aed"/><rect x="13" y="3" width="8" height="8" rx="4" fill="#ffc800"/><rect x="3" y="13" width="8" height="8" rx="4" fill="#0fb5ae"/><path d="M17 13l4 7a1.6 1.6 0 0 1-1.4 2.4h-5.2A1.6 1.6 0 0 1 13 20z" fill="#ff9600"/></svg>
+        <span class="plan-tag plan-free">free</span>
+        <span class="m-ic" style="background:#f0fbd8">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.5" fill="#6d28d9"/><rect x="13" y="3" width="8" height="8" rx="4" fill="#ffc800"/><rect x="3" y="13" width="8" height="8" rx="4" fill="#8ee000"/><path d="M17 13l4 7a1.6 1.6 0 0 1-1.4 2.4h-5.2A1.6 1.6 0 0 1 13 20z" fill="#8ee000"/></svg>
         </span>
         <span>
-          <h3>template studio <span style="color:var(--violet);font-size:15px">· new</span></h3>
+          <h3>template studio <span style="color:var(--grape);font-size:15px">· new</span></h3>
           <p>Six game templates in one studio: Quiz, Match up, Unjumble, Group sort, Gameshow quiz, and Balloon pop. Type your questions, play, export one file for students.</p>
           <span class="open">Open studio →</span>
         </span>
@@ -212,10 +296,10 @@ footer p{margin:0;color:var(--muted);font-weight:800}
       <h3>subscribe makers</h3>
       <p>Template Studio is free for every teacher. Subscribers also unlock the two flagship makers — Talk to Neighbor and Dungeon Door Quiz — plus every new game type as it arrives.</p>
       <div class="types">
-        <span class="type"><i style="background:var(--blue)"></i>Reading quest <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" fill="#afafaf"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#afafaf" stroke-width="2.4"/></svg></span>
-        <span class="type"><i style="background:var(--orange)"></i>Vocabulary battle <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" fill="#afafaf"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#afafaf" stroke-width="2.4"/></svg></span>
-        <span class="type"><i style="background:var(--teal)"></i>Speaking challenge <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" fill="#afafaf"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#afafaf" stroke-width="2.4"/></svg></span>
-        <span class="type"><i style="background:var(--violet)"></i>Grammar arena <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" fill="#afafaf"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#afafaf" stroke-width="2.4"/></svg></span>
+        <span class="type"><i style="background:var(--grape)"></i>Reading quest <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" fill="#afafaf"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#afafaf" stroke-width="2.4"/></svg></span>
+        <span class="type"><i style="background:#f59e0b"></i>Vocabulary battle <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" fill="#afafaf"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#afafaf" stroke-width="2.4"/></svg></span>
+        <span class="type"><i style="background:var(--lime-dark)"></i>Speaking challenge <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" fill="#afafaf"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#afafaf" stroke-width="2.4"/></svg></span>
+        <span class="type"><i style="background:var(--grape)"></i>Grammar arena <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" fill="#afafaf"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#afafaf" stroke-width="2.4"/></svg></span>
       </div>
       <button class="btn" type="button" id="subscribe-btn">★ Subscribe — coming soon</button>
     </div>
@@ -225,13 +309,24 @@ footer p{margin:0;color:var(--muted);font-weight:800}
 </main>
 
 <footer>
-  <div class="wrap">
-    <a class="logo" href="/">
-      <svg viewBox="0 0 48 48" aria-hidden="true" style="width:32px;height:32px"><rect x="3" y="13" width="42" height="24" rx="12" fill="#7c3aed"/><path d="M15 20v10M10 25h10" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="22" r="3" fill="#ffc800"/><circle cx="38" cy="28" r="3" fill="#ff9600"/></svg>
-      mr. al's games
-    </a>
-    <p>made with ❤️ by Mr. Al</p>
+  <div class="foot-in">
+    <div class="foot-brand">
+      <span class="foot-logo"><img src="/assets/logo-al-ternative.png" alt="al-ternative learning" width="641" height="168" loading="lazy"></span>
+      <p>English quests built by a teacher, for real classrooms. Play a little every day — small wins stack into big fluency.</p>
+    </div>
+    <nav class="foot-col" aria-label="Play">
+      <h4>play</h4>
+      <a href="/">Ready to Play</a>
+      <a href="/exam-materials">Exam &amp; Materials</a>
+    </nav>
+    <nav class="foot-col" aria-label="Teachers">
+      <h4>teachers</h4>
+      <a href="/teachers">For Teachers</a>
+      <a href="/makers/template-studio">Template Studio</a>
+      <a href="/">Home</a>
+    </nav>
   </div>
+  <div class="foot-base">al-ternative learning · play &amp; learn english!</div>
 </footer>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
