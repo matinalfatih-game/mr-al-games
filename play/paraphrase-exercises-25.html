@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>paraphrase exercises — al-ternative learning</title>
+<meta name="description" content="Same meaning, different words — 25 paraphrase questions from warm-up to boss level. Find the one option that truly keeps the meaning.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--grape:#6d28d9;--grape-dark:#4c1d95;--grape-soft:#ede9fe;--grape-mid:#a78bfa;--lime:#8ee000;--lime-dark:#6ab000;--lime-soft:#f0fbd8;--ink:#2e1065;--muted:#6b5b95;--line:#e9e2fb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--ink);background:#fff;background-image:radial-gradient(circle,rgba(109,40,217,.13) 3px,transparent 3.5px),radial-gradient(circle,rgba(142,224,0,.26) 3px,transparent 3.5px);background-size:110px 110px,140px 140px;background-position:0 0,55px 70px;-webkit-tap-highlight-color:transparent}
+h1,h2,.display{font-family:'Lilita One',cursive;font-weight:400;text-transform:lowercase;line-height:1.05}
+a{text-decoration:none;color:inherit}button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--lime-dark);outline-offset:3px;border-radius:10px}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:3px solid var(--line)}
+.topbar-in{max-width:860px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;gap:11px;min-height:48px}
+.logo-badge{width:48px;height:48px;flex:none;background:var(--grape);border:3px solid var(--grape-dark);border-radius:15px;box-shadow:0 4px 0 var(--grape-dark);display:grid;place-items:center;transform:rotate(-4deg)}
+.logo-badge svg{width:38px;height:38px;display:block}
+.logo-name{font-family:'Lilita One',cursive;font-size:1.2rem;line-height:.95}
+.logo-name span{color:var(--grape)}.logo-name em{font-style:normal;color:var(--lime-dark)}
+.back{margin-left:auto;min-height:48px;display:inline-flex;align-items:center;padding:8px 16px;border-radius:14px;font-weight:900;color:var(--grape);border:3px solid var(--grape-mid);background:var(--grape-soft)}
+.wrap{max-width:860px;margin:0 auto;padding:26px 18px 60px}
+.eyebrow{display:inline-block;background:var(--lime-soft);border:3px solid var(--lime);color:#3f6212;font-weight:900;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;padding:6px 15px;border-radius:999px;transform:rotate(-1.5deg)}
+h1{font-size:clamp(2.2rem,8vw,3.6rem);margin:16px 0 10px}
+.lead{font-weight:800;color:var(--muted);line-height:1.55;max-width:38em;margin-bottom:20px}
+.note{background:var(--lime-soft);border:3px dashed var(--lime-dark);border-radius:18px;padding:14px 18px;font-weight:800;color:#3f6212;margin-bottom:20px;line-height:1.5}
+.sets{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.set-btn{min-height:52px;padding:11px 22px;border-radius:999px;border:3px solid var(--line);background:#fff;color:var(--muted);font-weight:900;box-shadow:0 4px 0 var(--line)}
+.set-btn.active{background:var(--grape);border-color:var(--grape-dark);color:#fff;box-shadow:0 4px 0 var(--grape-dark)}
+.progress{height:18px;border:3px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden;margin-bottom:8px}
+.progress i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,var(--lime) 0 14px,#a3e635 14px 28px);transition:width .35s ease}
+.meta{display:flex;justify-content:space-between;font-weight:900;color:var(--muted);margin-bottom:18px;flex-wrap:wrap;gap:8px}
+.meta .score{color:var(--grape)}
+.card{background:#fff;border:3px solid var(--line);border-radius:26px;box-shadow:0 5px 0 var(--line);padding:24px 22px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tag{font-size:.74rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px;border:2.5px solid var(--grape-mid);background:var(--grape-soft);color:var(--grape-dark)}
+.script{background:var(--grape-soft);border-left:6px solid var(--grape);border-radius:14px;padding:16px 18px;font-weight:700;line-height:1.65;margin-bottom:18px;white-space:pre-wrap}
+.script b{display:block;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--grape);margin-bottom:6px}
+.q{font-size:1.22rem;font-weight:900;line-height:1.55;white-space:pre-wrap;margin-bottom:20px}
+.opts{display:grid;gap:12px}
+.opt{min-height:56px;text-align:left;padding:14px 18px;border-radius:18px;border:3px solid var(--line);background:#fff;font-weight:800;font-size:1rem;color:var(--ink);box-shadow:0 4px 0 var(--line);display:flex;gap:12px;align-items:center;line-height:1.45}
+.opt .letter{flex:none;width:34px;height:34px;border-radius:50%;background:var(--grape-soft);color:var(--grape);display:grid;place-items:center;font-family:'Lilita One',cursive}
+.opt:hover{border-color:var(--grape-mid)}
+.opt.right{background:var(--lime-soft);border-color:var(--lime-dark);box-shadow:0 4px 0 var(--lime-dark)}
+.opt.right .letter{background:var(--lime);color:var(--ink)}
+.opt.wrong{background:#ffe4e6;border-color:#e11d48;box-shadow:0 4px 0 #e11d48}
+.opt.wrong .letter{background:#e11d48;color:#fff}
+.opt:disabled{cursor:default;opacity:1}
+.feedback{display:none;margin-top:18px;border-radius:18px;padding:16px 18px;font-weight:800;line-height:1.55}
+.feedback.show{display:block}
+.feedback.good{background:var(--lime-soft);border:3px solid var(--lime-dark);color:#3f6212}
+.feedback.bad{background:#fff1f2;border:3px solid #fda4af;color:#881337}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:56px;padding:13px 30px;border-radius:16px;border:3px solid;font-weight:900;font-size:1rem;letter-spacing:.05em;text-transform:uppercase}
+.btn-lime{background:var(--lime);border-color:var(--lime-dark);color:var(--ink);box-shadow:0 5px 0 var(--lime-dark)}
+.btn-grape{background:var(--grape);border-color:var(--grape-dark);color:#fff;box-shadow:0 5px 0 var(--grape-dark)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--lime-dark)}
+.btn[hidden]{display:none}
+.result{text-align:center;padding:16px 6px}
+.result .big{font-family:'Lilita One',cursive;font-size:clamp(3rem,12vw,4.6rem);color:var(--grape)}
+.result p{font-weight:800;color:var(--muted);line-height:1.55;margin:8px auto 22px;max-width:30em}
+footer{background:var(--ink);color:#c4b5fd;border-top:6px solid var(--lime);text-align:center;padding:26px 18px;font-weight:800}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+</style></head><body>
+<header class="topbar"><div class="topbar-in">
+<a class="logo" href="/" aria-label="al-ternative learning home"><span class="logo-badge" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="13" width="42" height="24" rx="12" fill="#8ee000" stroke="#2e1065" stroke-width="2.5"/><path d="M15 20v10M10 25h10" stroke="#6d28d9" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="22" r="3" fill="#6d28d9"/><circle cx="38" cy="28" r="3" fill="#4c1d95"/></svg></span><span class="logo-name">al-ternative<br><span>learn</span><em>ing</em></span></a>
+<a class="back" href="/exam-materials">← materials</a>
+</div></header>
+<main class="wrap">
+<span class="eyebrow">★ paraphrase · reading</span>
+<h1>paraphrase exercises</h1>
+<p class="lead">Same meaning, different words — 25 paraphrase questions from warm-up to boss level. Find the one option that truly keeps the meaning.</p>
+
+<div class="sets" id="sets" role="group" aria-label="Choose a set"></div>
+<div class="progress" aria-hidden="true"><i id="bar"></i></div>
+<div class="meta"><span id="counter"></span><span class="score" id="score"></span></div>
+<section class="card" id="card" aria-live="polite"></section>
+<div class="actions">
+<button class="btn btn-lime" id="next" hidden>next question →</button>
+<button class="btn btn-grape" id="restart" hidden>↻ play again</button>
+<a class="btn btn-grape" id="backBtn" href="/exam-materials" hidden>back to materials</a>
+</div>
+</main>
+<footer>al-ternative learning · play &amp; learn english!</footer>
+<script>
+"use strict";
+var SETS=[{"name": "Paraphrase 25", "questions": [{"q": "Paraphrase (1/25) — Level 1: Which sentence has the same meaning?\nThe library closes earlier on Sundays than on weekdays.", "o": ["The library opens earlier on Sundays than on weekdays.", "On Sundays, the library's closing time is earlier than on weekdays.", "The library is closed all day on Sundays.", "The library closes later on Sundays than on weekdays."], "c": 1, "script": "", "passage": "", "explanation": "The correct option restates the original meaning; the others reuse its words but change the meaning (earlier/later and open/close reversal).", "part": "Paraphrase", "level": "1", "topic": "Paraphrasing"}, {"q": "Paraphrase (2/25) — Level 1: Which sentence has the same meaning?\nMaria lent her dictionary to her brother.", "o": ["Maria borrowed a dictionary from her brother.", "Maria sold her dictionary to her brother.", "Maria's brother borrowed her dictionary from her.", "Maria's brother lent his dictionary to her."], "c": 2, "script": "", "passage": "", "explanation": "The correct option restates the original meaning; the others reuse its words but change the meaning (agent reversal: lend vs borrow).", "part": "Paraphrase", "level": "1", "topic": "Paraphrasing"}, {"q": "Paraphrase (3/25) — Level 1: Which sentence has the same meaning?\nThe train was delayed because of heavy snow.", "o": ["Heavy snow caused the train to run late.", "The delayed train caused the heavy snow.", "Despite the heavy snow, the train arrived on time.", "The train was cancelled because the snow had melted."], "c": 0, "script": "", "passage": "", "explanation": "The correct option restates the original meaning; the others reuse its words but change the meaning (cause and effect).", "part": "Paraphrase", "level": "1", "topic": "Paraphrasing"}, {"q": "Paraphrase (4/25) — Level 1: Which sentence has the same meaning?\nStudents must submit the assignment before Friday.", "o": ["Students may submit the assignment after Friday.", "Students must submit the assignment on Friday only.", "Students do not need to submit the assignment on Friday.", "The assignment has to be handed in earlier than Friday."], "c": 3, "script": "", "passage": "", "explanation": "The correct option restates the original meaning; the others reuse its words but change the meaning (deadline direction).", "part": "Paraphrase", "level": "1", "topic": "Paraphrasing"}, {"q": "Paraphrase (5/25) — Level 1: Which sentence has the same meaning?\nHe rarely drinks coffee in the morning.", "o": ["He drinks coffee every morning.", "He almost never drinks coffee in the morning.", "He only drinks coffee in the morning.", "He never drinks coffee at any time."], "c": 1, "script": "", "passage": "", "explanation": "The correct option restates the original meaning; the others reuse its words but change the meaning (frequency: rarely is not never).", "part": "Paraphrase", "level": "1", "topic": "Paraphrasing"}, {"q": "Paraphrase (6/25) — Level 2: Which sentence has the same meaning?\nThe ticket price increased from $50 to $65.", "o": ["The ticket price fell by $15.", "The ticket price increased to $15.", "The ticket price rose by $15.", "The ticket price decreased from $65 to $50."], "c": 2, "script": "", "passage": "", "explanation": "The correct option restates the original meaning; the others reuse its words but change the meaning (from/to numbers).", "part": "Paraphrase", "level": "2", "topic": "Paraphrasing"}, {"q": "Paraphrase (7/25) — Level 2: Which sentence has the same meaning?\nAlthough she was tired, she finished the report.", "o": ["She was too tired to finish the report.", "Because she was tired, she stopped writing the report.", "She finished the report because she had rested.", "Despite her tiredness, she completed the report."], "c": 3, "script": "", "passage": "", "explanation": "The correct option restates the original meaning; the others reuse its words but change the meaning (contrast vs cause).", "part": "Paraphrase", "level": "2", "topic": "Paraphrasing"}, {"q": "Paraphrase (8/25) — Level 2: Which sentence has the same meaning?\nOnly members are allowed to use the swimming pool.", "o": ["Non-members are not permitted to use the swimming pool.", "Members must use the swimming pool every day.", "Members are not allowed to use the swimming pool.", "Everyone is allowed to use the swimming pool."], "c": 0, "script": "", "passage": "", "explanation": "The correct option restates the original meaning; the others reuse its words but change the meaning (only = restriction).", "part": "Paraphrase", "level": "2", "topic": "Paraphrasing"}, {"q": "Paraphrase (9/25) — Level 2: Which sentence has the same meaning?\nAnna speaks French better than her brother does.", "o": ["Anna and her brother speak French equally well.", "Anna speaks only French to her brother.", "Anna's brother does not speak French as well as she does.", "Anna's brother speaks French better than she does."], "c": 2, "script": "", "passage": "", "explanation": "The correct option restates the original meaning; the others reuse its words but change the meaning (comparison reversal).", "part": "Paraphrase", "level": "2", "topic": "Paraphrasing"}, {"q": "Paraphrase (10/25) — Level 2: Which sentence has the same meaning?\nThe meeting has been postponed until next week.", "o": ["Next week's meeting has been brought forward to today.", "The meeting has been moved to a later time next week.", "The meeting has been cancelled for next week.", "The meeting was held earlier than planned."], "c": 1, "script": "", "passage": "", "explanation": "The correct option restates the original meaning; the others reuse its words but change the meaning (postpone = move later, not cancel).", "part": "Paraphrase", "level": "2", "topic": "Paraphrasing"}, {"q": "Paraphrase (11/25) — Level 3: Which sentence has the same meaning?\nFarmers have used less water since the new irrigation system was installed.", "o": ["The new irrigation system uses no water at all.", "Farmers stopped using water when the new system was installed.", "Farmers used less water before the new irrigation system was installed.", "Water use by farmers decreased after the new system was put in."], "c": 3, "script": "", "passage": "", "explanation": "The correct option restates the original meaning; the others reuse its words but change the meaning (since + change over time).", "part": "Paraphrase", "level": "3", "topic": "Paraphrasing"}, {"q": "Paraphrase (12/25) — Level 3: Which sentence has the same meaning?\nThis book is too difficult for beginners.", "o": ["Beginners are not advanced enough for this book.", "This book was written especially for beginners.", "Beginners find this book very easy.", "This book is difficult only for advanced readers."], "c": 0, "script": "", "passage": "", "explanation": "The correct option restates the original meaning; the others reuse its words but change the meaning (too ... for structure).", "part": "Paraphrase", "level": "3", "topic": "Paraphrasing"}, {"q": "Paraphrase (13/25) — Level 3: Which sentence has the same meaning?\nHe denied taking the money from the drawer.", "o": ["He admitted that he had taken the money.", "He said that he had not taken the money.", "He refused to take the money from the drawer.", "He accused someone else of taking the money."], "c": 1, "script": "", "passage": "", "explanation": "The correct option restates the original meaning; the others reuse its words but change the meaning (deny = say not true).", "part": "Paraphrase", "level": "3", "topic": "Paraphrasing"}, {"q": "Paraphrase (14/25) — Level 3: Which sentence has the same meaning?\nUnless the rain stops, the match will be cancelled.", "o": ["If the rain stops, the match will be cancelled.", "The rain will not affect the match.", "If the rain continues, the match will be cancelled.", "The match has already been cancelled because of rain."], "c": 2, "script": "", "passage": "", "explanation": "The correct option restates the original meaning; the others reuse its words but change the meaning (unless = if not).", "part": "Paraphrase", "level": "3", "topic": "Paraphrasing"}, {"q": "Paraphrase (15/25) — Level 3: Which sentence has the same meaning?\nMore people attended the concert than the organizers had expected.", "o": ["Exactly as many people attended as expected.", "The organizers expected more people than actually attended.", "Fewer people attended than the organizers had expected.", "Attendance at the concert exceeded the organizers' expectations."], "c": 3, "script": "", "passage": "", "explanation": "The correct option restates the original meaning; the others reuse its words but change the meaning (more than expected).", "part": "Paraphrase", "level": "3", "topic": "Paraphrasing"}, {"q": "Paraphrase (16/25) — Level 4: Which sentence has the same meaning?\nThe company's profits fell despite a rise in sales.", "o": ["Sales increased, but profits decreased.", "Profits rose because sales fell.", "Falling profits caused sales to rise.", "Both sales and profits rose."], "c": 0, "script": "", "passage": "", "explanation": "The correct option restates the original meaning; the others reuse its words but change the meaning (despite contrast).", "part": "Paraphrase", "level": "4", "topic": "Paraphrasing"}, {"q": "Paraphrase (17/25) — Level 4: Which sentence has the same meaning?\nShe had finished her homework before dinner.", "o": ["She finished her homework after dinner.", "She was still doing her homework during dinner.", "Her homework was completed prior to dinner.", "Dinner was finished before she started her homework."], "c": 2, "script": "", "passage": "", "explanation": "The correct option restates the original meaning; the others reuse its words but change the meaning (past perfect sequence).", "part": "Paraphrase", "level": "4", "topic": "Paraphrasing"}, {"q": "Paraphrase (18/25) — Level 4: Which sentence has the same meaning?\nNot all of the students passed the examination.", "o": ["None of the students passed the examination.", "All of the students failed the examination.", "Most of the students certainly passed the examination.", "Some of the students did not pass the examination."], "c": 3, "script": "", "passage": "", "explanation": "The correct option restates the original meaning; the others reuse its words but change the meaning (not all = some did not).", "part": "Paraphrase", "level": "4", "topic": "Paraphrasing"}, {"q": "Paraphrase (19/25) — Level 4: Which sentence has the same meaning?\nHe is too young to drive a car.", "o": ["He does not want to drive a car.", "He is not old enough to drive a car.", "He drives a car although he is young.", "He is old enough to drive a car."], "c": 1, "script": "", "passage": "", "explanation": "The correct option restates the original meaning; the others reuse its words but change the meaning (too young = not old enough).", "part": "Paraphrase", "level": "4", "topic": "Paraphrasing"}, {"q": "Paraphrase (20/25) — Level 4: Which sentence has the same meaning?\nBy the time we arrived, the film had already started.", "o": ["The film began before we got there.", "We arrived at exactly the moment the film started.", "The film had not started when we arrived.", "The film started after we arrived."], "c": 0, "script": "", "passage": "", "explanation": "The correct option restates the original meaning; the others reuse its words but change the meaning (by the time + past perfect).", "part": "Paraphrase", "level": "4", "topic": "Paraphrasing"}, {"q": "Paraphrase (21/25) — Level 5: Which sentence has the same meaning?\nResearch suggests that regular exercise may reduce stress.", "o": ["Research shows that exercise and stress are unrelated.", "Research proves that exercise completely eliminates stress.", "Research indicates that exercise can possibly lower stress.", "Research suggests that exercise increases stress."], "c": 2, "script": "", "passage": "", "explanation": "The correct option restates the original meaning; the others reuse its words but change the meaning (hedging: suggests/may).", "part": "Paraphrase", "level": "5", "topic": "Paraphrasing"}, {"q": "Paraphrase (22/25) — Level 5: Which sentence has the same meaning?\nThe city built the bridge to reduce traffic, but congestion worsened as more drivers began using the route.", "o": ["The bridge succeeded in reducing traffic because fewer drivers used the route.", "Although the bridge was intended to ease traffic, congestion became worse when more drivers used it.", "Congestion worsened first, so the city decided not to build the bridge.", "More drivers used the route because congestion had already disappeared."], "c": 1, "script": "", "passage": "", "explanation": "The correct option restates the original meaning; the others reuse its words but change the meaning (purpose vs result).", "part": "Paraphrase", "level": "5", "topic": "Paraphrasing"}, {"q": "Paraphrase (23/25) — Level 5: Which sentence has the same meaning?\nUnlike her predecessor, the new manager consults staff before making decisions.", "o": ["Both the new manager and her predecessor consult staff before decisions.", "The new manager never consults staff before making decisions.", "Staff make all the decisions for the new manager.", "The previous manager did not consult staff before decisions in the way the new manager does."], "c": 3, "script": "", "passage": "", "explanation": "The correct option restates the original meaning; the others reuse its words but change the meaning (unlike = contrast with predecessor).", "part": "Paraphrase", "level": "5", "topic": "Paraphrasing"}, {"q": "Paraphrase (24/25) — Level 5: Which sentence has the same meaning?\nHad she known about the traffic, she would have left earlier.", "o": ["She did not know about the traffic and did not leave earlier.", "She left earlier despite knowing about the traffic.", "If she knows about the traffic tomorrow, she will leave earlier.", "She knew about the traffic, so she left earlier."], "c": 0, "script": "", "passage": "", "explanation": "The correct option restates the original meaning; the others reuse its words but change the meaning (past unreal conditional).", "part": "Paraphrase", "level": "5", "topic": "Paraphrasing"}, {"q": "Paraphrase (25/25) — Level 5: Which sentence has the same meaning?\nAlthough the policy was intended to help small businesses, it has benefited large companies more.", "o": ["Small businesses have benefited because large companies were harmed by the policy.", "The policy has helped small businesses more than large companies, as intended.", "Large companies have gained more from the policy than the small businesses it was meant to help.", "The policy was intended to help large companies instead of small businesses."], "c": 2, "script": "", "passage": "", "explanation": "The correct option restates the original meaning; the others reuse its words but change the meaning (intention vs actual outcome).", "part": "Paraphrase", "level": "5", "topic": "Paraphrasing"}]}];
+var SCRIPT_LABEL="read this first";
+var setIdx=0,idx=0,score=0,answered=false;
+var card=document.getElementById('card'),bar=document.getElementById('bar'),
+counter=document.getElementById('counter'),scoreEl=document.getElementById('score'),
+nextBtn=document.getElementById('next'),restartBtn=document.getElementById('restart'),
+backBtn=document.getElementById('backBtn'),setsEl=document.getElementById('sets');
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function qs(){return SETS[setIdx].questions;}
+function renderSets(){
+  setsEl.innerHTML='';
+  if(SETS.length<2){setsEl.style.display='none';return;}
+  SETS.forEach(function(s,i){
+    var b=document.createElement('button');b.className='set-btn'+(i===setIdx?' active':'');
+    b.textContent=s.name;b.setAttribute('aria-pressed',i===setIdx?'true':'false');
+    b.addEventListener('click',function(){setIdx=i;start();});
+    setsEl.appendChild(b);
+  });
+}
+function start(){idx=0;score=0;renderSets();render();}
+function render(){
+  answered=false;nextBtn.hidden=true;restartBtn.hidden=true;backBtn.hidden=true;
+  var list=qs(),item=list[idx];
+  bar.style.width=(idx/list.length*100)+'%';
+  counter.textContent='Question '+(idx+1)+' of '+list.length+(SETS.length>1?' · '+SETS[setIdx].name:'');
+  scoreEl.textContent='★ score '+score;
+  var tags=[item.part,item.level,item.topic].filter(Boolean).map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join('');
+  var scriptText=item.passage||item.script;
+  var script=scriptText?'<div class="script"><b>'+esc(SCRIPT_LABEL)+'</b>'+esc(scriptText)+'</div>':'';
+  var opts=item.o.map(function(o,i){
+    return '<button class="opt" data-i="'+i+'"><span class="letter">'+'ABCDEF'[i]+'</span><span>'+esc(o)+'</span></button>';
+  }).join('');
+  card.innerHTML=(tags?'<div class="tags">'+tags+'</div>':'')+script+'<p class="q">'+esc(item.q)+'</p><div class="opts">'+opts+'</div><div class="feedback" id="fb"></div>';
+  card.querySelectorAll('.opt').forEach(function(btn){
+    btn.addEventListener('click',function(){answer(parseInt(btn.getAttribute('data-i'),10));});
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function answer(i){
+  if(answered)return;answered=true;
+  var item=qs()[idx],good=i===item.c;
+  if(good)score++;
+  scoreEl.textContent='★ score '+score;
+  card.querySelectorAll('.opt').forEach(function(btn,j){
+    btn.disabled=true;
+    if(j===item.c)btn.classList.add('right');
+    else if(j===i)btn.classList.add('wrong');
+  });
+  var fb=document.getElementById('fb');
+  fb.className='feedback show '+(good?'good':'bad');
+  fb.innerHTML=(good?'★ Correct! Great job.':'Not quite — the correct answer is '+'ABCDEF'[item.c]+'.')
+    +(item.explanation?'<br>'+esc(item.explanation):'');
+  nextBtn.textContent=idx+1<qs().length?'next question →':'see my score ★';
+  nextBtn.hidden=false;nextBtn.focus();
+}
+nextBtn.addEventListener('click',function(){
+  if(idx+1<qs().length){idx++;render();}
+  else{
+    var list=qs(),pct=Math.round(score/list.length*100);
+    bar.style.width='100%';counter.textContent='Finished · '+list.length+' questions';
+    var msg=pct>=90?'Outstanding — exam ready!':pct>=70?'Strong work — keep pushing!':pct>=50?'Good effort — review and try again!':'Every expert started somewhere — play again!';
+    card.innerHTML='<div class="result"><div class="big">'+score+' / '+list.length+'</div><p>'+pct+'% correct. '+msg+'</p></div>';
+    nextBtn.hidden=true;restartBtn.hidden=false;backBtn.hidden=false;
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+});
+restartBtn.addEventListener('click',start);
+start();
+</script></body></html>

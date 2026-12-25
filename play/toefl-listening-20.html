@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>toefl listening 20 — al-ternative learning</title>
+<meta name="description" content="TOEFL-style short conversations with implied-meaning questions. Read each dialogue script, then choose what the speaker really means.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--grape:#6d28d9;--grape-dark:#4c1d95;--grape-soft:#ede9fe;--grape-mid:#a78bfa;--lime:#8ee000;--lime-dark:#6ab000;--lime-soft:#f0fbd8;--ink:#2e1065;--muted:#6b5b95;--line:#e9e2fb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--ink);background:#fff;background-image:radial-gradient(circle,rgba(109,40,217,.13) 3px,transparent 3.5px),radial-gradient(circle,rgba(142,224,0,.26) 3px,transparent 3.5px);background-size:110px 110px,140px 140px;background-position:0 0,55px 70px;-webkit-tap-highlight-color:transparent}
+h1,h2,.display{font-family:'Lilita One',cursive;font-weight:400;text-transform:lowercase;line-height:1.05}
+a{text-decoration:none;color:inherit}button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--lime-dark);outline-offset:3px;border-radius:10px}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:3px solid var(--line)}
+.topbar-in{max-width:860px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;gap:11px;min-height:48px}
+.logo-badge{width:48px;height:48px;flex:none;background:var(--grape);border:3px solid var(--grape-dark);border-radius:15px;box-shadow:0 4px 0 var(--grape-dark);display:grid;place-items:center;transform:rotate(-4deg)}
+.logo-badge svg{width:38px;height:38px;display:block}
+.logo-name{font-family:'Lilita One',cursive;font-size:1.2rem;line-height:.95}
+.logo-name span{color:var(--grape)}.logo-name em{font-style:normal;color:var(--lime-dark)}
+.back{margin-left:auto;min-height:48px;display:inline-flex;align-items:center;padding:8px 16px;border-radius:14px;font-weight:900;color:var(--grape);border:3px solid var(--grape-mid);background:var(--grape-soft)}
+.wrap{max-width:860px;margin:0 auto;padding:26px 18px 60px}
+.eyebrow{display:inline-block;background:var(--lime-soft);border:3px solid var(--lime);color:#3f6212;font-weight:900;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;padding:6px 15px;border-radius:999px;transform:rotate(-1.5deg)}
+h1{font-size:clamp(2.2rem,8vw,3.6rem);margin:16px 0 10px}
+.lead{font-weight:800;color:var(--muted);line-height:1.55;max-width:38em;margin-bottom:20px}
+.note{background:var(--lime-soft);border:3px dashed var(--lime-dark);border-radius:18px;padding:14px 18px;font-weight:800;color:#3f6212;margin-bottom:20px;line-height:1.5}
+.sets{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.set-btn{min-height:52px;padding:11px 22px;border-radius:999px;border:3px solid var(--line);background:#fff;color:var(--muted);font-weight:900;box-shadow:0 4px 0 var(--line)}
+.set-btn.active{background:var(--grape);border-color:var(--grape-dark);color:#fff;box-shadow:0 4px 0 var(--grape-dark)}
+.progress{height:18px;border:3px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden;margin-bottom:8px}
+.progress i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,var(--lime) 0 14px,#a3e635 14px 28px);transition:width .35s ease}
+.meta{display:flex;justify-content:space-between;font-weight:900;color:var(--muted);margin-bottom:18px;flex-wrap:wrap;gap:8px}
+.meta .score{color:var(--grape)}
+.card{background:#fff;border:3px solid var(--line);border-radius:26px;box-shadow:0 5px 0 var(--line);padding:24px 22px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tag{font-size:.74rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px;border:2.5px solid var(--grape-mid);background:var(--grape-soft);color:var(--grape-dark)}
+.script{background:var(--grape-soft);border-left:6px solid var(--grape);border-radius:14px;padding:16px 18px;font-weight:700;line-height:1.65;margin-bottom:18px;white-space:pre-wrap}
+.script b{display:block;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--grape);margin-bottom:6px}
+.q{font-size:1.22rem;font-weight:900;line-height:1.55;white-space:pre-wrap;margin-bottom:20px}
+.opts{display:grid;gap:12px}
+.opt{min-height:56px;text-align:left;padding:14px 18px;border-radius:18px;border:3px solid var(--line);background:#fff;font-weight:800;font-size:1rem;color:var(--ink);box-shadow:0 4px 0 var(--line);display:flex;gap:12px;align-items:center;line-height:1.45}
+.opt .letter{flex:none;width:34px;height:34px;border-radius:50%;background:var(--grape-soft);color:var(--grape);display:grid;place-items:center;font-family:'Lilita One',cursive}
+.opt:hover{border-color:var(--grape-mid)}
+.opt.right{background:var(--lime-soft);border-color:var(--lime-dark);box-shadow:0 4px 0 var(--lime-dark)}
+.opt.right .letter{background:var(--lime);color:var(--ink)}
+.opt.wrong{background:#ffe4e6;border-color:#e11d48;box-shadow:0 4px 0 #e11d48}
+.opt.wrong .letter{background:#e11d48;color:#fff}
+.opt:disabled{cursor:default;opacity:1}
+.feedback{display:none;margin-top:18px;border-radius:18px;padding:16px 18px;font-weight:800;line-height:1.55}
+.feedback.show{display:block}
+.feedback.good{background:var(--lime-soft);border:3px solid var(--lime-dark);color:#3f6212}
+.feedback.bad{background:#fff1f2;border:3px solid #fda4af;color:#881337}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:56px;padding:13px 30px;border-radius:16px;border:3px solid;font-weight:900;font-size:1rem;letter-spacing:.05em;text-transform:uppercase}
+.btn-lime{background:var(--lime);border-color:var(--lime-dark);color:var(--ink);box-shadow:0 5px 0 var(--lime-dark)}
+.btn-grape{background:var(--grape);border-color:var(--grape-dark);color:#fff;box-shadow:0 5px 0 var(--grape-dark)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--lime-dark)}
+.btn[hidden]{display:none}
+.result{text-align:center;padding:16px 6px}
+.result .big{font-family:'Lilita One',cursive;font-size:clamp(3rem,12vw,4.6rem);color:var(--grape)}
+.result p{font-weight:800;color:var(--muted);line-height:1.55;margin:8px auto 22px;max-width:30em}
+footer{background:var(--ink);color:#c4b5fd;border-top:6px solid var(--lime);text-align:center;padding:26px 18px;font-weight:800}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+</style></head><body>
+<header class="topbar"><div class="topbar-in">
+<a class="logo" href="/" aria-label="al-ternative learning home"><span class="logo-badge" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="13" width="42" height="24" rx="12" fill="#8ee000" stroke="#2e1065" stroke-width="2.5"/><path d="M15 20v10M10 25h10" stroke="#6d28d9" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="22" r="3" fill="#6d28d9"/><circle cx="38" cy="28" r="3" fill="#4c1d95"/></svg></span><span class="logo-name">al-ternative<br><span>learn</span><em>ing</em></span></a>
+<a class="back" href="/exam-materials">← materials</a>
+</div></header>
+<main class="wrap">
+<span class="eyebrow">★ toefl · listening</span>
+<h1>toefl listening 20</h1>
+<p class="lead">TOEFL-style short conversations with implied-meaning questions. Read each dialogue script, then choose what the speaker really means.</p>
+<div class="note">🎧 Listening set: the dialogue/story script is shown on screen for this web version — read it like a listening transcript, then answer.</div>
+<div class="sets" id="sets" role="group" aria-label="Choose a set"></div>
+<div class="progress" aria-hidden="true"><i id="bar"></i></div>
+<div class="meta"><span id="counter"></span><span class="score" id="score"></span></div>
+<section class="card" id="card" aria-live="polite"></section>
+<div class="actions">
+<button class="btn btn-lime" id="next" hidden>next question →</button>
+<button class="btn btn-grape" id="restart" hidden>↻ play again</button>
+<a class="btn btn-grape" id="backBtn" href="/exam-materials" hidden>back to materials</a>
+</div>
+</main>
+<footer>al-ternative learning · play &amp; learn english!</footer>
+<script>
+"use strict";
+var SETS=[{"name": "TOEFL Listening", "questions": [{"q": "What does the man suggest the woman do?", "o": ["Return the book today", "Renew the book online", "Ask another student for the book", "Pay the late fee immediately"], "c": 1, "script": "Woman: My library book is due on Friday, but I still need it for my history paper. Man: You can renew it online as long as nobody else has reserved it.", "passage": "", "explanation": "The man suggests renewing the book online.", "part": "Part A", "level": "", "topic": "Suggestion"}, {"q": "What does the man imply about the lecture?", "o": ["It was shorter than expected", "It was difficult to understand", "It covered a new topic", "It was boring"], "c": 3, "script": "Woman: I thought the statistics lecture was fascinating. Man: If by fascinating you mean I checked the clock every five minutes, then yes, it was fascinating.", "passage": "", "explanation": "Checking the clock repeatedly implies that he found the lecture boring.", "part": "Part A", "level": "", "topic": "Implication and sarcasm"}, {"q": "Where does this conversation most likely take place?", "o": ["In a bookstore", "In a travel agency", "In a classroom", "In a post office"], "c": 0, "script": "Woman: Excuse me, where can I find an atlas of Southeast Asia? Man: The travel section is upstairs, next to the language books.", "passage": "", "explanation": "The travel section and language books indicate a bookstore.", "part": "Part A", "level": "", "topic": "Location"}, {"q": "How will the man probably get to campus tomorrow?", "o": ["By car", "By bicycle", "By bus", "On foot"], "c": 2, "script": "Woman: Are you driving to campus tomorrow? Man: I wish I could, but my car will still be at the repair shop, so I will have to take the bus.", "passage": "", "explanation": "Because his car is being repaired, he will take the bus.", "part": "Part A", "level": "", "topic": "Future plan"}, {"q": "What does the woman imply?", "o": ["She has already finished the assignment", "She forgot about the assignment", "She wants the professor to change the topic", "She is surprised by the new deadline"], "c": 3, "script": "Man: Professor Lee moved the deadline for the research proposal to next Monday. Woman: Really? She almost never gives extensions.", "passage": "", "explanation": "Her reaction shows surprise because extensions are unusual.", "part": "Part A", "level": "", "topic": "Implication"}, {"q": "What does the man mean?", "o": ["The apartment is too expensive", "The apartment is probably noisy", "The apartment is far from campus", "The apartment has no windows"], "c": 1, "script": "Woman: The apartment is bright, inexpensive, and only a block from the train station. Man: A block from the station? I hope you enjoy hearing trains at midnight.", "passage": "", "explanation": "He implies that trains near the apartment will make it noisy.", "part": "Part A", "level": "", "topic": "Implication"}, {"q": "What is the woman looking for?", "o": ["A laboratory partner", "A new textbook", "A part-time job", "A chemistry tutor"], "c": 0, "script": "Woman: My chemistry partner dropped the course yesterday, and our experiment is scheduled for Thursday. Man: You should ask Dr. Martin whether anyone else needs a partner.", "passage": "", "explanation": "Her partner left, so she needs a new laboratory partner.", "part": "Part A", "level": "", "topic": "Problem and need"}, {"q": "What does the man imply?", "o": ["He cannot find the article", "He disagrees with the article", "He has already read the article", "He wrote the article"], "c": 2, "script": "Woman: You really should read the article about sleep and memory before the seminar. Man: The one by Dr. Chen? Her example about musicians was especially interesting.", "passage": "", "explanation": "Mentioning a specific example shows that he has already read it.", "part": "Part A", "level": "", "topic": "Implication"}, {"q": "When will the woman probably meet her advisor?", "o": ["On Tuesday", "On Thursday", "On Friday", "Next week"], "c": 1, "script": "Woman: I was going to meet my advisor on Wednesday, but my biology laboratory ends too late. Man: Why not move it to Thursday morning? Woman: That works. I will email her today.", "passage": "", "explanation": "She accepts Thursday morning as the new meeting time.", "part": "Part A", "level": "", "topic": "Schedule change"}, {"q": "Why is the man uncertain about the internship?", "o": ["It does not pay enough", "It requires special training", "It starts during examinations", "It involves a long commute"], "c": 3, "script": "Woman: Are you going to accept the internship at the museum? Man: The work sounds perfect, but getting there would take almost two hours each way.", "passage": "", "explanation": "The long travel time makes him uncertain.", "part": "Part A", "level": "", "topic": "Reason"}, {"q": "What does the woman mean?", "o": ["The coffee shop is very crowded", "The coffee shop is closed", "She dislikes the coffee", "She has lost her table"], "c": 0, "script": "Man: Let us study at the coffee shop across from the library. Woman: At this hour? We would be lucky to find a place to stand, let alone a table.", "passage": "", "explanation": "She implies that the coffee shop will be extremely crowded.", "part": "Part A", "level": "", "topic": "Implication"}, {"q": "What will the man probably do next?", "o": ["Reserve a classroom", "Send an email to the class", "Print the handouts", "Buy a new printer"], "c": 2, "script": "Woman: The presentation slides are ready, but the students still need copies of the charts. Man: I will print thirty handouts before the workshop begins.", "passage": "", "explanation": "He says he will print the handouts.", "part": "Part A", "level": "", "topic": "Next action"}, {"q": "What is the main purpose of the conversation?", "o": ["To choose a course for next semester", "To discuss a student research project", "To complain about campus recycling bins", "To prepare for a final examination"], "c": 1, "script": "Woman: Professor Adams, I would like to study why students do not use the recycling bins near the cafeteria. I was planning to give everyone a long questionnaire. Man: That is a useful topic, but a long questionnaire may discourage students from answering carefully. You could begin with a short survey and then interview a smaller group in greater detail. Woman: I am worried that my survey questions might influence the answers. Man: Then test the questionnaire with five students first. If any question sounds leading or confusing, revise it before you collect your main data. Woman: So my next step is a small pilot survey? Man: Exactly. Bring me the revised questions next week, and we will decide how many interviews you need.", "passage": "", "explanation": "The student and professor discuss how to design her research project.", "part": "Part B", "level": "", "topic": "Main idea"}, {"q": "Why does the professor recommend interviews?", "o": ["They are easier to grade", "They replace the need for a survey", "They can be completed online", "They provide more detailed information"], "c": 3, "script": "Woman: Professor Adams, I would like to study why students do not use the recycling bins near the cafeteria. I was planning to give everyone a long questionnaire. Man: That is a useful topic, but a long questionnaire may discourage students from answering carefully. You could begin with a short survey and then interview a smaller group in greater detail. Woman: I am worried that my survey questions might influence the answers. Man: Then test the questionnaire with five students first. If any question sounds leading or confusing, revise it before you collect your main data. Woman: So my next step is a small pilot survey? Man: Exactly. Bring me the revised questions next week, and we will decide how many interviews you need.", "passage": "", "explanation": "Interviews with a smaller group can provide greater detail.", "part": "Part B", "level": "", "topic": "Detail"}, {"q": "What is the woman concerned about?", "o": ["Her questions may influence the answers", "There are too few recycling bins", "The professor may reject her topic", "Students may refuse to be interviewed"], "c": 0, "script": "Woman: Professor Adams, I would like to study why students do not use the recycling bins near the cafeteria. I was planning to give everyone a long questionnaire. Man: That is a useful topic, but a long questionnaire may discourage students from answering carefully. You could begin with a short survey and then interview a smaller group in greater detail. Woman: I am worried that my survey questions might influence the answers. Man: Then test the questionnaire with five students first. If any question sounds leading or confusing, revise it before you collect your main data. Woman: So my next step is a small pilot survey? Man: Exactly. Bring me the revised questions next week, and we will decide how many interviews you need.", "passage": "", "explanation": "She worries that her wording might influence respondents.", "part": "Part B", "level": "", "topic": "Concern"}, {"q": "What will the woman do next?", "o": ["Interview thirty students", "Write her final report", "Test her questionnaire with five students", "Move the recycling bins"], "c": 2, "script": "Woman: Professor Adams, I would like to study why students do not use the recycling bins near the cafeteria. I was planning to give everyone a long questionnaire. Man: That is a useful topic, but a long questionnaire may discourage students from answering carefully. You could begin with a short survey and then interview a smaller group in greater detail. Woman: I am worried that my survey questions might influence the answers. Man: Then test the questionnaire with five students first. If any question sounds leading or confusing, revise it before you collect your main data. Woman: So my next step is a small pilot survey? Man: Exactly. Bring me the revised questions next week, and we will decide how many interviews you need.", "passage": "", "explanation": "She will conduct a small pilot survey with five students.", "part": "Part B", "level": "", "topic": "Next step"}, {"q": "What is the talk mainly about?", "o": ["How shrimp are raised commercially", "Why tropical storms are becoming stronger", "How coastal cities build sea walls", "The ecological and protective value of mangroves"], "c": 3, "script": "Mangrove forests grow along sheltered tropical and subtropical coasts, where their roots stand in salty water. These roots slow down waves and trap sediment, reducing erosion and helping protect nearby communities during storms. The spaces among the roots also provide shelter and food for young fish, crabs, and shrimp, so mangroves support both marine life and local fisheries. Unfortunately, many mangrove areas have been cleared for ports, farms, and housing. Restoration is most successful when natural water movement is restored first; simply planting seedlings in an unsuitable place often fails. Protecting existing mangroves is therefore usually more effective than trying to replace them later.", "passage": "", "explanation": "The talk explains how mangroves protect coasts and support marine life.", "part": "Part C", "level": "", "topic": "Main idea"}, {"q": "According to the speaker, how do mangrove roots protect the coast?", "o": ["They block all ocean waves", "They slow waves and trap sediment", "They raise the temperature of the water", "They prevent storms from forming"], "c": 1, "script": "Mangrove forests grow along sheltered tropical and subtropical coasts, where their roots stand in salty water. These roots slow down waves and trap sediment, reducing erosion and helping protect nearby communities during storms. The spaces among the roots also provide shelter and food for young fish, crabs, and shrimp, so mangroves support both marine life and local fisheries. Unfortunately, many mangrove areas have been cleared for ports, farms, and housing. Restoration is most successful when natural water movement is restored first; simply planting seedlings in an unsuitable place often fails. Protecting existing mangroves is therefore usually more effective than trying to replace them later.", "passage": "", "explanation": "The roots slow waves and trap sediment, reducing erosion.", "part": "Part C", "level": "", "topic": "Detail"}, {"q": "Why are mangroves important to young shrimp?", "o": ["They provide fresh water", "They keep predators away from the ocean", "They offer shelter and food", "They help shrimp migrate inland"], "c": 2, "script": "Mangrove forests grow along sheltered tropical and subtropical coasts, where their roots stand in salty water. These roots slow down waves and trap sediment, reducing erosion and helping protect nearby communities during storms. The spaces among the roots also provide shelter and food for young fish, crabs, and shrimp, so mangroves support both marine life and local fisheries. Unfortunately, many mangrove areas have been cleared for ports, farms, and housing. Restoration is most successful when natural water movement is restored first; simply planting seedlings in an unsuitable place often fails. Protecting existing mangroves is therefore usually more effective than trying to replace them later.", "passage": "", "explanation": "The spaces among the roots provide shelter and food.", "part": "Part C", "level": "", "topic": "Detail"}, {"q": "What does the speaker suggest about mangrove restoration?", "o": ["Natural water movement should be restored first", "Seedlings should be planted in deeper water", "Existing forests should be replaced with farms", "Restoration works best during storms"], "c": 0, "script": "Mangrove forests grow along sheltered tropical and subtropical coasts, where their roots stand in salty water. These roots slow down waves and trap sediment, reducing erosion and helping protect nearby communities during storms. The spaces among the roots also provide shelter and food for young fish, crabs, and shrimp, so mangroves support both marine life and local fisheries. Unfortunately, many mangrove areas have been cleared for ports, farms, and housing. Restoration is most successful when natural water movement is restored first; simply planting seedlings in an unsuitable place often fails. Protecting existing mangroves is therefore usually more effective than trying to replace them later.", "passage": "", "explanation": "Successful restoration begins by restoring natural water movement.", "part": "Part C", "level": "", "topic": "Speaker suggestion"}]}];
+var SCRIPT_LABEL="dialogue script \u2014 read, then answer";
+var setIdx=0,idx=0,score=0,answered=false;
+var card=document.getElementById('card'),bar=document.getElementById('bar'),
+counter=document.getElementById('counter'),scoreEl=document.getElementById('score'),
+nextBtn=document.getElementById('next'),restartBtn=document.getElementById('restart'),
+backBtn=document.getElementById('backBtn'),setsEl=document.getElementById('sets');
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function qs(){return SETS[setIdx].questions;}
+function renderSets(){
+  setsEl.innerHTML='';
+  if(SETS.length<2){setsEl.style.display='none';return;}
+  SETS.forEach(function(s,i){
+    var b=document.createElement('button');b.className='set-btn'+(i===setIdx?' active':'');
+    b.textContent=s.name;b.setAttribute('aria-pressed',i===setIdx?'true':'false');
+    b.addEventListener('click',function(){setIdx=i;start();});
+    setsEl.appendChild(b);
+  });
+}
+function start(){idx=0;score=0;renderSets();render();}
+function render(){
+  answered=false;nextBtn.hidden=true;restartBtn.hidden=true;backBtn.hidden=true;
+  var list=qs(),item=list[idx];
+  bar.style.width=(idx/list.length*100)+'%';
+  counter.textContent='Question '+(idx+1)+' of '+list.length+(SETS.length>1?' · '+SETS[setIdx].name:'');
+  scoreEl.textContent='★ score '+score;
+  var tags=[item.part,item.level,item.topic].filter(Boolean).map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join('');
+  var scriptText=item.passage||item.script;
+  var script=scriptText?'<div class="script"><b>'+esc(SCRIPT_LABEL)+'</b>'+esc(scriptText)+'</div>':'';
+  var opts=item.o.map(function(o,i){
+    return '<button class="opt" data-i="'+i+'"><span class="letter">'+'ABCDEF'[i]+'</span><span>'+esc(o)+'</span></button>';
+  }).join('');
+  card.innerHTML=(tags?'<div class="tags">'+tags+'</div>':'')+script+'<p class="q">'+esc(item.q)+'</p><div class="opts">'+opts+'</div><div class="feedback" id="fb"></div>';
+  card.querySelectorAll('.opt').forEach(function(btn){
+    btn.addEventListener('click',function(){answer(parseInt(btn.getAttribute('data-i'),10));});
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function answer(i){
+  if(answered)return;answered=true;
+  var item=qs()[idx],good=i===item.c;
+  if(good)score++;
+  scoreEl.textContent='★ score '+score;
+  card.querySelectorAll('.opt').forEach(function(btn,j){
+    btn.disabled=true;
+    if(j===item.c)btn.classList.add('right');
+    else if(j===i)btn.classList.add('wrong');
+  });
+  var fb=document.getElementById('fb');
+  fb.className='feedback show '+(good?'good':'bad');
+  fb.innerHTML=(good?'★ Correct! Great job.':'Not quite — the correct answer is '+'ABCDEF'[item.c]+'.')
+    +(item.explanation?'<br>'+esc(item.explanation):'');
+  nextBtn.textContent=idx+1<qs().length?'next question →':'see my score ★';
+  nextBtn.hidden=false;nextBtn.focus();
+}
+nextBtn.addEventListener('click',function(){
+  if(idx+1<qs().length){idx++;render();}
+  else{
+    var list=qs(),pct=Math.round(score/list.length*100);
+    bar.style.width='100%';counter.textContent='Finished · '+list.length+' questions';
+    var msg=pct>=90?'Outstanding — exam ready!':pct>=70?'Strong work — keep pushing!':pct>=50?'Good effort — review and try again!':'Every expert started somewhere — play again!';
+    card.innerHTML='<div class="result"><div class="big">'+score+' / '+list.length+'</div><p>'+pct+'% correct. '+msg+'</p></div>';
+    nextBtn.hidden=true;restartBtn.hidden=false;backBtn.hidden=false;
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+});
+restartBtn.addEventListener('click',start);
+start();
+</script></body></html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>toefl structure practice — al-ternative learning</title>
+<meta name="description" content="40 practice questions on parallelism, inversion, reduced clauses and more — with an explanation for every answer.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--grape:#6d28d9;--grape-dark:#4c1d95;--grape-soft:#ede9fe;--grape-mid:#a78bfa;--lime:#8ee000;--lime-dark:#6ab000;--lime-soft:#f0fbd8;--ink:#2e1065;--muted:#6b5b95;--line:#e9e2fb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--ink);background:#fff;background-image:radial-gradient(circle,rgba(109,40,217,.13) 3px,transparent 3.5px),radial-gradient(circle,rgba(142,224,0,.26) 3px,transparent 3.5px);background-size:110px 110px,140px 140px;background-position:0 0,55px 70px;-webkit-tap-highlight-color:transparent}
+h1,h2,.display{font-family:'Lilita One',cursive;font-weight:400;text-transform:lowercase;line-height:1.05}
+a{text-decoration:none;color:inherit}button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--lime-dark);outline-offset:3px;border-radius:10px}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:3px solid var(--line)}
+.topbar-in{max-width:860px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;gap:11px;min-height:48px}
+.logo-badge{width:48px;height:48px;flex:none;background:var(--grape);border:3px solid var(--grape-dark);border-radius:15px;box-shadow:0 4px 0 var(--grape-dark);display:grid;place-items:center;transform:rotate(-4deg)}
+.logo-badge svg{width:38px;height:38px;display:block}
+.logo-name{font-family:'Lilita One',cursive;font-size:1.2rem;line-height:.95}
+.logo-name span{color:var(--grape)}.logo-name em{font-style:normal;color:var(--lime-dark)}
+.back{margin-left:auto;min-height:48px;display:inline-flex;align-items:center;padding:8px 16px;border-radius:14px;font-weight:900;color:var(--grape);border:3px solid var(--grape-mid);background:var(--grape-soft)}
+.wrap{max-width:860px;margin:0 auto;padding:26px 18px 60px}
+.eyebrow{display:inline-block;background:var(--lime-soft);border:3px solid var(--lime);color:#3f6212;font-weight:900;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;padding:6px 15px;border-radius:999px;transform:rotate(-1.5deg)}
+h1{font-size:clamp(2.2rem,8vw,3.6rem);margin:16px 0 10px}
+.lead{font-weight:800;color:var(--muted);line-height:1.55;max-width:38em;margin-bottom:20px}
+.note{background:var(--lime-soft);border:3px dashed var(--lime-dark);border-radius:18px;padding:14px 18px;font-weight:800;color:#3f6212;margin-bottom:20px;line-height:1.5}
+.sets{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.set-btn{min-height:52px;padding:11px 22px;border-radius:999px;border:3px solid var(--line);background:#fff;color:var(--muted);font-weight:900;box-shadow:0 4px 0 var(--line)}
+.set-btn.active{background:var(--grape);border-color:var(--grape-dark);color:#fff;box-shadow:0 4px 0 var(--grape-dark)}
+.progress{height:18px;border:3px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden;margin-bottom:8px}
+.progress i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,var(--lime) 0 14px,#a3e635 14px 28px);transition:width .35s ease}
+.meta{display:flex;justify-content:space-between;font-weight:900;color:var(--muted);margin-bottom:18px;flex-wrap:wrap;gap:8px}
+.meta .score{color:var(--grape)}
+.card{background:#fff;border:3px solid var(--line);border-radius:26px;box-shadow:0 5px 0 var(--line);padding:24px 22px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tag{font-size:.74rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px;border:2.5px solid var(--grape-mid);background:var(--grape-soft);color:var(--grape-dark)}
+.script{background:var(--grape-soft);border-left:6px solid var(--grape);border-radius:14px;padding:16px 18px;font-weight:700;line-height:1.65;margin-bottom:18px;white-space:pre-wrap}
+.script b{display:block;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--grape);margin-bottom:6px}
+.q{font-size:1.22rem;font-weight:900;line-height:1.55;white-space:pre-wrap;margin-bottom:20px}
+.opts{display:grid;gap:12px}
+.opt{min-height:56px;text-align:left;padding:14px 18px;border-radius:18px;border:3px solid var(--line);background:#fff;font-weight:800;font-size:1rem;color:var(--ink);box-shadow:0 4px 0 var(--line);display:flex;gap:12px;align-items:center;line-height:1.45}
+.opt .letter{flex:none;width:34px;height:34px;border-radius:50%;background:var(--grape-soft);color:var(--grape);display:grid;place-items:center;font-family:'Lilita One',cursive}
+.opt:hover{border-color:var(--grape-mid)}
+.opt.right{background:var(--lime-soft);border-color:var(--lime-dark);box-shadow:0 4px 0 var(--lime-dark)}
+.opt.right .letter{background:var(--lime);color:var(--ink)}
+.opt.wrong{background:#ffe4e6;border-color:#e11d48;box-shadow:0 4px 0 #e11d48}
+.opt.wrong .letter{background:#e11d48;color:#fff}
+.opt:disabled{cursor:default;opacity:1}
+.feedback{display:none;margin-top:18px;border-radius:18px;padding:16px 18px;font-weight:800;line-height:1.55}
+.feedback.show{display:block}
+.feedback.good{background:var(--lime-soft);border:3px solid var(--lime-dark);color:#3f6212}
+.feedback.bad{background:#fff1f2;border:3px solid #fda4af;color:#881337}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:56px;padding:13px 30px;border-radius:16px;border:3px solid;font-weight:900;font-size:1rem;letter-spacing:.05em;text-transform:uppercase}
+.btn-lime{background:var(--lime);border-color:var(--lime-dark);color:var(--ink);box-shadow:0 5px 0 var(--lime-dark)}
+.btn-grape{background:var(--grape);border-color:var(--grape-dark);color:#fff;box-shadow:0 5px 0 var(--grape-dark)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--lime-dark)}
+.btn[hidden]{display:none}
+.result{text-align:center;padding:16px 6px}
+.result .big{font-family:'Lilita One',cursive;font-size:clamp(3rem,12vw,4.6rem);color:var(--grape)}
+.result p{font-weight:800;color:var(--muted);line-height:1.55;margin:8px auto 22px;max-width:30em}
+footer{background:var(--ink);color:#c4b5fd;border-top:6px solid var(--lime);text-align:center;padding:26px 18px;font-weight:800}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+</style></head><body>
+<header class="topbar"><div class="topbar-in">
+<a class="logo" href="/" aria-label="al-ternative learning home"><span class="logo-badge" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="13" width="42" height="24" rx="12" fill="#8ee000" stroke="#2e1065" stroke-width="2.5"/><path d="M15 20v10M10 25h10" stroke="#6d28d9" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="22" r="3" fill="#6d28d9"/><circle cx="38" cy="28" r="3" fill="#4c1d95"/></svg></span><span class="logo-name">al-ternative<br><span>learn</span><em>ing</em></span></a>
+<a class="back" href="/exam-materials">← materials</a>
+</div></header>
+<main class="wrap">
+<span class="eyebrow">★ toefl · grammar</span>
+<h1>toefl structure practice</h1>
+<p class="lead">40 practice questions on parallelism, inversion, reduced clauses and more — with an explanation for every answer.</p>
+
+<div class="sets" id="sets" role="group" aria-label="Choose a set"></div>
+<div class="progress" aria-hidden="true"><i id="bar"></i></div>
+<div class="meta"><span id="counter"></span><span class="score" id="score"></span></div>
+<section class="card" id="card" aria-live="polite"></section>
+<div class="actions">
+<button class="btn btn-lime" id="next" hidden>next question →</button>
+<button class="btn btn-grape" id="restart" hidden>↻ play again</button>
+<a class="btn btn-grape" id="backBtn" href="/exam-materials" hidden>back to materials</a>
+</div>
+</main>
+<footer>al-ternative learning · play &amp; learn english!</footer>
+<script>
+"use strict";
+var SETS=[{"name": "Practice Set", "questions": [{"q": "A vaccine is approved for general use when its benefits are demonstrated or ______ in clinical trials.", "o": ["confirm", "confirmed", "confirms", "confirming"], "c": 1, "script": "", "passage": "", "explanation": "Confirmed parallels demonstrated after are.", "part": "Sentence Completion", "level": "", "topic": "Passive parallelism"}, {"q": "Volcanic ash is collected and analyzed ______ the composition of underground magma.", "o": ["to determining", "to be determined", "to the determining", "to determine"], "c": 3, "script": "", "passage": "", "explanation": "To determine expresses the purpose of the analysis.", "part": "Sentence Completion", "level": "", "topic": "Purpose infinitive"}, {"q": "Magnetic fields can influence moving charges even ______ separated by a vacuum.", "o": ["if there are", "they are", "if they are", "are they"], "c": 2, "script": "", "passage": "", "explanation": "Even if introduces the concessive condition.", "part": "Sentence Completion", "level": "", "topic": "Even if clause"}, {"q": "The nocturnal owl hunts small mammals ______ and returns to its roost before dawn.", "o": ["of the night", "at night", "for the night", "nighttime"], "c": 1, "script": "", "passage": "", "explanation": "At night is the standard adverbial phrase.", "part": "Sentence Completion", "level": "", "topic": "Adverbial phrase"}, {"q": "By the nineteenth century, engineers had discovered that steam could ______ power locomotives across long distances.", "o": ["be used to", "use to", "been used to", "using it to"], "c": 0, "script": "", "passage": "", "explanation": "Could be used to is the modal passive form.", "part": "Sentence Completion", "level": "", "topic": "Modal passive"}, {"q": "______, often preserved in amber, provide evidence of ancient insect species.", "o": ["Ancient fossils", "Ancient and preserved", "Preserve anciently", "Preserving its antiquity"], "c": 0, "script": "", "passage": "", "explanation": "A plural noun subject is required by provide.", "part": "Sentence Completion", "level": "", "topic": "Plural subject with reduced relative"}, {"q": "Marie Curie's notebooks, written in a ______ style, contain detailed records of her experiments.", "o": ["precisely and methodically", "precise and methodical", "precise and methodically", "precision and method"], "c": 1, "script": "", "passage": "", "explanation": "Both modifiers of style must be adjectives.", "part": "Sentence Completion", "level": "", "topic": "Parallel adjectives before a noun"}, {"q": "Since the 1990s, studying ocean currents ______ increasingly important for climate prediction.", "o": ["becomes", "become", "has become", "has became"], "c": 2, "script": "", "passage": "", "explanation": "The gerund subject is singular; since requires has become.", "part": "Sentence Completion", "level": "", "topic": "Gerund subject and present perfect"}, {"q": "The rapid growth of the railway led to industrial expansion and ______ for skilled engineers.", "o": ["to demand", "demanded for", "for they demanded", "a demand"], "c": 3, "script": "", "passage": "", "explanation": "A demand parallels industrial expansion as a noun phrase.", "part": "Sentence Completion", "level": "", "topic": "Parallel noun phrases after led to"}, {"q": "Laboratory simulations allow students to practice surgical techniques ______ harming actual patients.", "o": ["while their risking", "are they risking", "without risking", "risking they"], "c": 2, "script": "", "passage": "", "explanation": "Without risking is the reduced adverbial form.", "part": "Sentence Completion", "level": "", "topic": "Reduced adverbial clause"}, {"q": "Modern telescopes allow astronomers to observe distant galaxies earlier ______ than was possible a century ago.", "o": ["and more clear", "clear and more", "clearly and more", "and more clearly"], "c": 3, "script": "", "passage": "", "explanation": "More clearly parallels earlier as an adverb.", "part": "Sentence Completion", "level": "", "topic": "Parallel comparative adverbs"}, {"q": "Safety regulations require that laboratories store chemicals away from ______.", "o": ["electrically equipped", "electrical equipment", "equipment, electrically", "electricity equipped"], "c": 1, "script": "", "passage": "", "explanation": "Electrical equipment is the required adjective-noun phrase.", "part": "Sentence Completion", "level": "", "topic": "Adjective and noun word form"}, {"q": "No historian ______ the manuscript was copied in the twelfth century or later.", "o": ["know whether", "knows even", "know who", "knows whether"], "c": 3, "script": "", "passage": "", "explanation": "No historian is singular, and whether introduces the alternatives.", "part": "Sentence Completion", "level": "", "topic": "Noun clause with whether"}, {"q": "Fossil evidence suggests that early primates inhabited central Africa ______ 30 million years ago.", "o": ["as long as", "as long", "then it was", "than it was"], "c": 0, "script": "", "passage": "", "explanation": "As long as 30 million years ago expresses remote time.", "part": "Sentence Completion", "level": "", "topic": "As long as time expression"}, {"q": "The upper canopy of a rainforest receives more sunlight ______ the forest floor.", "o": ["than does", "than do", "than it does", "than they do"], "c": 0, "script": "", "passage": "", "explanation": "Singular canopy takes does, inverted after than.", "part": "Sentence Completion", "level": "", "topic": "Comparative inversion and agreement"}, {"q": "Silk was so valuable in medieval Europe that it has to be transported under armed guard.", "o": ["so valuable", "medieval Europe", "it has", "armed guard"], "c": 2, "script": "", "passage": "", "explanation": "Past was requires it had.", "part": "Error Identification", "level": "", "topic": "Tense sequence"}, {"q": "The museum holds a regular annually exhibition of photographs from local artists.", "o": ["regular", "annually", "exhibition", "local artists"], "c": 1, "script": "", "passage": "", "explanation": "Annually should be the adjective annual before exhibition.", "part": "Error Identification", "level": "", "topic": "Adjective versus adverb"}, {"q": "To preventing foods from spoiling during storage, preservatives are commonly added by manufacturers.", "o": ["To preventing", "from spoiling", "during storage", "by manufacturers"], "c": 0, "script": "", "passage": "", "explanation": "To preventing should be to prevent.", "part": "Error Identification", "level": "", "topic": "Purpose infinitive"}, {"q": "The health of communities in arid regions is influenced by the available of clean water.", "o": ["arid regions", "is influenced", "the available", "clean water"], "c": 2, "script": "", "passage": "", "explanation": "Available should be the noun availability.", "part": "Error Identification", "level": "", "topic": "Noun word form"}, {"q": "Antibiotics destroy infection-caused bacteria in patients with severe illness.", "o": ["Antibiotics destroy", "infection-caused bacteria", "in patients", "severe illness"], "c": 1, "script": "", "passage": "", "explanation": "Bacteria cause infection, so infection-causing is required.", "part": "Error Identification", "level": "", "topic": "Compound adjective -causing"}, {"q": "Charities provide housing for families who cannot support themself during a crisis.", "o": ["provide housing", "for families", "cannot support", "themself"], "c": 3, "script": "", "passage": "", "explanation": "Families requires themselves, not themself.", "part": "Error Identification", "level": "", "topic": "Reflexive pronoun"}, {"q": "Certain species of frogs emerge to feed every night and remain hidden each days.", "o": ["species of", "emerge to", "every night", "each days"], "c": 3, "script": "", "passage": "", "explanation": "Each requires the singular day.", "part": "Error Identification", "level": "", "topic": "Each plus singular"}, {"q": "Aspartame, derived from amino acids, is about 200 times as sweeter as sugar.", "o": ["derived from", "amino acids", "times as", "sweeter as"], "c": 3, "script": "", "passage": "", "explanation": "As sweet as is required, not as sweeter as.", "part": "Error Identification", "level": "", "topic": "As...as comparative"}, {"q": "In some cities, it has illegal to park a vehicle beside a fire hydrant at night.", "o": ["some cities", "it has", "beside a", "at night"], "c": 1, "script": "", "passage": "", "explanation": "It has should be it is in this fixed expression.", "part": "Error Identification", "level": "", "topic": "Dummy it is"}, {"q": "Because of attitudes influence behavior, psychologists study how opinions are formed.", "o": ["Because of", "attitudes influence", "psychologists study", "are formed"], "c": 0, "script": "", "passage": "", "explanation": "A clause follows, so because is required.", "part": "Error Identification", "level": "", "topic": "Because versus because of"}, {"q": "Of all marine mammals, the blue whale is the large.", "o": ["Of all", "marine mammals", "blue whale", "the large"], "c": 3, "script": "", "passage": "", "explanation": "The large should be the largest.", "part": "Error Identification", "level": "", "topic": "Superlative"}, {"q": "Most students are surprising to discover how quickly a language can change over time.", "o": ["Most students", "are surprising", "how quickly", "over time"], "c": 1, "script": "", "passage": "", "explanation": "People feel surprised; surprising describes a thing.", "part": "Error Identification", "level": "", "topic": "-ed/-ing adjective"}, {"q": "The orbit of a planet is determined by attraction between celestial body.", "o": ["orbit of", "is determined", "between", "celestial body"], "c": 3, "script": "", "passage": "", "explanation": "Between requires the plural bodies here.", "part": "Error Identification", "level": "", "topic": "Between plus plural"}, {"q": "What the ancient continent broke apart remains uncertain because geologists lack sufficient evidence.", "o": ["What the", "ancient continent", "broke apart", "sufficient evidence"], "c": 0, "script": "", "passage": "", "explanation": "When, not what, introduces the time clause.", "part": "Error Identification", "level": "", "topic": "Question word choice"}, {"q": "Regular exercise in adults affect both cardiovascular health and mental health.", "o": ["Regular exercise", "in adults", "affect both", "mental health"], "c": 2, "script": "", "passage": "", "explanation": "Exercise is singular, so affects is required.", "part": "Error Identification", "level": "", "topic": "Subject-verb agreement"}, {"q": "In dry regions, there are a little desert plants that survive without rainfall.", "o": ["dry regions", "there are", "a little", "desert plants"], "c": 2, "script": "", "passage": "", "explanation": "Plants are countable, so few is required.", "part": "Error Identification", "level": "", "topic": "Few versus a little"}, {"q": "Lifting and assembly heavy objects are tasks that advanced robots can perform in factories.", "o": ["and assembly", "heavy objects", "are tasks", "in factories"], "c": 0, "script": "", "passage": "", "explanation": "Assembly should be assembling, parallel to lifting.", "part": "Error Identification", "level": "", "topic": "Parallel gerunds"}, {"q": "The plateau, whose soil is not suit to grow wheat, receives very little rainfall each year.", "o": ["whose soil", "not suit", "to grow", "little rainfall"], "c": 1, "script": "", "passage": "", "explanation": "Not suit should be not suited.", "part": "Error Identification", "level": "", "topic": "Suited to"}, {"q": "Although Iceland is small, its climate varies from one region to others in winter.", "o": ["Iceland", "its climate", "to others", "in winter"], "c": 2, "script": "", "passage": "", "explanation": "One region pairs with another, not others.", "part": "Error Identification", "level": "", "topic": "One...another"}, {"q": "During a drought, farmers may be forced to conserve water and to reduction their use of irrigation.", "o": ["be forced", "to conserve", "to reduction", "irrigation"], "c": 2, "script": "", "passage": "", "explanation": "To reduction should be to reduce, parallel to to conserve.", "part": "Error Identification", "level": "", "topic": "Infinitive versus noun"}, {"q": "An example of economy fluctuations is provided by the recent recession in the housing market.", "o": ["An example", "economy fluctuations", "is provided", "housing market"], "c": 1, "script": "", "passage": "", "explanation": "Economy should be the adjective economic.", "part": "Error Identification", "level": "", "topic": "Noun versus adjective"}, {"q": "How does technology influences communication is investigated by sociologists in modern workplaces.", "o": ["How does", "technology influences", "is investigated", "modern workplaces"], "c": 0, "script": "", "passage": "", "explanation": "Embedded questions use statement order: how technology influences.", "part": "Error Identification", "level": "", "topic": "Embedded question word order"}, {"q": "Its died founders are honored by the memorial for their advice and courage.", "o": ["Its died", "are honored", "the memorial", "and courage"], "c": 0, "script": "", "passage": "", "explanation": "Died is a verb form; deceased or dead is needed.", "part": "Error Identification", "level": "", "topic": "Dead/deceased word form"}, {"q": "Without adequate shelter, a person cannot survive prolonged exposure to extreme cold in desert.", "o": ["adequate shelter", "a person", "prolonged exposure", "in desert"], "c": 3, "script": "", "passage": "", "explanation": "In desert should be in the desert.", "part": "Error Identification", "level": "", "topic": "Missing article"}, {"q": "Charles Darwin transformed scientific understanding of species through books that he written about evolution.", "o": ["transformed scientific", "understanding of", "through books", "he written"], "c": 3, "script": "", "passage": "", "explanation": "He written should be he wrote.", "part": "Error Identification", "level": "", "topic": "Relative clause verb form"}]}];
+var SCRIPT_LABEL="read this first";
+var setIdx=0,idx=0,score=0,answered=false;
+var card=document.getElementById('card'),bar=document.getElementById('bar'),
+counter=document.getElementById('counter'),scoreEl=document.getElementById('score'),
+nextBtn=document.getElementById('next'),restartBtn=document.getElementById('restart'),
+backBtn=document.getElementById('backBtn'),setsEl=document.getElementById('sets');
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function qs(){return SETS[setIdx].questions;}
+function renderSets(){
+  setsEl.innerHTML='';
+  if(SETS.length<2){setsEl.style.display='none';return;}
+  SETS.forEach(function(s,i){
+    var b=document.createElement('button');b.className='set-btn'+(i===setIdx?' active':'');
+    b.textContent=s.name;b.setAttribute('aria-pressed',i===setIdx?'true':'false');
+    b.addEventListener('click',function(){setIdx=i;start();});
+    setsEl.appendChild(b);
+  });
+}
+function start(){idx=0;score=0;renderSets();render();}
+function render(){
+  answered=false;nextBtn.hidden=true;restartBtn.hidden=true;backBtn.hidden=true;
+  var list=qs(),item=list[idx];
+  bar.style.width=(idx/list.length*100)+'%';
+  counter.textContent='Question '+(idx+1)+' of '+list.length+(SETS.length>1?' · '+SETS[setIdx].name:'');
+  scoreEl.textContent='★ score '+score;
+  var tags=[item.part,item.level,item.topic].filter(Boolean).map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join('');
+  var scriptText=item.passage||item.script;
+  var script=scriptText?'<div class="script"><b>'+esc(SCRIPT_LABEL)+'</b>'+esc(scriptText)+'</div>':'';
+  var opts=item.o.map(function(o,i){
+    return '<button class="opt" data-i="'+i+'"><span class="letter">'+'ABCDEF'[i]+'</span><span>'+esc(o)+'</span></button>';
+  }).join('');
+  card.innerHTML=(tags?'<div class="tags">'+tags+'</div>':'')+script+'<p class="q">'+esc(item.q)+'</p><div class="opts">'+opts+'</div><div class="feedback" id="fb"></div>';
+  card.querySelectorAll('.opt').forEach(function(btn){
+    btn.addEventListener('click',function(){answer(parseInt(btn.getAttribute('data-i'),10));});
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function answer(i){
+  if(answered)return;answered=true;
+  var item=qs()[idx],good=i===item.c;
+  if(good)score++;
+  scoreEl.textContent='★ score '+score;
+  card.querySelectorAll('.opt').forEach(function(btn,j){
+    btn.disabled=true;
+    if(j===item.c)btn.classList.add('right');
+    else if(j===i)btn.classList.add('wrong');
+  });
+  var fb=document.getElementById('fb');
+  fb.className='feedback show '+(good?'good':'bad');
+  fb.innerHTML=(good?'★ Correct! Great job.':'Not quite — the correct answer is '+'ABCDEF'[item.c]+'.')
+    +(item.explanation?'<br>'+esc(item.explanation):'');
+  nextBtn.textContent=idx+1<qs().length?'next question →':'see my score ★';
+  nextBtn.hidden=false;nextBtn.focus();
+}
+nextBtn.addEventListener('click',function(){
+  if(idx+1<qs().length){idx++;render();}
+  else{
+    var list=qs(),pct=Math.round(score/list.length*100);
+    bar.style.width='100%';counter.textContent='Finished · '+list.length+' questions';
+    var msg=pct>=90?'Outstanding — exam ready!':pct>=70?'Strong work — keep pushing!':pct>=50?'Good effort — review and try again!':'Every expert started somewhere — play again!';
+    card.innerHTML='<div class="result"><div class="big">'+score+' / '+list.length+'</div><p>'+pct+'% correct. '+msg+'</p></div>';
+    nextBtn.hidden=true;restartBtn.hidden=false;backBtn.hidden=false;
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+});
+restartBtn.addEventListener('click',start);
+start();
+</script></body></html>
