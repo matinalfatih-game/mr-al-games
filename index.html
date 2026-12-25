@@ -4,7 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>al-ternative learning — play &amp; learn english!</title>
-<meta name="description" content="8 ready-to-play English quests, 230+ questions. Listening, grammar, reading and exams — pick a node and press play.">
+<meta name="description" content="8 ready-to-play English quests, 230+ questions. Listening, grammar, reading and dungeon games — pick a node and press play.">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
@@ -125,6 +127,7 @@ button{font-family:inherit;cursor:pointer}
 .node{flex:none;width:118px;height:118px;border-radius:50%;border:4px solid var(--ink);overflow:hidden;position:relative;box-shadow:0 7px 0 var(--ink);background:var(--grape-soft);z-index:1;transition:transform .18s ease}
 .node:hover{transform:scale(1.05) rotate(-2deg)}
 .node img{width:100%;height:100%;object-fit:cover}
+.node>svg.cover-art{width:100%;height:100%;display:block}
 .node-disc{display:grid;place-items:center}
 .disc-grape{background:radial-gradient(circle at 32% 28%,#8b5cf6,var(--grape) 65%)}
 .disc-lime{background:radial-gradient(circle at 32% 28%,#bef264,var(--lime) 65%)}
@@ -202,16 +205,17 @@ footer{margin-top:56px;background:var(--ink);color:#e9e2fb;border-top:6px solid 
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
   .reveal{opacity:1;transform:none}
 }
+.logo-img{height:54px;width:auto;display:block;flex:none}
+.foot-logo{display:inline-block;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:8px 14px;box-shadow:0 5px 0 rgba(0,0,0,.35)}
+.foot-logo img{height:56px;width:auto;display:block}
+@media(max-width:640px){.logo-img{height:44px}}
 </style>
 </head>
 <body>
 
 <header class="topbar">
   <div class="topbar-in">
-    <a class="logo" href="/" aria-label="al-ternative learning home">
-      <span class="logo-badge" aria-hidden="true"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><rect x="3" y="13" width="42" height="24" rx="12" fill="#8ee000" stroke="#2e1065" stroke-width="2.5"/><path d="M15 20v10M10 25h10" stroke="#6d28d9" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="22" r="3" fill="#6d28d9"/><circle cx="38" cy="28" r="3" fill="#4c1d95"/></svg></span>
-      <span class="logo-name">al-ternative<br><span>learn</span><em>ing</em></span>
-    </a>
+    <a class="logo" href="/" aria-label="al-ternative learning home"><img class="logo-img" src="/assets/logo-al-ternative.png" alt="al-ternative learning" width="641" height="168"></a>
     <nav class="nav" aria-label="Main">
       <a href="/" class="active">Home</a>
       <a href="/exam-materials">Exam &amp; Materials</a>
@@ -226,7 +230,7 @@ footer{margin-top:56px;background:var(--ink);color:#e9e2fb;border-top:6px solid 
   <section class="hero">
     <span class="eyebrow">★ free to play · no sign-up needed</span>
     <h1>play <span class="g">&amp;</span> learn <span class="l">english!</span></h1>
-    <p class="lead">Eight bite-size quests are waiting on the path below — listening, grammar, reading and real exams. Pick a node, press play, and beat your best score. You&rsquo;ve got this!</p>
+    <p class="lead">Eight bite-size quests are waiting on the path below — listening, grammar, reading and dungeon doors. Pick a node, press play, and beat your best score. You&rsquo;ve got this!</p>
     <div class="hero-cta">
       <a class="btn btn-lime btn-huge" href="#quests">▶ play now</a>
       <a class="btn btn-grape btn-huge" href="/exam-materials" style="box-shadow:0 7px 0 var(--grape-dark)">exam &amp; materials</a>
@@ -296,10 +300,6 @@ footer{margin-top:56px;background:var(--ink);color:#e9e2fb;border-top:6px solid 
         <span class="orb orb-soft"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20 6.5 6.5 12 3l5.5 3.5L20 20l-5.5-3L12 20l-2.5-3z" fill="#6d28d9" stroke="#2e1065" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="10" r="2" fill="#8ee000"/></svg></span>
         Grammar<small>structure power</small>
       </a>
-      <a class="bubble" href="/exam-materials">
-        <span class="orb orb-grape"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="#8ee000" stroke="#2e1065" stroke-width="1.7"/><path d="M12 9v4l3 2" stroke="#2e1065" stroke-width="2.2" stroke-linecap="round"/><path d="M9 2.5h6" stroke="#2e1065" stroke-width="2.4" stroke-linecap="round"/></svg></span>
-        Exams<small>beat the clock</small>
-      </a>
     </div>
   </section>
 
@@ -321,7 +321,7 @@ footer{margin-top:56px;background:var(--ink);color:#e9e2fb;border-top:6px solid 
       <div class="node-row reveal">
         <a class="node" href="/play/talk-to-neighbor" aria-label="Play Listening — Simple Present and Past">
           <span class="ribbon">new!</span>
-          <img src="/assets/opt-cover-ttn.webp" alt="Talk to Neighbor listening quest cover" width="236" height="236" loading="lazy">
+          <svg class="cover-art" viewBox="0 0 236 236" aria-hidden="true"><defs><radialGradient id="cvLis" cx="32%" cy="26%" r="85%"><stop offset="0%" stop-color="#8b5cf6"/><stop offset="70%" stop-color="#6d28d9"/></radialGradient></defs><rect width="236" height="236" fill="url(#cvLis)"/><g fill="#8ee000"><circle cx="34" cy="40" r="6"/><circle cx="206" cy="58" r="5"/><circle cx="196" cy="196" r="7"/><circle cx="40" cy="202" r="5"/></g><g fill="#fff" opacity=".8"><circle cx="66" cy="26" r="3.5"/><circle cx="176" cy="30" r="3.5"/><circle cx="216" cy="128" r="3.5"/></g><path d="M52 138a66 66 0 0 1 132 0" fill="none" stroke="#2e1065" stroke-width="17" stroke-linecap="round"/><path d="M52 138a66 66 0 0 1 132 0" fill="none" stroke="#8ee000" stroke-width="9" stroke-linecap="round"/><rect x="34" y="126" width="40" height="62" rx="19" fill="#8ee000" stroke="#2e1065" stroke-width="6"/><rect x="162" y="126" width="40" height="62" rx="19" fill="#8ee000" stroke="#2e1065" stroke-width="6"/><rect x="46" y="140" width="16" height="34" rx="8" fill="#6d28d9"/><rect x="174" y="140" width="16" height="34" rx="8" fill="#6d28d9"/><ellipse cx="52" cy="138" rx="7" ry="13" fill="#fff" opacity=".45"/><path d="M92 176c0 18 12 26 30 26" fill="none" stroke="#2e1065" stroke-width="8" stroke-linecap="round"/><circle cx="130" cy="202" r="10" fill="#ffc800" stroke="#2e1065" stroke-width="5"/><g font-family="'Lilita One',cursive" text-anchor="middle"><g transform="rotate(-6 62 66)"><rect x="14" y="44" width="96" height="42" rx="21" fill="#fff" stroke="#2e1065" stroke-width="5"/><path d="M44 84l-4 16 22-14z" fill="#fff" stroke="#2e1065" stroke-width="4" stroke-linejoin="round"/><text x="62" y="73" font-size="21" fill="#6d28d9">every day</text></g><g transform="rotate(5 176 92)"><rect x="122" y="70" width="108" height="42" rx="21" fill="#8ee000" stroke="#2e1065" stroke-width="5"/><path d="M196 110l6 16-24-13z" fill="#8ee000" stroke="#2e1065" stroke-width="4" stroke-linejoin="round"/><text x="176" y="99" font-size="21" fill="#2e1065">yesterday</text></g></g></svg>
         </a>
         <article class="quest-card">
           <h3>listening — simple present &amp; past</h3>
@@ -337,17 +337,17 @@ footer{margin-top:56px;background:var(--ink);color:#e9e2fb;border-top:6px solid 
 
       <!-- 2 -->
       <div class="node-row reveal">
-        <a class="node" href="/play/structure-test-1" aria-label="Play Structure Test 1">
-          <img src="/assets/opt-cover-structure.webp" alt="Structure Test 1 cover" width="236" height="236" loading="lazy">
+        <a class="node" href="/play/structure-test-1" aria-label="Play Dungeon game: TOEFL Structure">
+          <svg class="cover-art" viewBox="0 0 236 236" aria-hidden="true"><defs><radialGradient id="cvStr" cx="32%" cy="24%" r="88%"><stop offset="0%" stop-color="#3b1478"/><stop offset="72%" stop-color="#2e1065"/></radialGradient></defs><rect width="236" height="236" fill="url(#cvStr)"/><g fill="#8ee000"><circle cx="30" cy="34" r="5"/><circle cx="208" cy="42" r="6"/><circle cx="216" cy="176" r="5"/></g><g fill="#fff" opacity=".75"><circle cx="58" cy="58" r="3"/><circle cx="188" cy="86" r="3"/><circle cx="26" cy="120" r="3"/></g><path d="M62 216V104a56 56 0 0 1 112 0v112z" fill="#4c1d95" stroke="#2e1065" stroke-width="7"/><path d="M78 216V108a40 40 0 0 1 80 0v108z" fill="#6d28d9" stroke="#8ee000" stroke-width="5"/><path d="M118 68v148M78 130h80M78 172h80" stroke="#2e1065" stroke-width="5" opacity=".55"/><circle cx="140" cy="152" r="9" fill="#ffc800" stroke="#2e1065" stroke-width="5"/><ellipse cx="96" cy="92" rx="10" ry="22" fill="#fff" opacity=".28" transform="rotate(-14 96 92)"/><g><path d="M34 96l8 20h-16z" fill="#ffc800" stroke="#2e1065" stroke-width="4" stroke-linejoin="round"/><path d="M34 84c7 8 7 15 0 22-7-7-7-14 0-22z" fill="#ff9600" stroke="#2e1065" stroke-width="3.5" stroke-linejoin="round"/><rect x="29" y="116" width="10" height="26" rx="4" fill="#8ee000" stroke="#2e1065" stroke-width="4"/></g><g font-family="'Lilita One',cursive" text-anchor="middle"><g transform="rotate(-5 62 196)"><rect x="18" y="178" width="88" height="36" rx="12" fill="#8ee000" stroke="#2e1065" stroke-width="5"/><text x="62" y="203" font-size="20" fill="#2e1065">S + V + O</text></g><g transform="rotate(4 178 198)"><rect x="140" y="180" width="76" height="36" rx="12" fill="#fff" stroke="#2e1065" stroke-width="5"/><text x="178" y="205" font-size="20" fill="#6d28d9">____ ?</text></g></g></svg>
         </a>
         <article class="quest-card">
-          <h3>structure test 1</h3>
+          <h3>dungeon game: toefl structure</h3>
           <p>Sentence structure, TOEFL-style. Spot the correct pattern, dodge the traps, and watch your grammar instincts level up.</p>
-          <div class="tags"><span class="tag tag-grape">Grammar</span><span class="tag tag-lime">40 questions</span><span class="tag tag-plain">Exam style</span></div>
+          <div class="tags"><span class="tag tag-grape">Grammar</span><span class="tag tag-lime">40 questions</span><span class="tag tag-plain">Dungeon mode</span></div>
           <div class="quest-actions">
             <a class="btn btn-lime btn-small" href="/play/structure-test-1">▶ play</a>
-            <button class="icon-btn share-btn" data-title="Structure Test 1" data-slug="structure-test-1" aria-label="Share Structure Test 1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2" stroke="currentColor" stroke-width="2.2"/></svg></button>
-            <button class="icon-btn qr-btn" data-title="Structure Test 1" data-slug="structure-test-1" aria-label="Show QR code for Structure Test 1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="13" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><path d="M14 14h3v3h-3zM20 20h1M14 20h2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+            <button class="icon-btn share-btn" data-title="Dungeon game: TOEFL Structure" data-slug="structure-test-1" aria-label="Share Dungeon game: TOEFL Structure"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2" stroke="currentColor" stroke-width="2.2"/></svg></button>
+            <button class="icon-btn qr-btn" data-title="Dungeon game: TOEFL Structure" data-slug="structure-test-1" aria-label="Show QR code for Dungeon game: TOEFL Structure"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="13" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><path d="M14 14h3v3h-3zM20 20h1M14 20h2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
           </div>
         </article>
       </div>
@@ -355,12 +355,12 @@ footer{margin-top:56px;background:var(--ink);color:#e9e2fb;border-top:6px solid 
       <!-- 3 -->
       <div class="node-row reveal">
         <a class="node" href="/play/dungeon-b5-week1-exam" aria-label="Play Dungeon — B5 Week 1 Exam">
-          <img src="/assets/opt-cover-b5.webp" alt="Dungeon B5 Week 1 Exam cover" width="236" height="236" loading="lazy">
+          <svg class="cover-art" viewBox="0 0 236 236" aria-hidden="true"><defs><radialGradient id="cvB5" cx="32%" cy="24%" r="88%"><stop offset="0%" stop-color="#bef264"/><stop offset="72%" stop-color="#8ee000"/></radialGradient></defs><rect width="236" height="236" fill="url(#cvB5)"/><g fill="#6d28d9"><circle cx="32" cy="38" r="6"/><circle cx="206" cy="34" r="5"/><circle cx="214" cy="198" r="6"/></g><g fill="#fff" opacity=".85"><circle cx="66" cy="24" r="3.5"/><circle cx="180" cy="66" r="3.5"/><circle cx="28" cy="150" r="3.5"/></g><path d="M140 214V96a44 44 0 0 1 88 0v118z" fill="#4c1d95" stroke="#2e1065" stroke-width="6" transform="translate(-22 0)"/><path d="M132 214V100a32 32 0 0 1 64 0v114z" fill="#6d28d9" stroke="#d9f99d" stroke-width="4" transform="translate(-22 0)"/><circle cx="160" cy="158" r="7" fill="#ffc800" stroke="#2e1065" stroke-width="4"/><g transform="rotate(-7 92 122)"><rect x="34" y="42" width="116" height="158" rx="14" fill="#fff" stroke="#2e1065" stroke-width="6"/><rect x="34" y="42" width="116" height="34" rx="14" fill="#6d28d9"/><text x="92" y="67" text-anchor="middle" font-family="'Lilita One',cursive" font-size="21" fill="#fff">exam</text><g stroke="#c4b5fd" stroke-width="7" stroke-linecap="round"><path d="M52 98h80M52 120h64M52 142h80M52 164h48"/></g><path d="M52 184l8 8 16-18" fill="none" stroke="#6ab000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="58" cy="62" rx="8" ry="18" fill="#fff" opacity=".3" transform="rotate(-16 58 62)"/></g><g transform="translate(186 62)"><path d="M0-30 L9-10 L31-8 L14 6 L19 28 L0 15 L-19 28 L-14 6 L-31-8 L-9-10 Z" fill="#ffc800" stroke="#2e1065" stroke-width="5" stroke-linejoin="round"/><circle r="6" fill="#fff" opacity=".55" cx="-8" cy="-10"/></g></svg>
         </a>
         <article class="quest-card">
           <h3>dungeon — b5 week 1 exam</h3>
           <p>Open the right doors, answer under pressure, and escape the dungeon with a score worth bragging about. Wrong door? No mercy.</p>
-          <div class="tags"><span class="tag tag-grape">Exams</span><span class="tag tag-lime">Dungeon mode</span><span class="tag tag-plain">Timed</span></div>
+          <div class="tags"><span class="tag tag-grape">Dungeon</span><span class="tag tag-lime">Dungeon mode</span><span class="tag tag-plain">Timed</span></div>
           <div class="quest-actions">
             <a class="btn btn-lime btn-small" href="/play/dungeon-b5-week1-exam">▶ play</a>
             <button class="icon-btn share-btn" data-title="Dungeon — B5 Week 1 Exam" data-slug="dungeon-b5-week1-exam" aria-label="Share Dungeon B5 Week 1 Exam"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2" stroke="currentColor" stroke-width="2.2"/></svg></button>
@@ -522,7 +522,7 @@ footer{margin-top:56px;background:var(--ink);color:#e9e2fb;border-top:6px solid 
 <footer>
   <div class="foot-in">
     <div class="foot-brand">
-      <span style="display:inline-flex;align-items:center;gap:10px"><svg viewBox="0 0 48 48" width="44" height="44" style="flex:none;display:block" aria-hidden="true"><rect x="3" y="13" width="42" height="24" rx="12" fill="#8ee000" stroke="#2e1065" stroke-width="2.5"/><path d="M15 20v10M10 25h10" stroke="#6d28d9" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="22" r="3" fill="#6d28d9"/><circle cx="38" cy="28" r="3" fill="#4c1d95"/></svg><span class="logo-name display" style="font-size:1.5rem">al-ternative learning</span></span>
+      <span class="foot-logo"><img src="/assets/logo-al-ternative.png" alt="al-ternative learning" width="641" height="168" loading="lazy"></span>
       <p>English quests built by a teacher, for real classrooms. Play a little every day — small wins stack into big fluency.</p>
     </div>
     <nav class="foot-col" aria-label="Play">
