@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" href="data:," />
+  <title>Academic Reading Exam</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    if (window.tailwind) tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] } } }
+    };
+  </script>
+  <style>
+    :root { --reader-font-size: 16px; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+      padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+    }
+    /* Critical fallbacks so screens/modals stay correct even if the Tailwind CDN is slow or blocked */
+    .hidden { display: none !important; }
+    svg { width: 1.25rem; height: 1.25rem; flex-shrink: 0; }
+    button, input, textarea { font: inherit; }
+    .paragraph-body { font-size: var(--reader-font-size); line-height: 1.75; }
+    .vocab-word { font-weight: 800; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; color: #4f46e5; }
+    .dark .vocab-word { color: #a5b4fc; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @media (orientation: landscape) and (min-width: 768px) {
+      .quiz-split-grid { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 1.25rem; align-items: start; }
+      .quiz-controls-pane { position: sticky; top: 5.25rem; max-height: calc(100vh - 6.25rem); overflow-y: auto; }
+    }
+    @media (min-width: 1024px) {
+      .quiz-split-grid { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 1.25rem; align-items: start; }
+      .quiz-controls-pane { position: sticky; top: 5.25rem; max-height: calc(100vh - 6.25rem); overflow-y: auto; }
+    }
+    body.force-landscape-view .quiz-split-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1rem; align-items: start; }
+    body.force-landscape-view .quiz-controls-pane { position: sticky; top: 5.25rem; max-height: calc(100vh - 6.25rem); overflow-y: auto; }
+    @media print {
+      .no-print { display: none !important; }
+      .quiz-split-grid { display: block !important; }
+      .quiz-controls-pane { max-height: none !important; overflow: visible !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+
+  <div id="toastBanner" role="status" aria-live="polite"
+       class="no-print fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden max-w-[92vw] sm:max-w-lg px-4 py-3 rounded-xl bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 text-xs sm:text-sm font-semibold shadow-2xl border border-slate-700 dark:border-slate-300 items-center gap-2.5">
+    <span id="toastBadge" class="px-2 py-0.5 rounded-md bg-amber-500 text-slate-950 font-extrabold text-xs shrink-0">NOTICE</span>
+    <span id="toastText"></span>
+  </div>
+
+  <div id="tabWarningOverlay" role="dialog" aria-modal="true" aria-labelledby="tabWarningTitle"
+       class="no-print fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-slate-900 border-2 border-amber-500 p-5 sm:p-6 shadow-2xl text-center space-y-4">
+      <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-100 dark:bg-amber-950/80 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+      </div>
+      <div>
+        <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 mb-1">Tab Switch Detected</span>
+        <h2 id="tabWarningTitle" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Window Departure Recorded</h2>
+        <p class="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">You left the exam tab or window. This action has been recorded and will be synced to your final results and live class leaderboard.</p>
+      </div>
+      <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 text-xs font-semibold text-amber-900 dark:text-amber-200">
+        Total Tab Switches Recorded: <span id="modalTabSwitchCount" class="text-base font-extrabold text-rose-600 dark:text-rose-400">1</span>
+        <span class="mx-1">•</span> Time Away: <span id="modalAwayText" class="text-base font-extrabold text-rose-600 dark:text-rose-400">0s</span>
+      </div>
+      <button type="button" id="dismissTabWarningBtn" class="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm active:scale-[0.99] transition">Return to Exam</button>
+    </div>
+  </div>
+
+  <div id="clearConfirmOverlay" role="dialog" aria-modal="true" class="no-print fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-5 shadow-2xl space-y-4">
+      <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Reset Class Leaderboard?</h3>
+      <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">This will attempt to clear saved leaderboard entries for this exam. Note: If Firestore delete rules are locked for students, remove entries directly in the Firebase Console.</p>
+      <div class="flex items-center justify-end gap-2">
+        <button type="button" id="cancelClearBtn" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Cancel</button>
+        <button type="button" id="confirmClearBtn" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white transition">Yes, Clear Records</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="no-print sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-sm shrink-0 shadow-sm">RE</div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight truncate text-slate-900 dark:text-white">Academic Reading Exam</h1>
+          <p id="headerStudentBadge" class="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">Student Assessment • 30 Questions (10 Easy • 20 Medium)</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <div id="liveTabCounterPill" class="hidden items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+          <span class="w-2 h-2 rounded-full bg-current"></span>
+          <span>Tab Switches: <strong id="headerTabCount">0</strong> • Away: <strong id="headerAwayCount">0s</strong></span>
+        </div>
+        <div class="inline-flex items-center rounded-xl bg-slate-100 dark:bg-slate-800 p-0.5 border border-slate-200 dark:border-slate-700" role="group" aria-label="Font size controls">
+          <button type="button" id="fontDecBtn" title="Decrease text size" class="px-3 py-2 text-xs font-bold rounded-lg hover:bg-white dark:hover:bg-slate-700 active:scale-95 transition">A-</button>
+          <span id="fontSizeLabel" class="px-1.5 text-[11px] font-semibold text-slate-500 dark:text-slate-400 select-none">16px</span>
+          <button type="button" id="fontIncBtn" title="Increase text size" class="px-3 py-2 text-xs font-bold rounded-lg hover:bg-white dark:hover:bg-slate-700 active:scale-95 transition">A+</button>
+        </div>
+        <button type="button" id="landscapeBtn" aria-pressed="false" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 active:scale-95 transition">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2.5"></rect><path d="M12 6v12"></path></svg>
+          <span id="landscapeBtnLabel">Landscape</span>
+        </button>
+        <button type="button" id="fullscreenBtn" aria-pressed="false" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm active:scale-95 transition">
+          <svg id="fsExpandIcon" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+          <svg id="fsCompressIcon" class="w-4 h-4 shrink-0 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M10 14l-7 7"></path></svg>
+          <span id="fullscreenBtnLabel">Full Screen</span>
+        </button>
+        <button type="button" id="themeToggleBtn" title="Toggle theme" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 active:scale-95 transition" aria-label="Toggle color theme">
+          <svg id="sunIcon" class="w-4 h-4 hidden text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+          <svg id="moonIcon" class="w-4 h-4 text-slate-700 dark:text-slate-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- VIEW 1: LANDING -->
+  <section id="landingView" class="max-w-2xl mx-auto px-4 py-6 sm:py-10 space-y-6">
+    <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+      <div class="bg-gradient-to-r from-indigo-600 to-violet-600 px-6 py-7 text-white">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-white/15 backdrop-blur-sm">Academic Reading • 7 Paragraphs • 30 Questions</span>
+          <span id="firebaseStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/15 text-white">
+            <span class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span><span>Connecting Cloud...</span>
+          </span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Academic Reading Exam</h2>
+        <p class="mt-1.5 text-xs sm:text-sm text-indigo-100 leading-relaxed">
+          Read <span class="font-semibold text-white">The Comfort of Agreement</span>, a seven-paragraph academic text about echo chambers and cognitive bias. Then answer <span class="font-semibold text-white">10 Easy</span> questions (Q1–10) and <span class="font-semibold text-white">20 Medium</span> questions (Q11–30): stated, unstated, implied, and vocabulary questions.
+        </p>
+      </div>
+
+      <form id="startForm" class="p-6 sm:p-7 space-y-5" novalidate>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="studentNameInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Full Name <span class="text-rose-500">*</span></label>
+            <input type="text" id="studentNameInput" required autocomplete="name" placeholder="e.g., Amina Putri"
+                   class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition" />
+            <p id="nameErrorMsg" class="hidden mt-1 text-xs font-semibold text-rose-600 dark:text-rose-400">Please enter your full name.</p>
+          </div>
+          <div>
+            <label for="studentClassInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Class / Grade <span class="text-rose-500">*</span></label>
+            <input type="text" id="studentClassInput" required placeholder="e.g., Grade 11A or Intermediate B"
+                   class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition" />
+            <p id="classErrorMsg" class="hidden mt-1 text-xs font-semibold text-rose-600 dark:text-rose-400">Please enter your class or grade.</p>
+          </div>
+        </div>
+
+        <div id="returningBanner" class="hidden p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/80 space-y-3">
+          <p class="text-xs sm:text-sm text-emerald-950 dark:text-emerald-200 leading-relaxed"><strong class="font-extrabold">You already finished this exam in this browser.</strong> <span id="returningSummary"></span> Your first attempt is the one that counts. If you have not sent it to Mr. Al yet, copy it now.</p>
+          <button type="button" id="copyFirstResultBtn" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-sm active:scale-[0.99] transition">Copy My First Result</button>
+        </div>
+
+        <div>
+          <span class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2">Exam Structure</span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="flex items-center justify-between p-3.5 rounded-2xl border-2 border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/50">
+              <div><div class="text-sm font-bold text-slate-900 dark:text-white">Full Exam</div><div class="text-xs text-slate-500 dark:text-slate-400">One text • 7 paragraphs</div></div>
+              <span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-indigo-600 text-white">30 Qs</span>
+            </div>
+            <div class="flex items-center justify-between p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700">
+              <div><div class="text-sm font-bold text-slate-900 dark:text-white">Part 1: Easy</div><div class="text-xs text-slate-500 dark:text-slate-400">Questions 1–10</div></div>
+              <span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">10 Qs</span>
+            </div>
+            <div class="flex items-center justify-between p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700">
+              <div><div class="text-sm font-bold text-slate-900 dark:text-white">Parts 2–3: Medium</div><div class="text-xs text-slate-500 dark:text-slate-400">Questions 11–30</div></div>
+              <span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">20 Qs</span>
+            </div>
+            <div class="flex items-center justify-between p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700">
+              <div><div class="text-sm font-bold text-slate-900 dark:text-white">Question Types</div><div class="text-xs text-slate-500 dark:text-slate-400">Stated • Unstated • Implied • Vocabulary</div></div>
+              <span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300">4 Types</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/80 flex items-start gap-3">
+          <svg class="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+          <div class="text-xs text-amber-950 dark:text-amber-200 leading-relaxed">
+            <strong class="font-bold">Academic Integrity Notice:</strong> Switching browser tabs or leaving this window during the exam is automatically monitored and counted, together with the time you spend away. Your first finished attempt in this browser is the one that counts; doing the exam again is marked Attempt 2 (REPEAT).
+          </div>
+        </div>
+
+        <div class="pt-1 flex flex-col sm:flex-row gap-3">
+          <button type="submit" class="flex-1 py-3.5 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm sm:text-base shadow-md shadow-indigo-600/20 active:scale-[0.99] transition flex items-center justify-center gap-2">
+            <span>Start Exam</span>
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+          </button>
+          <button type="button" id="viewLandingLeaderboardBtn" class="py-3.5 px-5 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-bold text-sm border border-slate-200 dark:border-slate-700 active:scale-[0.99] transition flex items-center justify-center gap-2">
+            <svg class="w-4 h-4 text-amber-500" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"></path></svg>
+            <span>Live Leaderboard</span>
+          </button>
+        </div>
+        <p class="text-[11px] leading-relaxed text-slate-400 dark:text-slate-500">Teacher note for Mr. Al: tab-switch, away-time, restart, and repeat-attempt detection work in the same browser on the same device. A different device or browser, an incognito/private window, or cleared browser data cannot be detected.</p>
+      </form>
+    </div>
+
+    <div id="landingLeaderboardCard" class="hidden rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Live Class Leaderboard</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Ranked by Accuracy, Score, Fewest Tab Switches, and Time</p>
+        </div>
+        <button type="button" id="closeLandingLeaderboardBtn" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Close</button>
+      </div>
+      <div id="landingLeaderboardBody"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 2: QUIZ -->
+  <section id="quizView" class="hidden max-w-6xl mx-auto px-3 sm:px-5 py-4 sm:py-6 space-y-4">
+    <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3.5 sm:p-4 shadow-sm space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="quizLevelPill" class="px-2.5 py-1 rounded-full font-extrabold uppercase tracking-wider bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300">PART 1 • EASY</span>
+          <span id="quizProgressText" class="font-bold text-slate-700 dark:text-slate-200">Section 1 of 3</span>
+          <span id="quizAttemptPill" class="hidden px-2.5 py-1 rounded-full font-extrabold uppercase tracking-wider bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300">Attempt 2 (REPEAT)</span>
+        </div>
+        <div class="flex items-center gap-3 text-slate-500 dark:text-slate-400 font-semibold flex-wrap">
+          <span>Answered: <strong id="answeredCountText" class="text-slate-900 dark:text-white">0/30</strong></span>
+          <span>Time: <strong id="quizTimerText" class="font-mono text-slate-900 dark:text-white">00:00</strong></span>
+          <span>Tab Switches: <strong id="quizTabText" class="text-slate-900 dark:text-white">0</strong></span>
+          <span>Away: <strong id="quizAwayText" class="text-slate-900 dark:text-white">0s</strong></span>
+        </div>
+      </div>
+      <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+        <div id="quizProgressBar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+      <div id="passageNavPills" class="flex items-center gap-1.5 flex-wrap pt-0.5"></div>
+    </div>
+
+    <div class="quiz-split-grid space-y-4 lg:space-y-0">
+      <article class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+          <h2 class="text-base sm:text-xl font-extrabold text-indigo-600 dark:text-indigo-400">The Comfort of Agreement</h2>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">7 Paragraphs</span>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 italic -mt-1">Echo chambers, cognitive bias, and the search for truth</p>
+        <div class="p-3 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200/80 dark:border-indigo-800/70 text-xs text-indigo-950 dark:text-indigo-200 leading-relaxed">
+          Read the text carefully, then answer Questions 1–30. <strong>Bold and underlined words</strong> are vocabulary targets. Questions 1–10 are Easy; Questions 11–30 are Medium.
+        </div>
+        <div id="quizParagraphCardsList" class="space-y-4"></div>
+        <a href="#questionsPane" class="no-print lg:hidden flex items-center justify-center py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-extrabold shadow-sm">Go to Questions ↓</a>
+      </article>
+
+      <aside id="questionsPane" class="quiz-controls-pane rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span id="bankSubHeader" class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-500 block">Questions 1–10 • Easy</span>
+            <h3 id="activeParagraphPrompt" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white mt-0.5">Choose the best answer (A–D)</h3>
+          </div>
+          <span id="passageMatchedBadge" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 shrink-0">0 / 10 Answered</span>
+        </div>
+        <div id="headingsBankList" class="space-y-4"></div>
+        <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+          <button type="button" id="prevPassageBtn" class="px-4 py-3 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:pointer-events-none active:scale-95 transition">← Prev Part</button>
+          <button type="button" id="nextPassageBtn" class="flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm active:scale-95 transition">Next Part →</button>
+          <button type="button" id="finishQuizBtn" class="hidden flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20 active:scale-95 transition">Finish &amp; View Results</button>
+        </div>
+        <button type="button" id="earlySubmitBtn" class="hidden w-full py-3 px-4 rounded-xl text-xs font-extrabold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition">All Questions Answered — Submit Now</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- VIEW 3: RESULTS -->
+  <section id="resultsView" class="hidden max-w-6xl mx-auto px-3 sm:px-5 py-6 sm:py-8 space-y-8">
+    <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+      <div class="bg-gradient-to-r from-slate-900 to-indigo-950 px-5 sm:px-7 py-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-500/30 text-indigo-200 border border-indigo-400/30">Assessment Complete</span>
+            <span id="syncStatusPill" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/25 text-emerald-200 border border-emerald-400/30">Synced to Cloud</span>
+            <span id="resAttemptBadge" class="hidden px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-rose-500/30 text-rose-100 border border-rose-400/40">Attempt 2 (REPEAT)</span>
+          </div>
+          <h2 id="resStudentName" class="text-2xl sm:text-3xl font-extrabold tracking-tight">Student Name</h2>
+          <p id="resStudentMeta" class="text-xs sm:text-sm text-indigo-200 mt-0.5">Class: — • Academic Reading Exam (30 Questions)</p>
+          <p id="resFirstAttemptLine" class="hidden text-xs sm:text-sm font-semibold text-amber-200 mt-1.5"></p>
+        </div>
+        <div id="resTabSwitchBadge" class="self-start sm:self-center px-4 py-3 rounded-2xl border flex items-center gap-3 bg-emerald-950/70 border-emerald-500/50 text-emerald-200">
+          <div class="text-left">
+            <div class="text-[11px] uppercase tracking-wider font-bold opacity-80">Tab Switch Count</div>
+            <div id="resTabSwitchText" class="text-lg sm:text-xl font-extrabold">0 Tab Switches</div>
+            <div id="resAwayText" class="text-xs font-semibold opacity-90">Time away: 0s</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-6 grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Final Score</div>
+          <div id="resScoreValue" class="mt-1 text-2xl sm:text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">0 / 30</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Accuracy</div>
+          <div id="resAccuracyValue" class="mt-1 text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">0%</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Easy / Medium</div>
+          <div id="resBreakdownValue" class="mt-1 text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">0/10 • 0/20</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Time Elapsed</div>
+          <div id="resTimeValue" class="mt-1 text-2xl sm:text-3xl font-extrabold font-mono text-slate-900 dark:text-white">00:00</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Tab Switches</div>
+          <div id="resTabCountNumeric" class="mt-1 text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">0</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Time Away</div>
+          <div id="resAwayValue" class="mt-1 text-2xl sm:text-3xl font-extrabold font-mono text-slate-900 dark:text-white">0s</div>
+        </div>
+      </div>
+
+      <div class="no-print px-5 sm:px-6 pb-6 space-y-3">
+        <button type="button" id="copyResultBtn" class="w-full py-3.5 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm sm:text-base shadow-md shadow-emerald-600/20 active:scale-[0.99] transition flex items-center justify-center gap-2">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span id="copyResultBtnLabel">Copy My Result</span>
+        </button>
+        <p class="text-xs text-center text-slate-500 dark:text-slate-400">Copy your result and send it to Mr. Al. It will be checked by your teacher.</p>
+        <textarea id="copyFallbackBox" readonly class="hidden w-full h-36 p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-800 dark:text-slate-100"></textarea>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button type="button" id="restartSameStudentBtn" class="flex-1 py-3.5 px-5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-sm active:scale-[0.99] transition flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+            <span>Restart Exam (Same Student)</span>
+          </button>
+          <button type="button" id="newStudentBtn" class="flex-1 py-3.5 px-5 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-extrabold text-sm border border-slate-200 dark:border-slate-700 active:scale-[0.99] transition flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M19 8v6M22 11h-6"></path></svg>
+            <span>New Student / Back to Landing Page</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400">Class Rankings</span>
+            <span id="resultsLiveDot" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span><span>Live Firestore</span>
+            </span>
+          </div>
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">Leaderboard</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Updates automatically across all devices • Sorted by highest accuracy &amp; score, fewest tab switches, and fastest time.</p>
+        </div>
+        <button type="button" id="clearLeaderboardBtn" class="no-print px-3.5 py-2.5 rounded-xl text-xs font-bold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/50 border border-rose-200 dark:border-rose-800/70 transition">Reset Leaderboard</button>
+      </div>
+      <div id="resultsLeaderboardContainer"></div>
+    </div>
+
+    <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Review &amp; Explanations</span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Key Answer &amp; Detailed Reasoning</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Compare your selected answers against the verified answer key and review the explanation for each question.</p>
+        </div>
+        <div class="no-print flex items-center gap-1.5 flex-wrap">
+          <button type="button" data-review-filter="all" class="review-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white transition">All 30 Qs</button>
+          <button type="button" data-review-filter="easy" class="review-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">Easy (1–10)</button>
+          <button type="button" data-review-filter="medium" class="review-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">Medium (11–30)</button>
+          <button type="button" data-review-filter="missed" class="review-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">Missed Only</button>
+        </div>
+      </div>
+      <div id="resultsReviewList" class="space-y-4"></div>
+    </div>
+  </section>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script>
+    // Firebase configuration copied exactly from academic-reading-exam-week1.html
+    const firebaseConfig = {
+      apiKey: "AIzaSyBQ1AsQBPl-dQz2SEpawnk9mjQ52qZgQ-w",
+      authDomain: "reading-assignment-88b31.firebaseapp.com",
+      projectId: "reading-assignment-88b31",
+      storageBucket: "reading-assignment-88b31.firebasestorage.app",
+      messagingSenderId: "1052543428783",
+      appId: "1:1052543428783:web:67cca0d60af35fe3f3cc5a",
+      measurementId: "G-JTP1W15DD5"
+    };
+
+    var db = null;
+    var leaderboardRef = null;
+    try {
+      if (typeof firebase === 'undefined') throw new Error('Firebase SDK not loaded');
+      firebase.initializeApp(firebaseConfig);
+      db = firebase.firestore();
+      leaderboardRef = db.collection('reading_exam_leaderboard');
+    } catch (initError) {
+      console.error('Firebase initialization failed:', initError);
+    }
+
+    var EXAM_ID = 'academic-reading-exam';
+    var MODE_LABEL = 'Academic Reading Exam (30 Qs)';
+    var LEADERBOARD_CACHE_KEY = 'academic_reading_exam_leaderboard_v1';
+    var ATTEMPT_KEY = 'academic_reading_exam_attempts_v1';
+
+    var PASSAGE = [
+      'Two neighbours can live on the same street, follow the same local news, and yet inhabit strikingly different information worlds. One person’s <span class="vocab-word">feed</span> is filled with warnings about crime, corrupt officials, and collapsing traditions; the other’s is filled with stories of scientific progress, social reform, and incompetent opponents. Each encounters evidence every day, and each therefore feels well informed. Yet the evidence has been selected long before it reaches them. This condition is often described as an echo chamber: an environment in which people mainly meet views that <span class="vocab-word">reinforce</span> what they already believe, while opposing arguments appear rarely, in weakened form, or only as objects of ridicule. The metaphor comes from acoustics, where sound returns to its source instead of travelling outward. Digital technology did not invent the human preference for agreement, but it can organize that preference at a scale and speed no village, newspaper, or television channel could match.',
+      'The roots of the echo chamber lie partly in ordinary psychology. Confirmation bias leads people to search for information that supports their position, to remember it more easily, and to interpret ambiguous evidence in their own favour. Selective exposure strengthens the pattern: given a choice, many readers click on the headline that feels congenial and pass over the one that promises discomfort. Disagreement is not merely an intellectual problem; it can feel like a threat to identity and belonging, because beliefs often signal loyalty to a family, profession, religion, or political group. Familiar claims also acquire an advantage simply by being repeated, since the mind mistakes fluency for truth. Intelligence offers no automatic protection. A skilled reasoner may simply become better at finding flaws in opposing evidence and constructing sophisticated defences of a conclusion chosen in advance.',
+      'Platform design can turn these tendencies into a feedback loop. Most large services rank posts, videos, and advertisements by predicting what each user is likely to click, watch, share, or comment on. Material that provokes anger, fear, amusement, or moral outrage often holds attention longer than careful explanation, so the system learns to supply more of it. No engineer needs to intend deception for this process to <span class="vocab-word">amplify</span> the most provocative version of an argument. Creators, competing for visibility, adapt their headlines and images to the same incentives. The user then reacts to a narrower and more emotional selection of the world, and those reactions become fresh data that narrow the selection further. What feels like a personal choice is therefore also the product of an invisible editorial system.',
+      'Yet the picture is more complicated than the metaphor suggests. Researchers who study actual browsing behaviour often find that people encounter a wider range of political views online than they do among family members, colleagues, or neighbours, whose opinions may be remarkably homogeneous. The echo chamber can thus exaggerate isolation if it is taken too literally. Exposure, moreover, is not the same as understanding. When an opposing argument arrives as a hostile screenshot, stripped of context and surrounded by mocking comments, readers may <span class="vocab-word">discount</span> the source before considering the claim. Contact between groups tends to reduce prejudice only under certain conditions, such as equal status, shared goals, and a setting that rewards listening. Under hostile conditions, the same contact can harden the very divisions it was supposed to heal.',
+      'The consequences become serious when separate information worlds leave public life <span class="vocab-word">polarized</span>. Citizens who rarely share basic facts find compromise harder, because they cannot agree on the problem a policy is meant to solve. Each side, seeing mainly the other side’s most extreme voices, overestimates how radical its opponents are, while moderate or uncertain voices receive little visibility. Distrust then spreads from particular claims to institutions themselves, including courts, universities, election officials, and scientific bodies. In such an atmosphere, misinformation does not need to persuade everyone; it only needs to make reliable knowledge seem like one partisan opinion among many. Nevertheless, agreement is not harmful in itself. A support group, a minority community, or a circle of specialists may need a protected space in which members can speak safely and develop a shared voice. The danger begins when a supportive community becomes sealed against correction.',
+      'Breaking the loop therefore requires more than telling individuals to “read both sides.” Readers can slow down before sharing, consult primary sources rather than summaries of summaries, and ask what evidence would change their minds. Deliberately following <span class="vocab-word">credible</span> voices with whom one disagrees, and restating an opponent’s argument fairly before answering it, can restore some of the friction that learning requires. Platforms, for their part, could make ranking systems more transparent, add a pause before a post is reshared, reward corrections as visibly as errors, and design recommendations that occasionally widen rather than merely predict a user’s interests. Schools can teach students how incentives shape information, not only how to spot false statements. None of these measures is a complete cure, and each can backfire: a warning label, for example, may deepen suspicion if users believe the labeller is biased. Reform works best when it protects both open discussion and the possibility of being proved wrong.',
+      'The aim, then, is not to abandon conviction or to treat every opinion as equally supported. Some claims rest on strong evidence and others collapse under examination; giving them identical weight would be a false balance, not fairness. A healthier information environment is one in which people can hold beliefs firmly while still allowing those beliefs to be tested. Science and democracy both depend on institutions and habits that make correction possible: transparent methods, independent checking, public argument, and the willingness to revise a position without treating revision as humiliation. To <span class="vocab-word">bridge</span> a divided public, citizens need curiosity about why reasonable people disagree and humility about the limits of their own view. The comfort of agreement is deeply human. Intellectual maturity begins when we notice that comfort, <span class="vocab-word">cultivate</span> a pause before surrendering to it, and ask what it might be hiding.'
+    ];
+
+    // type: Stated | Unstated | Implied | Vocabulary ; diff: Easy | Medium
+    var QUESTIONS = [
+      { n:1, type:'Stated', diff:'Easy', para:1, q:'According to the passage, an echo chamber is best described as an environment in which people mainly…',
+        options:['record sounds so that they return to their source','meet views that strengthen what they already believe','debate opposing arguments in their strongest form','receive only news selected by village newspapers'], answer:'B',
+        why:'Paragraph 1 defines an echo chamber as meeting views that reinforce existing beliefs, while opposing arguments appear rarely or in weakened form.' },
+      { n:2, type:'Vocabulary', diff:'Easy', para:1, q:'The word “feed” in paragraph 1 is closest in meaning to…',
+        options:['the stream of posts and stories shown to a user','food given to animals on a farm','a payment made to a local newspaper','the act of giving someone a meal'], answer:'A',
+        why:'Here “feed” is the familiar word used in a digital context: the selected stream of content a person sees, not food or a payment.' },
+      { n:3, type:'Stated', diff:'Easy', para:2, q:'According to paragraph 2, confirmation bias leads people to…',
+        options:['forget every claim that supports their position','interpret all evidence without favouring either side','search for and remember information that supports their position','avoid headlines that feel comfortable and familiar'], answer:'C',
+        why:'The paragraph states that people search for supporting information, remember it more easily, and interpret ambiguous evidence in their own favour.' },
+      { n:4, type:'Unstated', diff:'Easy', para:2, q:'Which of the following is NOT true according to paragraph 2?',
+        options:['Disagreement can feel like a threat to identity and belonging.','Repeated claims can feel true because they are familiar.','Beliefs can signal loyalty to a social or political group.','Intelligent people are automatically protected from biased reasoning.'], answer:'D',
+        why:'The passage says the opposite: “Intelligence offers no automatic protection.” The other three statements are stated directly.' },
+      { n:5, type:'Vocabulary', diff:'Easy', para:1, q:'The word “reinforce” in paragraph 1 is closest in meaning to…',
+        options:['weaken','strengthen','ridicule','organize'], answer:'B',
+        why:'Views that reinforce existing beliefs make those beliefs stronger.' },
+      { n:6, type:'Stated', diff:'Easy', para:3, q:'According to paragraph 3, most large platforms rank posts and videos mainly by predicting…',
+        options:['what each user is likely to click, watch, share, or comment on','which explanation is the most careful and complete','which creator has the oldest account on the service','what a village newspaper would print on its front page'], answer:'A',
+        why:'Ranking is based on predicted engagement: clicking, watching, sharing, or commenting.' },
+      { n:7, type:'Implied', diff:'Easy', para:3, q:'It can be implied from paragraph 3 that emotional material spreads on platforms because…',
+        options:['engineers always intend to deceive their users','careful explanations always hold attention the longest','creators refuse to adapt to platform incentives','anger and outrage can hold attention, even without any intention to deceive'], answer:'D',
+        why:'The clue is “No engineer needs to intend deception”: the system supplies emotional material because it holds attention longer.' },
+      { n:8, type:'Unstated', diff:'Easy', para:4, q:'Which of the following is NOT true according to paragraph 4?',
+        options:['Family members and neighbours may hold very similar opinions.','The echo-chamber metaphor can exaggerate how isolated people are.','Simply seeing an opposing view always produces understanding.','A hostile screenshot can make readers reject a source quickly.'], answer:'C',
+        why:'The passage warns that “exposure is not the same as understanding,” especially under hostile conditions.' },
+      { n:9, type:'Vocabulary', diff:'Easy', para:3, q:'The word “amplify” in paragraph 3 is closest in meaning to…',
+        options:['increase the strength or reach of','hide from public view','translate into another language','measure with scientific instruments'], answer:'A',
+        why:'The process amplifies the most provocative version of an argument: it makes it stronger and spreads it further.' },
+      { n:10, type:'Stated', diff:'Easy', para:5, q:'According to paragraph 5, when each side sees mainly the other side’s most extreme voices, moderate voices…',
+        options:['receive the most visibility of all','receive little visibility','control the courts and universities','agree on every basic fact'], answer:'B',
+        why:'The paragraph states that moderate or uncertain voices receive little visibility.' },
+
+      { n:11, type:'Implied', diff:'Medium', para:2, q:'It can be implied from paragraph 2 that a skilled reasoner may be harder to persuade because such a person can…',
+        options:['remember only evidence that has been repeated many times','avoid every headline that promises discomfort','build sophisticated defences of a conclusion chosen in advance','treat disagreement as a purely intellectual problem'], answer:'C',
+        why:'The clue is “constructing sophisticated defences of a conclusion chosen in advance”: reasoning skill can serve the prior belief.' },
+      { n:12, type:'Unstated', diff:'Medium', para:3, q:'Which of the following is NOT true about platform ranking, according to paragraph 3?',
+        options:['It is designed primarily to teach users balanced citizenship.','User reactions become data that can narrow future selections.','Creators adapt headlines and images to compete for visibility.','A user’s choices are shaped by an invisible editorial system.'], answer:'A',
+        why:'Ranking predicts engagement; the passage never says its primary purpose is balanced citizenship. The other statements are stated.' },
+      { n:13, type:'Vocabulary', diff:'Medium', para:4, q:'The word “discount” in paragraph 4 is closest in meaning to…',
+        options:['reduce the price of','pay back money that is owed','count something very carefully','disregard or treat as not worth considering'], answer:'D',
+        why:'In this context “discount” does not mean a price cut. Readers discount the source: they dismiss it before considering the claim.' },
+      { n:14, type:'Stated', diff:'Medium', para:4, q:'According to paragraph 4, researchers who study actual browsing behaviour often find that people online…',
+        options:['never meet a political view different from their own','encounter a wider range of political views than among family or neighbours','understand opposing arguments whenever they see a screenshot','become less prejudiced under all conditions of contact'], answer:'B',
+        why:'The paragraph states that people often encounter a wider range of views online than in their offline circles.' },
+      { n:15, type:'Implied', diff:'Medium', para:4, q:'It can be implied from paragraph 4 that contact between opposing groups reduces prejudice only when…',
+        options:['the opposing argument is stripped of its context','readers discount the source before considering the claim','conditions such as equal status and shared goals reward listening','the contact takes place through mocking comments'], answer:'C',
+        why:'The clue is “only under certain conditions, such as equal status, shared goals, and a setting that rewards listening.”' },
+      { n:16, type:'Unstated', diff:'Medium', para:4, q:'Which of the following is NOT true according to the passage?',
+        options:['Offline circles such as family and colleagues can be homogeneous.','Hostile contact can harden the divisions it was meant to heal.','Exposure and understanding are two different things.','Offline networks are always more diverse than online ones.'], answer:'D',
+        why:'Paragraph 4 says offline opinions may be “remarkably homogeneous,” so they are not always more diverse.' },
+      { n:17, type:'Vocabulary', diff:'Medium', para:5, q:'The word “polarized” in paragraph 5 is closest in meaning to…',
+        options:['divided into opposing groups','protected from correction','supported by strong evidence','shared by every citizen'], answer:'A',
+        why:'A polarized public life is split into opposing sides that struggle to share facts or compromise.' },
+      { n:18, type:'Stated', diff:'Medium', para:5, q:'According to paragraph 5, a protected space of agreement can benefit a minority community by allowing members to…',
+        options:['make reliable knowledge seem partisan','overestimate how radical opponents are','speak safely and develop a shared voice','avoid agreeing on the problem a policy must solve'], answer:'C',
+        why:'The passage says such a space lets members “speak safely and develop a shared voice.”' },
+      { n:19, type:'Implied', diff:'Medium', para:5, q:'It can be implied from paragraph 5 that agreement becomes dangerous mainly when a community…',
+        options:['contains specialists who share a vocabulary','becomes sealed against correction','gives uncertain voices too much visibility','trusts courts, universities, and scientific bodies'], answer:'B',
+        why:'The clue is the final sentence: “The danger begins when a supportive community becomes sealed against correction.”' },
+      { n:20, type:'Unstated', diff:'Medium', para:6, q:'Which of the following is NOT recommended in paragraph 6?',
+        options:['Consulting primary sources instead of summaries of summaries','Restating an opponent’s argument fairly before answering it','Asking what evidence would change one’s mind','Sharing a post quickly before checking where it came from'], answer:'D',
+        why:'Paragraph 6 recommends slowing down before sharing. Sharing quickly without checking is the opposite of the advice.' },
+      { n:21, type:'Vocabulary', diff:'Medium', para:6, q:'The word “credible” in paragraph 6 is closest in meaning to…',
+        options:['trustworthy and believable','angry and provocative','familiar and repeated','transparent and public'], answer:'A',
+        why:'Credible voices are voices that can be believed and trusted, even when one disagrees with them.' },
+      { n:22, type:'Stated', diff:'Medium', para:6, q:'According to paragraph 6, platforms could help break the loop by…',
+        options:['rewarding errors more visibly than corrections','predicting a user’s interests more narrowly','hiding how their ranking systems work','adding a pause before a post is reshared'], answer:'D',
+        why:'The suggested reforms include transparency, a pause before resharing, rewarding corrections, and widening recommendations.' },
+      { n:23, type:'Implied', diff:'Medium', para:6, q:'It can be implied from paragraph 6 that a warning label may fail because…',
+        options:['schools teach students how incentives shape information','users who distrust the labeller may become more suspicious','corrections are rewarded as visibly as errors','readers consult primary sources too often'], answer:'B',
+        why:'The clue is “may deepen suspicion if users believe the labeller is biased”: trust in the source affects whether reform works.' },
+      { n:24, type:'Unstated', diff:'Medium', para:7, q:'Which of the following is NOT true according to paragraph 7?',
+        options:['Some claims rest on stronger evidence than others.','Revision should not be treated as humiliation.','Every opinion deserves identical weight, whatever its evidence.','Science and democracy depend on habits that make correction possible.'], answer:'C',
+        why:'The passage rejects identical weight for all opinions, calling it “a false balance, not fairness.”' },
+      { n:25, type:'Vocabulary', diff:'Medium', para:7, q:'The word “bridge” in paragraph 7 is closest in meaning to…',
+        options:['build a structure across a river','win an argument against an opponent','connect people across a division','hide the limits of one’s own view'], answer:'C',
+        why:'Here “bridge” is the familiar noun used as a verb: to connect a divided public across its divisions.' },
+      { n:26, type:'Stated', diff:'Medium', para:7, q:'According to paragraph 7, science and democracy both depend on…',
+        options:['treating every claim as equally supported','abandoning conviction completely','avoiding public argument','institutions and habits that make correction possible'], answer:'D',
+        why:'The paragraph lists transparent methods, independent checking, public argument, and willingness to revise.' },
+      { n:27, type:'Implied', diff:'Medium', para:7, q:'It can be implied from the final paragraph that intellectual maturity begins with…',
+        options:['noticing the comfort of agreement and asking what it hides','surrendering immediately to familiar claims','refusing to hold any belief firmly','treating revision as a public humiliation'], answer:'A',
+        why:'The clue is the closing sentence: maturity begins when we notice that comfort and ask what it might be hiding.' },
+      { n:28, type:'Unstated', diff:'Medium', para:1, q:'Which of the following is NOT true according to the passage as a whole?',
+        options:['Digital technology can organize the preference for agreement at great speed.','Familiar claims gain an advantage simply by being repeated.','Digital technology invented the human preference for agreement.','Misinformation can succeed by making reliable knowledge seem partisan.'], answer:'C',
+        why:'Paragraph 1 states clearly that digital technology “did not invent the human preference for agreement.”' },
+      { n:29, type:'Vocabulary', diff:'Medium', para:7, q:'The word “cultivate” in paragraph 7 is closest in meaning to…',
+        options:['develop gradually and deliberately','remove completely and suddenly','repeat until it feels familiar','protect from every correction'], answer:'A',
+        why:'To cultivate a pause is to develop that habit gradually and on purpose.' },
+      { n:30, type:'Implied', diff:'Medium', para:7, q:'The passage as a whole implies that the healthiest response to an echo chamber is to…',
+        options:['abandon all convictions and treat every opinion as equal','hold beliefs firmly while keeping them open to testing and correction','follow only voices that signal loyalty to one’s group','share emotional material before it loses attention'], answer:'B',
+        why:'The conclusion asks readers to hold beliefs firmly “while still allowing those beliefs to be tested,” not to abandon conviction.' }
+    ];
+
+    var SECTIONS = [
+      { id:'easy', pill:'PART 1 • EASY', label:'Part 1: Easy', sub:'Questions 1–10 • Easy', from:1, to:10 },
+      { id:'medium1', pill:'PART 2 • MEDIUM', label:'Part 2: Medium', sub:'Questions 11–20 • Medium', from:11, to:20 },
+      { id:'medium2', pill:'PART 3 • MEDIUM', label:'Part 3: Medium', sub:'Questions 21–30 • Medium', from:21, to:30 }
+    ];
+    var LETTERS = ['A','B','C','D'];
+
+    var state = {
+      screen:'landing', studentName:'', studentClass:'',
+      sectionIdx:0, answers:{}, quizActive:false,
+      tabSwitchCount:0, awaySeconds:0, awaySince:null, lastTabEventTime:0,
+      startTimeMs:0, elapsedSeconds:0, timerInterval:null,
+      latestResultId:null, reviewFilter:'all', fontSize:16,
+      leaderboardEntries:[], attempt:1, firstResult:null,
+      restartCount:0, lastResult:null, confirmIncompleteUntil:0
+    };
+
+    function $(id){ return document.getElementById(id); }
+    function escapeHtml(str){
+      return String(str == null ? '' : str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    }
+    function formatTime(totalSec){
+      totalSec = Math.max(0, Math.floor(totalSec || 0));
+      var m = Math.floor(totalSec/60), s = totalSec%60;
+      return String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+    }
+    function formatAway(totalSec){
+      totalSec = Math.max(0, Math.round(totalSec || 0));
+      if (totalSec < 60) return totalSec + 's';
+      return Math.floor(totalSec/60) + 'm ' + String(totalSec%60).padStart(2,'0') + 's';
+    }
+    var toastTimeout = null;
+    function showToast(message, badgeText){
+      var banner = $('toastBanner');
+      $('toastBadge').textContent = badgeText || 'NOTICE';
+      $('toastText').textContent = message;
+      banner.classList.remove('hidden'); banner.classList.add('flex');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(function(){ banner.classList.add('hidden'); banner.classList.remove('flex'); }, 4200);
+    }
+    function normalizeName(name){ return String(name || '').trim().toLowerCase().replace(/\s+/g,' '); }
+
+    // ---- Attempt / restart records (same browser only) ----
+    function loadAttempts(){
+      try { var raw = localStorage.getItem(ATTEMPT_KEY); var p = raw ? JSON.parse(raw) : {}; return (p && typeof p === 'object') ? p : {}; }
+      catch(e){ return {}; }
+    }
+    function saveAttempts(obj){ try { localStorage.setItem(ATTEMPT_KEY, JSON.stringify(obj)); } catch(e){} }
+    function attemptRecord(name){
+      var all = loadAttempts(); return all[normalizeName(name)] || null;
+    }
+    function updateAttemptRecord(name, patch){
+      var all = loadAttempts(); var key = normalizeName(name);
+      all[key] = Object.assign({}, all[key] || {}, patch);
+      saveAttempts(all); return all[key];
+    }
+
+    function resultText(r){
+      var lines = [];
+      lines.push('Academic Reading Exam — My Result');
+      lines.push('Name: ' + r.name);
+      lines.push('Class: ' + r.className);
+      lines.push('Score: ' + r.score + '/' + r.total + ' (' + r.accuracy + '%) — Easy ' + r.easyScore + '/10, Medium ' + r.mediumScore + '/20');
+      lines.push('Time: ' + formatTime(r.elapsedSeconds));
+      lines.push('Tab switches: ' + r.tabSwitches + ' (time away: ' + formatAway(r.awaySeconds) + ')');
+      if (r.attempt > 1 && r.firstResult) {
+        lines.push('Attempt: ' + r.attempt + ' (REPEAT) — first attempt counts: ' + r.firstResult.score + '/' + r.firstResult.total +
+          ' (' + r.firstResult.accuracy + '%), time ' + formatTime(r.firstResult.elapsedSeconds) +
+          ', tab switches ' + r.firstResult.tabSwitches + ' (time away: ' + formatAway(r.firstResult.awaySeconds) + ')');
+      } else {
+        lines.push('Attempt: 1 (first attempt)');
+      }
+      if (r.restartCount > 0) lines.push('Restarts during exam (reload/restart before finishing): ' + r.restartCount);
+      lines.push('Please send this result to Mr. Al. It will be checked by your teacher.');
+      return lines.join('\n');
+    }
+
+    function copyText(text, doneLabel){
+      function fallback(){
+        var box = $('copyFallbackBox');
+        if (box) {
+          box.value = text; box.classList.remove('hidden');
+          box.focus(); box.select();
+          try { document.execCommand('copy'); showToast('Result copied. Send it to Mr. Al.', 'COPIED'); return true; }
+          catch(e){ showToast('Copy the text in the box below and send it to Mr. Al.', 'COPY'); return false; }
+        }
+        showToast('Copying is not available here. Screenshot your result for Mr. Al.', 'COPY');
+        return false;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).then(function(){
+          showToast(doneLabel || 'Result copied. Send it to Mr. Al.', 'COPIED'); return true;
+        }).catch(function(){ return fallback(); });
+      }
+      return Promise.resolve(fallback());
+    }
+
+    // ---- Leaderboard (same Firestore collection as the reference exam) ----
+    function loadLocalCache(){
+      try { var raw = localStorage.getItem(LEADERBOARD_CACHE_KEY); var p = raw ? JSON.parse(raw) : []; return Array.isArray(p) ? p : []; }
+      catch(e){ return []; }
+    }
+    function saveLocalCache(entries){ try { localStorage.setItem(LEADERBOARD_CACHE_KEY, JSON.stringify(entries)); } catch(e){} }
+    function sortLeaderboard(entries){
+      return entries.slice().sort(function(a,b){
+        if (b.accuracy !== a.accuracy) return b.accuracy - a.accuracy;
+        if (b.score !== a.score) return b.score - a.score;
+        if (a.tabSwitches !== b.tabSwitches) return a.tabSwitches - b.tabSwitches;
+        return a.elapsedSeconds - b.elapsedSeconds;
+      });
+    }
+    function updateCloudStatusIndicators(connected, labelText){
+      var badge = $('firebaseStatusBadge'), dot = $('resultsLiveDot');
+      if (badge) {
+        badge.className = connected
+          ? 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/25 text-emerald-100 border border-emerald-300/30'
+          : 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/25 text-amber-100 border border-amber-300/30';
+        badge.innerHTML = '<span class="w-2 h-2 rounded-full ' + (connected ? 'bg-emerald-300' : 'bg-amber-300') + '"></span><span>' + escapeHtml(labelText || (connected ? 'Live Cloud Sync' : 'Local Mode')) + '</span>';
+      }
+      if (dot) {
+        dot.className = connected
+          ? 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+          : 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300';
+        dot.innerHTML = '<span class="w-1.5 h-1.5 rounded-full ' + (connected ? 'bg-emerald-500' : 'bg-amber-500') + ' animate-pulse"></span><span>' + (connected ? 'Live Firestore' : 'Offline Cache') + '</span>';
+      }
+    }
+    function buildLeaderboardHtml(highlightId){
+      var entries = sortLeaderboard(state.leaderboardEntries);
+      if (!entries.length) {
+        return '<div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-dashed border-slate-300 dark:border-slate-700 text-center text-sm text-slate-500 dark:text-slate-400">No results yet. Finish the exam and your score will appear here.</div>';
+      }
+      var rows = entries.map(function(e, i){
+        var rank = i + 1;
+        var badge = rank === 1 ? 'bg-amber-400 text-slate-950' : rank === 2 ? 'bg-slate-300 text-slate-800' : rank === 3 ? 'bg-amber-700 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+        var hl = (highlightId && e.id === highlightId) ? ' ring-2 ring-indigo-500 bg-indigo-50/70 dark:bg-indigo-950/40' : '';
+        var repeat = e.attempt > 1 ? ' <span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300">REPEAT</span>' : '';
+        var tabCls = e.tabSwitches === 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400';
+        return '<div class="flex items-center gap-3 p-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900' + hl + '">' +
+          '<span class="w-8 h-8 shrink-0 rounded-xl flex items-center justify-center text-sm font-extrabold ' + badge + '">' + rank + '</span>' +
+          '<div class="min-w-0 flex-1"><div class="text-sm font-bold text-slate-900 dark:text-white truncate">' + escapeHtml(e.name) + repeat + '</div>' +
+          '<div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">' + escapeHtml(e.className || '') + ' • ' + escapeHtml(e.modeLabel || MODE_LABEL) + '</div></div>' +
+          '<div class="text-right shrink-0"><div class="text-sm font-extrabold text-indigo-600 dark:text-indigo-400">' + e.score + '/' + e.total + ' • ' + e.accuracy + '%</div>' +
+          '<div class="text-[11px] font-semibold ' + tabCls + '">Tabs: ' + e.tabSwitches + ' • Away: ' + formatAway(e.awaySeconds) + ' • ' + formatTime(e.elapsedSeconds) + '</div></div></div>';
+      }).join('');
+      return '<div class="space-y-2">' + rows + '</div>';
+    }
+    function refreshVisibleLeaderboards(){
+      var card = $('landingLeaderboardCard');
+      if (card && !card.classList.contains('hidden')) $('landingLeaderboardBody').innerHTML = buildLeaderboardHtml();
+      if (state.screen === 'results') $('resultsLeaderboardContainer').innerHTML = buildLeaderboardHtml(state.latestResultId);
+    }
+    function normalizeEntry(id, data){
+      return {
+        id:id, name:data.name || 'Student', className:data.className || data.studentClass || '',
+        mode:data.mode || 'all', modeLabel:data.modeLabel || MODE_LABEL,
+        score:Number(data.score || 0), total:Number(data.total || 30), accuracy:Number(data.accuracy || 0),
+        tabSwitches:Number(data.tabSwitches || 0), awaySeconds:Number(data.awaySeconds || 0),
+        elapsedSeconds:Number(data.elapsedSeconds || 0), attempt:Number(data.attempt || 1)
+      };
+    }
+    state.leaderboardEntries = loadLocalCache();
+    if (leaderboardRef) {
+      leaderboardRef.onSnapshot(function(snapshot){
+        var cloud = [];
+        snapshot.forEach(function(docSnap){
+          var data = docSnap.data() || {};
+          // Same collection as the Week 1 exam; show only this exam's entries.
+          if (data.exam === EXAM_ID || Number(data.total) === 30) cloud.push(normalizeEntry(docSnap.id, data));
+        });
+        state.leaderboardEntries = cloud;
+        saveLocalCache(cloud);
+        updateCloudStatusIndicators(true, 'Live Cloud Sync');
+        refreshVisibleLeaderboards();
+      }, function(error){
+        console.warn('Firestore snapshot listener error:', error);
+        updateCloudStatusIndicators(false, 'Offline / Rules Pending');
+        refreshVisibleLeaderboards();
+      });
+    } else {
+      updateCloudStatusIndicators(false, 'Local Cache');
+    }
+
+    // ---- Tab switch + away-time tracking ----
+    function updateTabBadges(){
+      $('headerTabCount').textContent = String(state.tabSwitchCount);
+      $('headerAwayCount').textContent = formatAway(state.awaySeconds);
+      var pill = $('liveTabCounterPill');
+      pill.className = (state.screen === 'landing' ? 'hidden ' : 'inline-flex ') +
+        'items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-bold border ' +
+        (state.tabSwitchCount === 0
+          ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
+          : 'bg-rose-50 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 border-rose-300 dark:border-rose-800 animate-pulse');
+      if ($('quizTabText')) $('quizTabText').textContent = String(state.tabSwitchCount);
+      if ($('quizAwayText')) $('quizAwayText').textContent = formatAway(state.awaySeconds);
+    }
+    function recordDeparture(){
+      if (!state.quizActive || state.awaySince !== null) return;
+      var now = Date.now();
+      if (now - state.lastTabEventTime < 500) return;
+      state.lastTabEventTime = now;
+      state.awaySince = now;
+      state.tabSwitchCount += 1;
+      updateTabBadges();
+    }
+    function recordReturn(){
+      if (!state.quizActive || state.awaySince === null) return;
+      var now = Date.now();
+      state.awaySeconds += Math.max(0, Math.round((now - state.awaySince) / 1000));
+      state.awaySince = null;
+      state.lastTabEventTime = now;
+      updateTabBadges();
+      $('modalTabSwitchCount').textContent = String(state.tabSwitchCount);
+      $('modalAwayText').textContent = formatAway(state.awaySeconds);
+      var overlay = $('tabWarningOverlay');
+      overlay.classList.remove('hidden'); overlay.classList.add('flex');
+    }
+    document.addEventListener('visibilitychange', function(){
+      if (document.hidden) recordDeparture(); else recordReturn();
+    });
+    window.addEventListener('blur', recordDeparture);
+    window.addEventListener('focus', recordReturn);
+    $('dismissTabWarningBtn').addEventListener('click', function(){
+      var overlay = $('tabWarningOverlay');
+      overlay.classList.add('hidden'); overlay.classList.remove('flex');
+      showToast('Tab switch #' + state.tabSwitchCount + ' recorded. Time away: ' + formatAway(state.awaySeconds) + '.', 'ALERT');
+    });
+
+    // ---- Screens ----
+    function switchScreen(target){
+      state.screen = target;
+      $('landingView').classList.toggle('hidden', target !== 'landing');
+      $('quizView').classList.toggle('hidden', target !== 'quiz');
+      $('resultsView').classList.toggle('hidden', target !== 'results');
+      if (target === 'landing') {
+        $('headerStudentBadge').textContent = 'Student Assessment • 30 Questions (10 Easy • 20 Medium)';
+      } else {
+        $('headerStudentBadge').textContent = state.studentName + ' (' + state.studentClass + ')';
+      }
+      updateTabBadges();
+      window.scrollTo({ top:0, behavior:'smooth' });
+    }
+
+    function answeredCount(){
+      return QUESTIONS.filter(function(q){ return !!state.answers[q.n]; }).length;
+    }
+    function sectionAnswered(sec){
+      return QUESTIONS.filter(function(q){ return q.n >= sec.from && q.n <= sec.to && !!state.answers[q.n]; }).length;
+    }
+
+    function renderPassage(){
+      $('quizParagraphCardsList').innerHTML = PASSAGE.map(function(p, i){
+        return '<div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80">' +
+          '<span class="inline-block px-2 py-0.5 mb-2 rounded-lg text-[11px] font-extrabold uppercase tracking-wider bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300">Paragraph ' + (i+1) + '</span>' +
+          '<p class="paragraph-body text-slate-700 dark:text-slate-200">' + p + '</p></div>';
+      }).join('');
+    }
+
+    function typePill(q){
+      var colors = {
+        'Stated':'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300',
+        'Unstated':'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300',
+        'Implied':'bg-violet-100 text-violet-800 dark:bg-violet-950 dark:text-violet-300',
+        'Vocabulary':'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
+      };
+      var diff = q.diff === 'Easy'
+        ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+        : 'bg-orange-100 text-orange-800 dark:bg-orange-950 dark:text-orange-300';
+      return '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider ' + colors[q.type] + '">' + q.type + '</span>' +
+             '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider ' + diff + '">' + q.diff + '</span>' +
+             '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">Paragraph ' + q.para + '</span>';
+    }
+
+    function renderQuizSection(){
+      var sec = SECTIONS[state.sectionIdx];
+      $('quizLevelPill').textContent = sec.pill;
+      $('quizProgressText').textContent = 'Section ' + (state.sectionIdx+1) + ' of 3';
+      $('quizAttemptPill').classList.toggle('hidden', state.attempt <= 1);
+      $('bankSubHeader').textContent = sec.sub;
+      var total = answeredCount();
+      $('answeredCountText').textContent = total + '/30';
+      $('quizProgressBar').style.width = Math.round(total/30*100) + '%';
+      $('passageMatchedBadge').textContent = sectionAnswered(sec) + ' / ' + (sec.to-sec.from+1) + ' Answered';
+
+      $('passageNavPills').innerHTML = SECTIONS.map(function(s, i){
+        var done = sectionAnswered(s), count = s.to - s.from + 1;
+        var active = i === state.sectionIdx;
+        var cls = active
+          ? 'bg-indigo-600 text-white border-indigo-600'
+          : done === count
+            ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700'
+            : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700';
+        return '<button type="button" data-section="' + i + '" class="section-pill px-3 py-2 rounded-xl text-xs font-bold border transition active:scale-95 ' + cls + '">' +
+          s.label + ' • ' + done + '/' + count + '</button>';
+      }).join('');
+      Array.prototype.forEach.call(document.querySelectorAll('.section-pill'), function(btn){
+        btn.addEventListener('click', function(){
+          state.sectionIdx = Number(btn.getAttribute('data-section'));
+          renderQuizSection();
+          $('questionsPane').scrollIntoView({ behavior:'smooth', block:'start' });
+        });
+      });
+
+      var qs = QUESTIONS.filter(function(q){ return q.n >= sec.from && q.n <= sec.to; });
+      $('headingsBankList').innerHTML = qs.map(function(q){
+        var picked = state.answers[q.n];
+        var opts = q.options.map(function(opt, i){
+          var letter = LETTERS[i];
+          var sel = picked === letter;
+          var cls = sel
+            ? 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/60 ring-1 ring-indigo-500'
+            : 'border-slate-200 dark:border-slate-700 hover:border-indigo-400 bg-white dark:bg-slate-900';
+          var badge = sel ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200';
+          return '<button type="button" data-q="' + q.n + '" data-letter="' + letter + '" aria-pressed="' + sel + '" ' +
+            'class="option-btn w-full flex items-start gap-2.5 text-left p-3 rounded-xl border-2 transition active:scale-[0.99] ' + cls + '">' +
+            '<span class="w-7 h-7 shrink-0 rounded-lg flex items-center justify-center text-xs font-extrabold ' + badge + '">' + letter + '</span>' +
+            '<span class="text-sm leading-relaxed text-slate-800 dark:text-slate-100">' + escapeHtml(opt) + '</span></button>';
+        }).join('');
+        return '<div class="p-3.5 rounded-2xl border ' + (picked ? 'border-indigo-200 dark:border-indigo-800 bg-indigo-50/40 dark:bg-indigo-950/20' : 'border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40') + '">' +
+          '<div class="flex items-center gap-1.5 flex-wrap mb-2"><span class="text-sm font-extrabold text-slate-900 dark:text-white">Q' + q.n + '.</span>' + typePill(q) + '</div>' +
+          '<p class="text-sm font-semibold leading-relaxed text-slate-800 dark:text-slate-100 mb-3">' + escapeHtml(q.q) + '</p>' +
+          '<div class="space-y-2">' + opts + '</div></div>';
+      }).join('');
+
+      Array.prototype.forEach.call(document.querySelectorAll('.option-btn'), function(btn){
+        btn.addEventListener('click', function(){
+          state.answers[Number(btn.getAttribute('data-q'))] = btn.getAttribute('data-letter');
+          renderQuizSection();
+        });
+      });
+
+      $('prevPassageBtn').disabled = state.sectionIdx === 0;
+      var last = state.sectionIdx === SECTIONS.length - 1;
+      $('nextPassageBtn').classList.toggle('hidden', last);
+      $('finishQuizBtn').classList.toggle('hidden', !last);
+      $('earlySubmitBtn').classList.toggle('hidden', total !== 30);
+      updateTabBadges();
+    }
+
+    function startQuizSession(){
+      var rec = attemptRecord(state.studentName) || {};
+      state.firstResult = rec.firstResult || null;
+      state.attempt = state.firstResult ? (Number(rec.attemptsFinished || 1) + 1) : 1;
+      // Reload / restart before finishing counts as a restart.
+      state.restartCount = Number(rec.restartCount || 0);
+      if (rec.inProgress) state.restartCount += 1;
+      updateAttemptRecord(state.studentName, {
+        inProgress:true, restartCount:state.restartCount,
+        name:state.studentName, className:state.studentClass, startedAt:new Date().toISOString()
+      });
+
+      state.sectionIdx = 0;
+      state.answers = {};
+      state.tabSwitchCount = 0;
+      state.awaySeconds = 0;
+      state.awaySince = null;
+      state.lastTabEventTime = 0;
+      state.elapsedSeconds = 0;
+      state.startTimeMs = Date.now();
+      state.quizActive = true;
+      state.confirmIncompleteUntil = 0;
+
+      clearInterval(state.timerInterval);
+      $('quizTimerText').textContent = '00:00';
+      state.timerInterval = setInterval(function(){
+        if (!state.quizActive) return;
+        state.elapsedSeconds = Math.floor((Date.now() - state.startTimeMs) / 1000);
+        $('quizTimerText').textContent = formatTime(state.elapsedSeconds);
+      }, 1000);
+
+      renderPassage();
+      switchScreen('quiz');
+      renderQuizSection();
+      if (state.attempt > 1) showToast('This is Attempt ' + state.attempt + ' (REPEAT). Your first attempt is the one that counts.', 'REPEAT');
+      else if (state.restartCount > 0) showToast('Restart recorded (' + state.restartCount + '). Please finish the exam this time.', 'NOTICE');
+    }
+
+    function scoreAnswers(){
+      var easy = 0, medium = 0;
+      QUESTIONS.forEach(function(q){
+        if (state.answers[q.n] === q.answer) { if (q.diff === 'Easy') easy++; else medium++; }
+      });
+      return { easy:easy, medium:medium, total:easy + medium };
+    }
+
+    function finishQuizSession(){
+      var answered = answeredCount();
+      if (answered < 30 && Date.now() > state.confirmIncompleteUntil) {
+        state.confirmIncompleteUntil = Date.now() + 6000;
+        showToast('You have ' + (30 - answered) + ' unanswered question(s). Tap Finish again within 6 seconds to submit anyway.', 'CHECK');
+        return;
+      }
+      state.confirmIncompleteUntil = 0;
+      // Close any open away period.
+      if (state.awaySince !== null) {
+        state.awaySeconds += Math.max(0, Math.round((Date.now() - state.awaySince) / 1000));
+        state.awaySince = null;
+      }
+      state.quizActive = false;
+      clearInterval(state.timerInterval);
+      state.elapsedSeconds = Math.max(1, Math.floor((Date.now() - state.startTimeMs) / 1000));
+
+      var s = scoreAnswers();
+      var accuracy = Math.round(s.total / 30 * 100);
+      var result = {
+        name:state.studentName, className:state.studentClass,
+        score:s.total, total:30, accuracy:accuracy,
+        easyScore:s.easy, mediumScore:s.medium,
+        elapsedSeconds:state.elapsedSeconds,
+        tabSwitches:state.tabSwitchCount, awaySeconds:state.awaySeconds,
+        attempt:state.attempt, restartCount:state.restartCount,
+        firstResult:state.firstResult || null,
+        answers:Object.assign({}, state.answers),
+        finishedAt:new Date().toISOString()
+      };
+      state.lastResult = result;
+
+      var rec = attemptRecord(state.studentName) || {};
+      var patch = { inProgress:false, attemptsFinished:state.attempt, name:state.studentName, className:state.studentClass };
+      if (!rec.firstResult) {
+        patch.firstResult = {
+          name:result.name, className:result.className, score:result.score, total:30, accuracy:accuracy,
+          easyScore:s.easy, mediumScore:s.medium, elapsedSeconds:result.elapsedSeconds,
+          tabSwitches:result.tabSwitches, awaySeconds:result.awaySeconds,
+          attempt:1, restartCount:state.restartCount, finishedAt:result.finishedAt
+        };
+        patch.copiedFirstResult = false;
+        state.firstResult = patch.firstResult;
+      }
+      updateAttemptRecord(state.studentName, patch);
+
+      var syncPill = $('syncStatusPill');
+      syncPill.textContent = 'Syncing to Cloud...';
+      syncPill.className = 'inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/25 text-amber-200 border border-amber-400/30';
+
+      state.reviewFilter = 'all';
+      renderResultsPage(result);
+      switchScreen('results');
+
+      var recordData = {
+        name:result.name, className:result.className, studentClass:result.className,
+        mode:'all', modeLabel:MODE_LABEL, exam:EXAM_ID,
+        score:result.score, total:30, accuracy:accuracy,
+        easyScore:s.easy, mediumScore:s.medium,
+        tabSwitches:result.tabSwitches, awaySeconds:result.awaySeconds,
+        elapsedSeconds:result.elapsedSeconds,
+        attempt:result.attempt, isRepeat:result.attempt > 1,
+        restartCount:result.restartCount,
+        firstScore: state.firstResult ? state.firstResult.score : result.score,
+        firstTotal: 30,
+        firstAccuracy: state.firstResult ? state.firstResult.accuracy : accuracy,
+        firstElapsedSeconds: state.firstResult ? state.firstResult.elapsedSeconds : result.elapsedSeconds,
+        firstTabSwitches: state.firstResult ? state.firstResult.tabSwitches : result.tabSwitches,
+        firstAwaySeconds: state.firstResult ? state.firstResult.awaySeconds : result.awaySeconds,
+        timestamp:new Date().toISOString()
+      };
+
+      function saveLocalFallback(){
+        var entry = normalizeEntry('local-' + Date.now(), recordData);
+        state.latestResultId = entry.id;
+        state.leaderboardEntries = state.leaderboardEntries.concat([entry]);
+        saveLocalCache(state.leaderboardEntries);
+        syncPill.textContent = 'Saved Locally';
+        syncPill.className = 'inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/25 text-amber-200 border border-amber-400/30';
+        refreshVisibleLeaderboards();
+      }
+      if (leaderboardRef) {
+        var payload = Object.assign({}, recordData, { createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+        leaderboardRef.add(payload).then(function(docRef){
+          state.latestResultId = docRef.id;
+          syncPill.textContent = 'Synced to Firebase';
+          syncPill.className = 'inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/25 text-emerald-200 border border-emerald-400/30';
+          refreshVisibleLeaderboards();
+        }).catch(function(err){
+          console.error('Error saving to Firestore:', err);
+          saveLocalFallback();
+        });
+      } else {
+        saveLocalFallback();
+      }
+    }
+
+    function renderResultsPage(r){
+      $('resStudentName').textContent = r.name;
+      $('resStudentMeta').textContent = 'Class: ' + r.className + ' • Academic Reading Exam (30 Questions)';
+      $('resAttemptBadge').classList.toggle('hidden', r.attempt <= 1);
+      if (r.attempt > 1) $('resAttemptBadge').textContent = 'Attempt ' + r.attempt + ' (REPEAT)';
+      var firstLine = $('resFirstAttemptLine');
+      if (r.attempt > 1 && r.firstResult) {
+        firstLine.textContent = 'First attempt (the one that counts): ' + r.firstResult.score + '/30 (' + r.firstResult.accuracy + '%), time ' +
+          formatTime(r.firstResult.elapsedSeconds) + ', tab switches ' + r.firstResult.tabSwitches + ', away ' + formatAway(r.firstResult.awaySeconds) + '.';
+        firstLine.classList.remove('hidden');
+      } else if (r.restartCount > 0) {
+        firstLine.textContent = 'Restarts during exam (reload/restart before finishing): ' + r.restartCount + '.';
+        firstLine.classList.remove('hidden');
+      } else {
+        firstLine.classList.add('hidden');
+      }
+      $('resTabSwitchText').textContent = r.tabSwitches + (r.tabSwitches === 1 ? ' Tab Switch' : ' Tab Switches');
+      $('resAwayText').textContent = 'Time away: ' + formatAway(r.awaySeconds);
+      var badge = $('resTabSwitchBadge');
+      badge.className = 'self-start sm:self-center px-4 py-3 rounded-2xl border flex items-center gap-3 ' +
+        (r.tabSwitches === 0 ? 'bg-emerald-950/70 border-emerald-500/50 text-emerald-200' : 'bg-rose-950/70 border-rose-500/50 text-rose-200');
+      $('resScoreValue').textContent = r.score + ' / 30';
+      $('resAccuracyValue').textContent = r.accuracy + '%';
+      $('resBreakdownValue').textContent = r.easyScore + '/10 • ' + r.mediumScore + '/20';
+      $('resTimeValue').textContent = formatTime(r.elapsedSeconds);
+      $('resTabCountNumeric').textContent = String(r.tabSwitches);
+      $('resAwayValue').textContent = formatAway(r.awaySeconds);
+      $('copyResultBtnLabel').textContent = 'Copy My Result';
+      $('copyFallbackBox').classList.add('hidden');
+      updateReviewFilterButtons();
+      renderResultsReviewList();
+      $('resultsLeaderboardContainer').innerHTML = buildLeaderboardHtml(state.latestResultId);
+      updateTabBadges();
+    }
+
+    function updateReviewFilterButtons(){
+      Array.prototype.forEach.call(document.querySelectorAll('.review-filter-btn'), function(btn){
+        var active = btn.getAttribute('data-review-filter') === state.reviewFilter;
+        btn.className = 'review-filter-btn px-3 py-2 rounded-xl text-xs font-bold transition ' +
+          (active ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300');
+      });
+    }
+    function renderResultsReviewList(){
+      var answers = state.lastResult ? state.lastResult.answers : state.answers;
+      var list = QUESTIONS.filter(function(q){
+        if (state.reviewFilter === 'easy') return q.diff === 'Easy';
+        if (state.reviewFilter === 'medium') return q.diff === 'Medium';
+        if (state.reviewFilter === 'missed') return answers[q.n] !== q.answer;
+        return true;
+      });
+      if (!list.length) {
+        $('resultsReviewList').innerHTML = '<div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-center text-sm font-bold text-emerald-800 dark:text-emerald-200">Nothing missed. Perfect score on this set.</div>';
+        return;
+      }
+      $('resultsReviewList').innerHTML = list.map(function(q){
+        var picked = answers[q.n];
+        var correct = picked === q.answer;
+        var opts = q.options.map(function(opt, i){
+          var letter = LETTERS[i];
+          var cls = 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300';
+          var tag = '';
+          if (letter === q.answer) { cls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-100 font-semibold'; tag = ' ✓ Key'; }
+          else if (letter === picked) { cls = 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-900 dark:text-rose-100 font-semibold'; tag = ' ✗ Your answer'; }
+          return '<div class="flex items-start gap-2.5 p-2.5 rounded-xl border ' + cls + '"><span class="w-6 h-6 shrink-0 rounded-md bg-white/70 dark:bg-slate-900/60 flex items-center justify-center text-[11px] font-extrabold">' + letter + '</span><span class="text-sm leading-relaxed">' + escapeHtml(opt) + '<strong>' + tag + '</strong></span></div>';
+        }).join('');
+        return '<div class="p-4 rounded-2xl border ' + (correct ? 'border-emerald-200 dark:border-emerald-800/70' : 'border-rose-200 dark:border-rose-800/70') + ' bg-white dark:bg-slate-900 space-y-3">' +
+          '<div class="flex items-center gap-1.5 flex-wrap"><span class="text-sm font-extrabold text-slate-900 dark:text-white">Q' + q.n + '.</span>' + typePill(q) +
+          '<span class="ml-auto px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider ' + (correct ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300') + '">' + (correct ? 'Correct' : picked ? 'Incorrect' : 'Not answered') + '</span></div>' +
+          '<p class="text-sm font-semibold leading-relaxed text-slate-800 dark:text-slate-100">' + escapeHtml(q.q) + '</p>' +
+          '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' + opts + '</div>' +
+          '<p class="text-xs leading-relaxed text-slate-600 dark:text-slate-300 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80"><strong class="text-slate-900 dark:text-white">Why ' + q.answer + ':</strong> ' + escapeHtml(q.why) + '</p></div>';
+      }).join('');
+    }
+
+    // ---- Returning student (finished earlier, result not copied yet) ----
+    function checkReturningStudent(){
+      var name = $('studentNameInput').value.trim();
+      var banner = $('returningBanner');
+      if (!name) { banner.classList.add('hidden'); return; }
+      var rec = attemptRecord(name);
+      if (rec && rec.firstResult && !rec.copiedFirstResult) {
+        var f = rec.firstResult;
+        $('returningSummary').textContent = 'First attempt: ' + f.score + '/30 (' + f.accuracy + '%), time ' + formatTime(f.elapsedSeconds) +
+          ', tab switches ' + f.tabSwitches + ', away ' + formatAway(f.awaySeconds) + '.';
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+    $('studentNameInput').addEventListener('input', checkReturningStudent);
+    $('studentNameInput').addEventListener('blur', checkReturningStudent);
+    $('copyFirstResultBtn').addEventListener('click', function(){
+      var rec = attemptRecord($('studentNameInput').value.trim());
+      if (!rec || !rec.firstResult) return;
+      var f = rec.firstResult;
+      var text = resultText({
+        name:f.name, className:f.className, score:f.score, total:30, accuracy:f.accuracy,
+        easyScore:f.easyScore, mediumScore:f.mediumScore, elapsedSeconds:f.elapsedSeconds,
+        tabSwitches:f.tabSwitches, awaySeconds:f.awaySeconds, attempt:1,
+        restartCount:f.restartCount || 0, firstResult:null
+      });
+      copyText(text, 'First result copied. Send it to Mr. Al.').then(function(ok){
+        if (ok) { updateAttemptRecord(f.name, { copiedFirstResult:true }); checkReturningStudent(); }
+      });
+    });
+
+    // ---- Landing / navigation events ----
+    $('startForm').addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var name = $('studentNameInput').value.trim();
+      var cls = $('studentClassInput').value.trim();
+      $('nameErrorMsg').classList.toggle('hidden', !!name);
+      $('classErrorMsg').classList.toggle('hidden', !!cls);
+      if (!name || !cls) { showToast('Please enter your full name and class first.', 'CHECK'); return; }
+      state.studentName = name;
+      state.studentClass = cls;
+      startQuizSession();
+    });
+    $('viewLandingLeaderboardBtn').addEventListener('click', function(){
+      var card = $('landingLeaderboardCard');
+      card.classList.remove('hidden');
+      $('landingLeaderboardBody').innerHTML = buildLeaderboardHtml();
+      card.scrollIntoView({ behavior:'smooth', block:'start' });
+    });
+    $('closeLandingLeaderboardBtn').addEventListener('click', function(){ $('landingLeaderboardCard').classList.add('hidden'); });
+    $('prevPassageBtn').addEventListener('click', function(){
+      if (state.sectionIdx > 0) { state.sectionIdx--; renderQuizSection(); $('questionsPane').scrollIntoView({ behavior:'smooth', block:'start' }); }
+    });
+    $('nextPassageBtn').addEventListener('click', function(){
+      if (state.sectionIdx < SECTIONS.length - 1) { state.sectionIdx++; renderQuizSection(); $('questionsPane').scrollIntoView({ behavior:'smooth', block:'start' }); }
+    });
+    $('finishQuizBtn').addEventListener('click', finishQuizSession);
+    $('earlySubmitBtn').addEventListener('click', finishQuizSession);
+    $('copyResultBtn').addEventListener('click', function(){
+      if (!state.lastResult) return;
+      copyText(resultText(state.lastResult)).then(function(ok){
+        if (ok) {
+          $('copyResultBtnLabel').textContent = 'Copied — Send It to Mr. Al';
+          if (state.lastResult.attempt === 1) updateAttemptRecord(state.lastResult.name, { copiedFirstResult:true });
+        }
+      });
+    });
+    $('restartSameStudentBtn').addEventListener('click', function(){ startQuizSession(); });
+    $('newStudentBtn').addEventListener('click', function(){
+      state.studentName = ''; state.studentClass = '';
+      $('studentNameInput').value = ''; $('studentClassInput').value = '';
+      $('returningBanner').classList.add('hidden');
+      switchScreen('landing');
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.review-filter-btn'), function(btn){
+      btn.addEventListener('click', function(){
+        state.reviewFilter = btn.getAttribute('data-review-filter');
+        updateReviewFilterButtons();
+        renderResultsReviewList();
+      });
+    });
+
+    // ---- Clear leaderboard (this exam's entries only) ----
+    $('clearLeaderboardBtn').addEventListener('click', function(){
+      var o = $('clearConfirmOverlay'); o.classList.remove('hidden'); o.classList.add('flex');
+    });
+    $('cancelClearBtn').addEventListener('click', function(){
+      var o = $('clearConfirmOverlay'); o.classList.add('hidden'); o.classList.remove('flex');
+    });
+    $('confirmClearBtn').addEventListener('click', function(){
+      var o = $('clearConfirmOverlay'); o.classList.add('hidden'); o.classList.remove('flex');
+      if (!leaderboardRef) {
+        state.leaderboardEntries = []; saveLocalCache([]); refreshVisibleLeaderboards();
+        showToast('Leaderboard cleared on this device.', 'CLEARED'); return;
+      }
+      leaderboardRef.get().then(function(snapshot){
+        var deletions = [];
+        snapshot.forEach(function(docSnap){
+          var data = docSnap.data() || {};
+          if (data.exam === EXAM_ID || Number(data.total) === 30) deletions.push(docSnap.ref.delete());
+        });
+        return Promise.all(deletions);
+      }).then(function(){
+        showToast('Leaderboard records for this exam were cleared.', 'CLEARED');
+      }).catch(function(err){
+        console.error('Error clearing leaderboard:', err);
+        showToast('Could not clear cloud records. Remove entries in the Firebase Console.', 'ERROR');
+      });
+    });
+
+    // ---- Reader controls: font size, landscape, fullscreen, theme ----
+    function applyFontSize(){
+      document.documentElement.style.setProperty('--reader-font-size', state.fontSize + 'px');
+      $('fontSizeLabel').textContent = state.fontSize + 'px';
+    }
+    $('fontDecBtn').addEventListener('click', function(){ state.fontSize = Math.max(13, state.fontSize - 1); applyFontSize(); });
+    $('fontIncBtn').addEventListener('click', function(){ state.fontSize = Math.min(22, state.fontSize + 1); applyFontSize(); });
+
+    $('landscapeBtn').addEventListener('click', function(){
+      var on = document.body.classList.toggle('force-landscape-view');
+      $('landscapeBtn').setAttribute('aria-pressed', String(on));
+      $('landscapeBtnLabel').textContent = on ? 'Portrait' : 'Landscape';
+    });
+
+    function syncFullscreenUI(){
+      var active = !!document.fullscreenElement;
+      $('fsExpandIcon').classList.toggle('hidden', active);
+      $('fsCompressIcon').classList.toggle('hidden', !active);
+      $('fullscreenBtnLabel').textContent = active ? 'Exit Full' : 'Full Screen';
+      $('fullscreenBtn').setAttribute('aria-pressed', String(active));
+    }
+    $('fullscreenBtn').addEventListener('click', function(){
+      try {
+        if (document.fullscreenElement) { document.exitFullscreen(); }
+        else if (document.documentElement.requestFullscreen) {
+          var p = document.documentElement.requestFullscreen();
+          if (p && p.catch) p.catch(function(){ showToast('Full screen is not available in this browser.', 'NOTICE'); });
+        } else {
+          showToast('Full screen is not available in this browser.', 'NOTICE');
+        }
+      } catch(e){ showToast('Full screen is not available in this browser.', 'NOTICE'); }
+    });
+    document.addEventListener('fullscreenchange', syncFullscreenUI);
+
+    function setDarkTheme(dark){
+      document.documentElement.classList.toggle('dark', dark);
+      $('sunIcon').classList.toggle('hidden', !dark);
+      $('moonIcon').classList.toggle('hidden', dark);
+    }
+    $('themeToggleBtn').addEventListener('click', function(){
+      setDarkTheme(!document.documentElement.classList.contains('dark'));
+    });
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) setDarkTheme(true);
+
+    applyFontSize();
+    updateTabBadges();
+  </script>
+</body>
+</html>
