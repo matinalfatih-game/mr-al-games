@@ -234,6 +234,50 @@ footer{margin-top:56px;background:var(--ink);color:#e9e2fb;border-top:6px solid 
 .foot-logo{display:inline-block;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:8px 14px;box-shadow:0 5px 0 rgba(0,0,0,.35)}
 .foot-logo img{height:56px;width:auto;display:block}
 @media(max-width:640px){.logo-img{height:44px}}
+
+/* ---------- quest path nodes ---------- */
+.path-wrap{max-width:640px;margin:0 auto;padding:10px 0 20px}
+.path-section{margin:0 0 34px}
+.path-section.hide{display:none}
+.unit-banner{display:flex;align-items:center;justify-content:space-between;gap:14px;border:3px solid var(--ink);border-radius:24px;padding:16px 20px;box-shadow:0 6px 0 var(--ink);color:#fff;overflow:hidden;position:relative}
+.unit-banner h2{font-size:clamp(1.35rem,5vw,1.9rem);color:#fff;text-transform:lowercase}
+.unit-kicker{font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;opacity:.85}
+.unit-banner img{width:74px;height:98px;object-fit:cover;object-position:top;border-radius:16px;border:3px solid #fff;background:#fff;flex:none;transform:rotate(2deg)}
+.banner-lime{background:linear-gradient(135deg,#6ab000,#8ee000)} .banner-lime h2{color:var(--ink)} .banner-lime .unit-kicker{color:var(--ink)}
+.banner-grape{background:linear-gradient(135deg,#4c1d95,#6d28d9)} .banner-amber{background:linear-gradient(135deg,#d97706,#ffc800)} .banner-amber h2,.banner-amber .unit-kicker{color:var(--ink)}
+.banner-teal{background:linear-gradient(135deg,#0f766e,#14b8a6)} .banner-berry{background:linear-gradient(135deg,#9d174d,#ec4899)}
+.path-track{position:relative;padding:30px 0 6px}
+.path-track::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:14px;transform:translateX(-50%);background-image:radial-gradient(circle,#c4b5fd 5px,transparent 6px);background-size:14px 30px;background-repeat:repeat-y;opacity:.8}
+.node-row{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;margin:0 0 30px;transform:translateX(var(--x,0))}
+.node-row.hide{display:none}
+.node-row.reveal.in{transform:translateX(var(--x,0))}
+.node{position:relative;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;border:4px solid var(--ink);color:#fff;box-shadow:0 9px 0 rgba(46,16,101,.9),inset 0 -10px 0 rgba(0,0,0,.18);transition:transform .1s ease,box-shadow .1s ease;z-index:1}
+.node:hover{transform:translateY(-2px) scale(1.04)} .node:active{transform:translateY(6px);box-shadow:0 3px 0 rgba(46,16,101,.9),inset 0 -6px 0 rgba(0,0,0,.18)}
+.node svg{width:46px;height:46px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.18))}
+.node-gloss{position:absolute;top:10px;left:16px;width:34px;height:18px;border-radius:50%;background:rgba(255,255,255,.45);transform:rotate(-24deg);pointer-events:none}
+.node-lime{background:radial-gradient(circle at 32% 24%,#bef264,#8ee000 68%);color:#3f6212}
+.node-grape{background:radial-gradient(circle at 32% 24%,#a78bfa,#6d28d9 70%)}
+.node-amber{background:radial-gradient(circle at 32% 24%,#fde68a,#ffc800 70%);color:#92400e}
+.node-teal{background:radial-gradient(circle at 32% 24%,#5eead4,#14b8a6 70%);color:#134e4a}
+.node-berry{background:radial-gradient(circle at 32% 24%,#f9a8d4,#ec4899 70%)}
+.node-label{max-width:250px;background:#fff;border:3px solid var(--line);border-radius:16px;box-shadow:0 4px 0 var(--line);padding:8px 14px;text-align:center;cursor:pointer;font-family:inherit;z-index:1}
+.node-label strong{display:block;font-family:'Lilita One',cursive;font-weight:400;font-size:1.02rem;color:var(--ink);text-transform:lowercase;line-height:1.15}
+.node-label span{display:inline-block;margin-top:4px;font-weight:900;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--grape);background:var(--grape-soft);border-radius:999px;padding:2px 9px}
+.node-label:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+/* detail bottom sheet */
+.sheet-back{position:fixed;inset:0;background:rgba(46,16,101,.55);display:none;z-index:60}
+.sheet-back.open{display:block}
+.sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);width:min(560px,100%);background:#fff;border:4px solid var(--ink);border-bottom:none;border-radius:28px 28px 0 0;box-shadow:0 -8px 0 rgba(46,16,101,.25);padding:14px 22px calc(22px + env(safe-area-inset-bottom));z-index:61;transition:transform .28s cubic-bezier(.2,.9,.25,1.15);max-height:88vh;overflow:auto}
+.sheet.open{transform:translate(-50%,0)}
+.sheet-grip{width:56px;height:7px;border-radius:99px;background:var(--line);margin:0 auto 14px}
+.sheet h3{font-size:1.7rem;text-transform:lowercase;margin-bottom:8px;padding-right:44px}
+.sheet p{color:var(--muted);font-weight:700;line-height:1.55;margin-bottom:14px}
+.sheet .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.sheet-actions{display:flex;gap:10px;align-items:stretch}
+.sheet-actions .btn{flex:1}
+.sheet-close{position:absolute;top:16px;right:16px;width:42px;height:42px;border-radius:50%;border:3px solid var(--line);background:#fff;font-weight:900;font-size:1.05rem;color:var(--muted);cursor:pointer}
+@media(max-width:520px){.node-row,.node-row.reveal.in{transform:translateX(calc(var(--x)*.48))}.node{width:84px;height:84px}.node-label{max-width:210px}.unit-banner img{width:58px;height:78px}}
+@media(prefers-reduced-motion:reduce){.sheet,.node{transition:none}}
 </style>
 </head>
 <body>
@@ -253,7 +297,7 @@ footer{margin-top:56px;background:var(--ink);color:#e9e2fb;border-top:6px solid 
   <section class="page-hero">
     <span class="eyebrow">★ exams · reading · grammar · toefl</span>
     <h1>exam <span class="g">&amp;</span> <span class="l">materials</span></h1>
-    <p class="lead">Serious practice, playful packaging. Filter by skill, press play, and share any quest with your class by link or QR code.</p>
+    <p class="lead">Serious practice, playful packaging. Follow the quest path, tap a node, and share any quest with your class by link or QR code.</p>
     <div class="stats" aria-label="Materials stats">
       <div class="stat"><b>24</b><span>materials here</span></div>
       <div class="stat"><b>1105+</b><span>questions</span></div>
@@ -273,321 +317,44 @@ footer{margin-top:56px;background:var(--ink);color:#e9e2fb;border-top:6px solid 
   </div>
   <p class="count-line" id="countLine" aria-live="polite">Showing all 24 materials — pick one and go!</p>
 
-  <section class="grid" id="cardGrid" aria-label="Exam and material quests">
-      <article class="card reveal" data-cats="exams reading">
-        <div class="card-cover cover-lime"><span class="ribbon ribbon-grape">new!</span><svg width="84" height="84" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 2.5 8 12 13l7.5-3.9V16h2V8z" fill="#6d28d9" stroke="#2e1065" stroke-width="1.4" stroke-linejoin="round"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5l-6 3.1z" fill="#fff" stroke="#2e1065" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
-        <div class="card-body">
-          <h3>academic reading exam</h3>
-          <p>A full seven-paragraph academic text — stated, unstated, implied and vocabulary in context. Timed, tracked, and seriously satisfying to finish.</p>
-          <div class="tags"><span class="tag tag-grape">Exams</span><span class="tag tag-grape">Reading</span><span class="tag tag-lime">30 questions</span></div>
-          <div class="quest-actions">
-            <a class="btn btn-lime btn-small" href="/play/academic-reading-exam">▶ play</a>
-            <button class="icon-btn share-btn" data-title="academic reading exam" data-slug="academic-reading-exam" aria-label="Share academic reading exam"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2" stroke="currentColor" stroke-width="2.2"/></svg></button>
-            <button class="icon-btn qr-btn" data-title="academic reading exam" data-slug="academic-reading-exam" aria-label="Show QR code for academic reading exam"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="13" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><path d="M14 14h3v3h-3zM20 20h1M14 20h2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-          </div>
-        </div>
-      </article>
-      <article class="card reveal" data-cats="exams grammar">
-        <div class="card-cover"><svg class="cover-art" viewBox="0 0 236 236" aria-hidden="true"><defs><radialGradient id="cvStr" cx="32%" cy="24%" r="88%"><stop offset="0%" stop-color="#3b1478"/><stop offset="72%" stop-color="#2e1065"/></radialGradient></defs><rect width="236" height="236" fill="url(#cvStr)"/><g fill="#8ee000"><circle cx="30" cy="34" r="5"/><circle cx="208" cy="42" r="6"/><circle cx="216" cy="176" r="5"/></g><g fill="#fff" opacity=".75"><circle cx="58" cy="58" r="3"/><circle cx="188" cy="86" r="3"/><circle cx="26" cy="120" r="3"/></g><path d="M62 216V104a56 56 0 0 1 112 0v112z" fill="#4c1d95" stroke="#2e1065" stroke-width="7"/><path d="M78 216V108a40 40 0 0 1 80 0v108z" fill="#6d28d9" stroke="#8ee000" stroke-width="5"/><path d="M118 68v148M78 130h80M78 172h80" stroke="#2e1065" stroke-width="5" opacity=".55"/><circle cx="140" cy="152" r="9" fill="#ffc800" stroke="#2e1065" stroke-width="5"/><ellipse cx="96" cy="92" rx="10" ry="22" fill="#fff" opacity=".28" transform="rotate(-14 96 92)"/><g><path d="M34 96l8 20h-16z" fill="#ffc800" stroke="#2e1065" stroke-width="4" stroke-linejoin="round"/><path d="M34 84c7 8 7 15 0 22-7-7-7-14 0-22z" fill="#ff9600" stroke="#2e1065" stroke-width="3.5" stroke-linejoin="round"/><rect x="29" y="116" width="10" height="26" rx="4" fill="#8ee000" stroke="#2e1065" stroke-width="4"/></g><g font-family="'Lilita One',cursive" text-anchor="middle"><g transform="rotate(-5 62 196)"><rect x="18" y="178" width="88" height="36" rx="12" fill="#8ee000" stroke="#2e1065" stroke-width="5"/><text x="62" y="203" font-size="20" fill="#2e1065">S + V + O</text></g><g transform="rotate(4 178 198)"><rect x="140" y="180" width="76" height="36" rx="12" fill="#fff" stroke="#2e1065" stroke-width="5"/><text x="178" y="205" font-size="20" fill="#6d28d9">____ ?</text></g></g></svg></div>
-        <div class="card-body">
-          <h3>dungeon game: toefl structure</h3>
-          <p>TOEFL-style sentence structure practice. Find the pattern, spot the error trap, and build exam-day confidence one question at a time.</p>
-          <div class="tags"><span class="tag tag-grape">Exams</span><span class="tag tag-grape">Grammar</span><span class="tag tag-lime">40 questions</span></div>
-          <div class="quest-actions">
-            <a class="btn btn-lime btn-small" href="/play/structure-test-1">▶ play</a>
-            <button class="icon-btn share-btn" data-title="dungeon game: toefl structure" data-slug="structure-test-1" aria-label="Share dungeon game: toefl structure"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2" stroke="currentColor" stroke-width="2.2"/></svg></button>
-            <button class="icon-btn qr-btn" data-title="dungeon game: toefl structure" data-slug="structure-test-1" aria-label="Show QR code for dungeon game: toefl structure"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="13" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><path d="M14 14h3v3h-3zM20 20h1M14 20h2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-          </div>
-        </div>
-      </article>
-      <article class="card reveal" data-cats="exams grammar">
-        <div class="card-cover"><svg class="cover-art" viewBox="0 0 236 236" aria-hidden="true"><defs><radialGradient id="cvB5" cx="32%" cy="24%" r="88%"><stop offset="0%" stop-color="#bef264"/><stop offset="72%" stop-color="#8ee000"/></radialGradient></defs><rect width="236" height="236" fill="url(#cvB5)"/><g fill="#6d28d9"><circle cx="32" cy="38" r="6"/><circle cx="206" cy="34" r="5"/><circle cx="214" cy="198" r="6"/></g><g fill="#fff" opacity=".85"><circle cx="66" cy="24" r="3.5"/><circle cx="180" cy="66" r="3.5"/><circle cx="28" cy="150" r="3.5"/></g><path d="M140 214V96a44 44 0 0 1 88 0v118z" fill="#4c1d95" stroke="#2e1065" stroke-width="6" transform="translate(-22 0)"/><path d="M132 214V100a32 32 0 0 1 64 0v114z" fill="#6d28d9" stroke="#d9f99d" stroke-width="4" transform="translate(-22 0)"/><circle cx="160" cy="158" r="7" fill="#ffc800" stroke="#2e1065" stroke-width="4"/><g transform="rotate(-7 92 122)"><rect x="34" y="42" width="116" height="158" rx="14" fill="#fff" stroke="#2e1065" stroke-width="6"/><rect x="34" y="42" width="116" height="34" rx="14" fill="#6d28d9"/><text x="92" y="67" text-anchor="middle" font-family="'Lilita One',cursive" font-size="21" fill="#fff">exam</text><g stroke="#c4b5fd" stroke-width="7" stroke-linecap="round"><path d="M52 98h80M52 120h64M52 142h80M52 164h48"/></g><path d="M52 184l8 8 16-18" fill="none" stroke="#6ab000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="58" cy="62" rx="8" ry="18" fill="#fff" opacity=".3" transform="rotate(-16 58 62)"/></g><g transform="translate(186 62)"><path d="M0-30 L9-10 L31-8 L14 6 L19 28 L0 15 L-19 28 L-14 6 L-31-8 L-9-10 Z" fill="#ffc800" stroke="#2e1065" stroke-width="5" stroke-linejoin="round"/><circle r="6" fill="#fff" opacity=".55" cx="-8" cy="-10"/></g></svg></div>
-        <div class="card-body">
-          <h3>dungeon — b5 week 1 exam</h3>
-          <p>The Week 1 exam as a dungeon run: open the right doors, answer under pressure, and escape with a score worth bragging about.</p>
-          <div class="tags"><span class="tag tag-grape">Exams</span><span class="tag tag-grape">Grammar</span><span class="tag tag-lime">Dungeon mode</span><span class="tag tag-plain">Timed</span></div>
-          <div class="quest-actions">
-            <a class="btn btn-lime btn-small" href="/play/dungeon-b5-week1-exam">▶ play</a>
-            <button class="icon-btn share-btn" data-title="dungeon — b5 week 1 exam" data-slug="dungeon-b5-week1-exam" aria-label="Share dungeon — b5 week 1 exam"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2" stroke="currentColor" stroke-width="2.2"/></svg></button>
-            <button class="icon-btn qr-btn" data-title="dungeon — b5 week 1 exam" data-slug="dungeon-b5-week1-exam" aria-label="Show QR code for dungeon — b5 week 1 exam"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="13" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><path d="M14 14h3v3h-3zM20 20h1M14 20h2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-          </div>
-        </div>
-      </article>
-      <article class="card reveal" data-cats="grammar">
-        <div class="card-cover cover-grape"><svg width="84" height="84" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#fff" stroke="#2e1065" stroke-width="1.6"/><path d="M12 7v5l3.5 2" stroke="#6d28d9" stroke-width="2.4" stroke-linecap="round"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2" stroke="#6ab000" stroke-width="2.2" stroke-linecap="round"/></svg></div>
-        <div class="card-body">
-          <h3>tense quest: 30-level test</h3>
-          <p>Thirty tense questions from easy to master level — present, past, perfect, conditionals, and beyond, with an explanation for every answer.</p>
-          <div class="tags"><span class="tag tag-grape">Grammar</span><span class="tag tag-lime">30 questions</span><span class="tag tag-plain">Levels</span></div>
-          <div class="quest-actions">
-            <a class="btn btn-lime btn-small" href="/play/tense-quest">▶ play</a>
-            <button class="icon-btn share-btn" data-title="tense quest: 30-level test" data-slug="tense-quest" aria-label="Share tense quest: 30-level test"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2" stroke="currentColor" stroke-width="2.2"/></svg></button>
-            <button class="icon-btn qr-btn" data-title="tense quest: 30-level test" data-slug="tense-quest" aria-label="Show QR code for tense quest: 30-level test"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="13" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><path d="M14 14h3v3h-3zM20 20h1M14 20h2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-          </div>
-        </div>
-      </article>
-      <article class="card reveal" data-cats="grammar">
-        <div class="card-cover cover-lime"><svg width="84" height="84" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="7" width="10" height="10" rx="3" fill="#fff" stroke="#2e1065" stroke-width="1.6"/><rect x="12" y="7" width="9" height="10" rx="3" fill="#8ee000" stroke="#2e1065" stroke-width="1.6"/><text x="8" y="14.5" text-anchor="middle" font-family="Lilita One,cursive" font-size="5.5" fill="#6d28d9">teach</text><text x="16.5" y="14.5" text-anchor="middle" font-family="Lilita One,cursive" font-size="5.5" fill="#2e1065">-er</text></svg></div>
-        <div class="card-body">
-          <h3>suffix match: word builder</h3>
-          <p>Match 30 base words to their noun and adjective suffix forms — happy to happiness, teach to teacher — across three rounds.</p>
-          <div class="tags"><span class="tag tag-grape">Grammar</span><span class="tag tag-grape">Vocabulary</span><span class="tag tag-lime">30 pairs</span></div>
-          <div class="quest-actions">
-            <a class="btn btn-lime btn-small" href="/play/suffix-match">▶ play</a>
-            <button class="icon-btn share-btn" data-title="suffix match: word builder" data-slug="suffix-match" aria-label="Share suffix match: word builder"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2" stroke="currentColor" stroke-width="2.2"/></svg></button>
-            <button class="icon-btn qr-btn" data-title="suffix match: word builder" data-slug="suffix-match" aria-label="Show QR code for suffix match: word builder"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="13" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><path d="M14 14h3v3h-3zM20 20h1M14 20h2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-          </div>
-        </div>
-      </article>
-      <article class="card reveal" data-cats="grammar">
-        <div class="card-cover cover-soft"><svg width="96" height="84" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="4" width="9" height="6" rx="3" fill="#fff" stroke="#2e1065" stroke-width="1.4"/><rect x="13" y="4" width="9" height="6" rx="3" fill="#6d28d9" stroke="#2e1065" stroke-width="1.4"/><rect x="6" y="13" width="12" height="6" rx="3" fill="#fff" stroke="#2e1065" stroke-width="1.4"/><text x="6.5" y="8.6" text-anchor="middle" font-family="Lilita One,cursive" font-size="4" fill="#6d28d9">what</text><text x="17.5" y="8.6" text-anchor="middle" font-family="Lilita One,cursive" font-size="4" fill="#fff">did</text><text x="12" y="17.6" text-anchor="middle" font-family="Lilita One,cursive" font-size="4" fill="#6d28d9">you do?</text></svg></div>
-        <div class="card-body">
-          <h3>question unjumble</h3>
-          <p>Tap the words in order and build 30 perfect questions — what, where, when, why, who, and how, in every tense.</p>
-          <div class="tags"><span class="tag tag-grape">Grammar</span><span class="tag tag-lime">30 questions</span><span class="tag tag-plain">Unjumble</span></div>
-          <div class="quest-actions">
-            <a class="btn btn-lime btn-small" href="/play/question-unjumble">▶ play</a>
-            <button class="icon-btn share-btn" data-title="question unjumble" data-slug="question-unjumble" aria-label="Share question unjumble"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2" stroke="currentColor" stroke-width="2.2"/></svg></button>
-            <button class="icon-btn qr-btn" data-title="question unjumble" data-slug="question-unjumble" aria-label="Show QR code for question unjumble"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="13" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><path d="M14 14h3v3h-3zM20 20h1M14 20h2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-          </div>
-        </div>
-      </article>
-      <article class="card reveal" data-cats="paraphrase reading">
-        <div class="card-cover cover-grape"><svg width="150" height="110" viewBox="0 0 150 110" aria-hidden="true"><circle cx="26" cy="24" r="7" fill="#8ee000" stroke="#2e1065" stroke-width="2.5"/><path d="M118 14l3.5 8 8 3.5-8 3.5L118 37l-3.5-8-8-3.5 8-3.5z" fill="#8ee000" stroke="#2e1065" stroke-width="2"/><text x="75" y="72" text-anchor="middle" font-family="Lilita One,cursive" font-size="34" fill="#fff">para</text></svg></div>
-        <div class="card-body">
-          <h3>paraphrase exercises</h3>
-          <p>Same meaning, different words — 25 paraphrase questions from warm-up to boss level. Find the one option that truly keeps the meaning.</p>
-          <div class="tags"><span class="tag tag-grape">Paraphrase</span><span class="tag tag-grape">Reading</span><span class="tag tag-lime">25 questions</span></div>
-          <div class="quest-actions">
-            <a class="btn btn-lime btn-small" href="/play/paraphrase-exercises-25">▶ play</a>
-            <button class="icon-btn share-btn" data-title="paraphrase exercises" data-url="/play/paraphrase-exercises-25" aria-label="Share paraphrase exercises"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2" stroke="currentColor" stroke-width="2.2"/></svg></button>
-            <button class="icon-btn qr-btn" data-title="paraphrase exercises" data-url="/play/paraphrase-exercises-25" aria-label="Show QR code for paraphrase exercises"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="13" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><path d="M14 14h3v3h-3zM20 20h1M14 20h2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-          </div>
-        </div>
-      </article>
-      <article class="card reveal" data-cats="paraphrase reading">
-        <div class="card-cover cover-lime"><svg width="150" height="110" viewBox="0 0 150 110" aria-hidden="true"><circle cx="26" cy="24" r="7" fill="#8ee000" stroke="#2e1065" stroke-width="2.5"/><path d="M118 14l3.5 8 8 3.5-8 3.5L118 37l-3.5-8-8-3.5 8-3.5z" fill="#8ee000" stroke="#2e1065" stroke-width="2"/><text x="75" y="72" text-anchor="middle" font-family="Lilita One,cursive" font-size="34" fill="#2e1065">para+</text></svg></div>
-        <div class="card-body">
-          <h3>paraphrase: level 4–5</h3>
-          <p>The hard ones — 25 advanced paraphrase questions with six options each. Watch the contrast, cause and comparison traps.</p>
-          <div class="tags"><span class="tag tag-grape">Paraphrase</span><span class="tag tag-grape">Reading</span><span class="tag tag-lime">25 questions</span></div>
-          <div class="quest-actions">
-            <a class="btn btn-lime btn-small" href="/play/paraphrase-level-4-5">▶ play</a>
-            <button class="icon-btn share-btn" data-title="paraphrase: level 4–5" data-url="/play/paraphrase-level-4-5" aria-label="Share paraphrase: level 4–5"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2" stroke="currentColor" stroke-width="2.2"/></svg></button>
-            <button class="icon-btn qr-btn" data-title="paraphrase: level 4–5" data-url="/play/paraphrase-level-4-5" aria-label="Show QR code for paraphrase: level 4–5"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="13" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><path d="M14 14h3v3h-3zM20 20h1M14 20h2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-          </div>
-        </div>
-      </article>
-      <article class="card reveal" data-cats="toefl listening">
-        <div class="card-cover cover-soft"><svg width="150" height="110" viewBox="0 0 150 110" aria-hidden="true"><circle cx="26" cy="24" r="7" fill="#8ee000" stroke="#2e1065" stroke-width="2.5"/><path d="M118 14l3.5 8 8 3.5-8 3.5L118 37l-3.5-8-8-3.5 8-3.5z" fill="#8ee000" stroke="#2e1065" stroke-width="2"/><text x="75" y="72" text-anchor="middle" font-family="Lilita One,cursive" font-size="34" fill="#6d28d9">listen</text></svg></div>
-        <div class="card-body">
-          <h3>toefl listening 20</h3>
-          <p>TOEFL-style short conversations with implied-meaning questions. Read each dialogue script, then choose what the speaker really means.</p>
-          <div class="tags"><span class="tag tag-grape">TOEFL</span><span class="tag tag-grape">Listening</span><span class="tag tag-lime">20 questions</span></div>
-          <div class="quest-actions">
-            <a class="btn btn-lime btn-small" href="/play/toefl-listening-20">▶ play</a>
-            <button class="icon-btn share-btn" data-title="toefl listening 20" data-url="/play/toefl-listening-20" aria-label="Share toefl listening 20"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2" stroke="currentColor" stroke-width="2.2"/></svg></button>
-            <button class="icon-btn qr-btn" data-title="toefl listening 20" data-url="/play/toefl-listening-20" aria-label="Show QR code for toefl listening 20"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="13" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><path d="M14 14h3v3h-3zM20 20h1M14 20h2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-          </div>
-        </div>
-      </article>
-      <article class="card reveal" data-cats="listening grammar">
-        <div class="card-cover cover-lime"><svg width="150" height="110" viewBox="0 0 150 110" aria-hidden="true"><circle cx="26" cy="24" r="7" fill="#8ee000" stroke="#2e1065" stroke-width="2.5"/><path d="M118 14l3.5 8 8 3.5-8 3.5L118 37l-3.5-8-8-3.5 8-3.5z" fill="#8ee000" stroke="#2e1065" stroke-width="2"/><text x="75" y="72" text-anchor="middle" font-family="Lilita One,cursive" font-size="34" fill="#2e1065">hear</text></svg></div>
-        <div class="card-body">
-          <h3>listening: present &amp; past</h3>
-          <p>40 everyday stories in simple present and simple past. Read each script and answer the detail question — who, where, when, why.</p>
-          <div class="tags"><span class="tag tag-grape">Listening</span><span class="tag tag-grape">Grammar</span><span class="tag tag-lime">40 questions</span></div>
-          <div class="quest-actions">
-            <a class="btn btn-lime btn-small" href="/play/listening-present-past-40">▶ play</a>
-            <button class="icon-btn share-btn" data-title="listening: present &amp; past" data-url="/play/listening-present-past-40" aria-label="Share listening: present &amp; past"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2" stroke="currentColor" stroke-width="2.2"/></svg></button>
-            <button class="icon-btn qr-btn" data-title="listening: present &amp; past" data-url="/play/listening-present-past-40" aria-label="Show QR code for listening: present &amp; past"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="13" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><path d="M14 14h3v3h-3zM20 20h1M14 20h2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-          </div>
-        </div>
-      </article>
-      <article class="card reveal" data-cats="listening grammar">
-        <div class="card-cover cover-grape"><svg width="150" height="110" viewBox="0 0 150 110" aria-hidden="true"><circle cx="26" cy="24" r="7" fill="#8ee000" stroke="#2e1065" stroke-width="2.5"/><path d="M118 14l3.5 8 8 3.5-8 3.5L118 37l-3.5-8-8-3.5 8-3.5z" fill="#8ee000" stroke="#2e1065" stroke-width="2"/><text x="75" y="72" text-anchor="middle" font-family="Lilita One,cursive" font-size="34" fill="#fff">hear 2</text></svg></div>
-        <div class="card-body">
-          <h3>listening: present &amp; past — set 2</h3>
-          <p>40 fresh stories, same mission: simple present routines and simple past events, one detail question each.</p>
-          <div class="tags"><span class="tag tag-grape">Listening</span><span class="tag tag-grape">Grammar</span><span class="tag tag-lime">40 questions</span></div>
-          <div class="quest-actions">
-            <a class="btn btn-lime btn-small" href="/play/listening-present-past-set-2">▶ play</a>
-            <button class="icon-btn share-btn" data-title="listening: present &amp; past — set 2" data-url="/play/listening-present-past-set-2" aria-label="Share listening: present &amp; past — set 2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2" stroke="currentColor" stroke-width="2.2"/></svg></button>
-            <button class="icon-btn qr-btn" data-title="listening: present &amp; past — set 2" data-url="/play/listening-present-past-set-2" aria-label="Show QR code for listening: present &amp; past — set 2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="13" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><path d="M14 14h3v3h-3zM20 20h1M14 20h2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-          </div>
-        </div>
-      </article>
-      <article class="card reveal" data-cats="toefl grammar exams">
-        <div class="card-cover cover-grape"><svg width="150" height="110" viewBox="0 0 150 110" aria-hidden="true"><circle cx="26" cy="24" r="7" fill="#8ee000" stroke="#2e1065" stroke-width="2.5"/><path d="M118 14l3.5 8 8 3.5-8 3.5L118 37l-3.5-8-8-3.5 8-3.5z" fill="#8ee000" stroke="#2e1065" stroke-width="2"/><text x="75" y="72" text-anchor="middle" font-family="Lilita One,cursive" font-size="34" fill="#fff">200</text></svg></div>
-        <div class="card-body">
-          <h3>structure 200: ets style</h3>
-          <p>200 TOEFL ITP-style structure questions in five sets of 40 — sentence completion and error analysis, easy to hard.</p>
-          <div class="tags"><span class="tag tag-grape">TOEFL</span><span class="tag tag-grape">Grammar</span><span class="tag tag-grape">Exams</span><span class="tag tag-lime">200 questions</span></div>
-          <div class="quest-actions">
-            <a class="btn btn-lime btn-small" href="/play/structure-200">▶ play</a>
-            <button class="icon-btn share-btn" data-title="structure 200: ets style" data-url="/play/structure-200" aria-label="Share structure 200: ets style"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2" stroke="currentColor" stroke-width="2.2"/></svg></button>
-            <button class="icon-btn qr-btn" data-title="structure 200: ets style" data-url="/play/structure-200" aria-label="Show QR code for structure 200: ets style"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="13" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><path d="M14 14h3v3h-3zM20 20h1M14 20h2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-          </div>
-        </div>
-      </article>
-      <article class="card reveal" data-cats="toefl grammar exams">
-        <div class="card-cover cover-lime"><svg width="150" height="110" viewBox="0 0 150 110" aria-hidden="true"><circle cx="26" cy="24" r="7" fill="#8ee000" stroke="#2e1065" stroke-width="2.5"/><path d="M118 14l3.5 8 8 3.5-8 3.5L118 37l-3.5-8-8-3.5 8-3.5z" fill="#8ee000" stroke="#2e1065" stroke-width="2"/><text x="75" y="72" text-anchor="middle" font-family="Lilita One,cursive" font-size="34" fill="#2e1065">test</text></svg></div>
-        <div class="card-body">
-          <h3>toefl structure test 40</h3>
-          <p>A full 40-question TOEFL structure test: 15 sentence completions and 25 error-analysis items, just like the real section.</p>
-          <div class="tags"><span class="tag tag-grape">TOEFL</span><span class="tag tag-grape">Grammar</span><span class="tag tag-grape">Exams</span><span class="tag tag-lime">40 questions</span></div>
-          <div class="quest-actions">
-            <a class="btn btn-lime btn-small" href="/play/toefl-structure-test-40">▶ play</a>
-            <button class="icon-btn share-btn" data-title="toefl structure test 40" data-url="/play/toefl-structure-test-40" aria-label="Share toefl structure test 40"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2" stroke="currentColor" stroke-width="2.2"/></svg></button>
-            <button class="icon-btn qr-btn" data-title="toefl structure test 40" data-url="/play/toefl-structure-test-40" aria-label="Show QR code for toefl structure test 40"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="13" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><path d="M14 14h3v3h-3zM20 20h1M14 20h2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-          </div>
-        </div>
-      </article>
-      <article class="card reveal" data-cats="toefl grammar">
-        <div class="card-cover cover-soft"><svg width="150" height="110" viewBox="0 0 150 110" aria-hidden="true"><circle cx="26" cy="24" r="7" fill="#8ee000" stroke="#2e1065" stroke-width="2.5"/><path d="M118 14l3.5 8 8 3.5-8 3.5L118 37l-3.5-8-8-3.5 8-3.5z" fill="#8ee000" stroke="#2e1065" stroke-width="2"/><text x="75" y="72" text-anchor="middle" font-family="Lilita One,cursive" font-size="34" fill="#6d28d9">fix it</text></svg></div>
-        <div class="card-body">
-          <h3>toefl structure: fill &amp; error</h3>
-          <p>40 more structure items mixing fill-in-the-blank completions with spot-the-error analysis.</p>
-          <div class="tags"><span class="tag tag-grape">TOEFL</span><span class="tag tag-grape">Grammar</span><span class="tag tag-lime">40 questions</span></div>
-          <div class="quest-actions">
-            <a class="btn btn-lime btn-small" href="/play/toefl-structure-fill-error-40">▶ play</a>
-            <button class="icon-btn share-btn" data-title="toefl structure: fill &amp; error" data-url="/play/toefl-structure-fill-error-40" aria-label="Share toefl structure: fill &amp; error"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2" stroke="currentColor" stroke-width="2.2"/></svg></button>
-            <button class="icon-btn qr-btn" data-title="toefl structure: fill &amp; error" data-url="/play/toefl-structure-fill-error-40" aria-label="Show QR code for toefl structure: fill &amp; error"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="13" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><path d="M14 14h3v3h-3zM20 20h1M14 20h2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-          </div>
-        </div>
-      </article>
-      <article class="card reveal" data-cats="toefl grammar">
-        <div class="card-cover cover-grape"><svg width="150" height="110" viewBox="0 0 150 110" aria-hidden="true"><circle cx="26" cy="24" r="7" fill="#8ee000" stroke="#2e1065" stroke-width="2.5"/><path d="M118 14l3.5 8 8 3.5-8 3.5L118 37l-3.5-8-8-3.5 8-3.5z" fill="#8ee000" stroke="#2e1065" stroke-width="2"/><text x="75" y="72" text-anchor="middle" font-family="Lilita One,cursive" font-size="34" fill="#fff">drill</text></svg></div>
-        <div class="card-body">
-          <h3>toefl structure practice</h3>
-          <p>40 practice questions on parallelism, inversion, reduced clauses and more — with an explanation for every answer.</p>
-          <div class="tags"><span class="tag tag-grape">TOEFL</span><span class="tag tag-grape">Grammar</span><span class="tag tag-lime">40 questions</span></div>
-          <div class="quest-actions">
-            <a class="btn btn-lime btn-small" href="/play/toefl-structure-practice-40">▶ play</a>
-            <button class="icon-btn share-btn" data-title="toefl structure practice" data-url="/play/toefl-structure-practice-40" aria-label="Share toefl structure practice"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2" stroke="currentColor" stroke-width="2.2"/></svg></button>
-            <button class="icon-btn qr-btn" data-title="toefl structure practice" data-url="/play/toefl-structure-practice-40" aria-label="Show QR code for toefl structure practice"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="13" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><path d="M14 14h3v3h-3zM20 20h1M14 20h2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-          </div>
-        </div>
-      </article>
-      <article class="card reveal" data-cats="paraphrase reading">
-        <div class="card-cover cover-soft"><svg width="150" height="110" viewBox="0 0 150 110" aria-hidden="true"><circle cx="26" cy="24" r="7" fill="#8ee000" stroke="#2e1065" stroke-width="2.5"/><path d="M118 14l3.5 8 8 3.5-8 3.5L118 37l-3.5-8-8-3.5 8-3.5z" fill="#8ee000" stroke="#2e1065" stroke-width="2"/><text x="75" y="72" text-anchor="middle" font-family="Lilita One,cursive" font-size="34" fill="#6d28d9">pdf</text></svg></div>
-        <div class="card-body">
-          <h3>paraphrasing for reading (pdf)</h3>
-          <p>Printable pack: 25 paraphrase questions, easy to hard. Four options reuse the original words but change the meaning — find the true paraphrase.</p>
-          <div class="tags"><span class="tag tag-grape">Paraphrase</span><span class="tag tag-grape">Reading</span><span class="tag tag-lime">25 questions</span><span class="tag tag-lime">PDF</span></div>
-          <div class="quest-actions">
-            <a class="btn btn-lime btn-small" href="/materials/paraphrasing-for-reading-25.pdf">open pdf</a>
-            <button class="icon-btn share-btn" data-title="paraphrasing for reading (pdf)" data-url="/materials/paraphrasing-for-reading-25.pdf" aria-label="Share paraphrasing for reading (pdf)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2" stroke="currentColor" stroke-width="2.2"/></svg></button>
-            <button class="icon-btn qr-btn" data-title="paraphrasing for reading (pdf)" data-url="/materials/paraphrasing-for-reading-25.pdf" aria-label="Show QR code for paraphrasing for reading (pdf)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="13" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><path d="M14 14h3v3h-3zM20 20h1M14 20h2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-          </div>
-        </div>
-      </article>
-      <article class="card reveal" data-cats="reading paraphrase">
-        <div class="card-cover cover-grape"><svg width="150" height="110" viewBox="0 0 150 110" aria-hidden="true"><circle cx="26" cy="24" r="7" fill="#8ee000" stroke="#2e1065" stroke-width="2.5"/><path d="M118 14l3.5 8 8 3.5-8 3.5L118 37l-3.5-8-8-3.5 8-3.5z" fill="#8ee000" stroke="#2e1065" stroke-width="2"/><text x="75" y="72" text-anchor="middle" font-family="Lilita One,cursive" font-size="34" fill="#fff">read</text></svg></div>
-        <div class="card-body">
-          <h3>reading in the text (pdf)</h3>
-          <p>Five reading texts, ten questions each — choose the option that paraphrases the text and dodge the familiar-word traps.</p>
-          <div class="tags"><span class="tag tag-grape">Reading</span><span class="tag tag-grape">Paraphrase</span><span class="tag tag-lime">50 questions</span><span class="tag tag-lime">PDF</span></div>
-          <div class="quest-actions">
-            <a class="btn btn-lime btn-small" href="/materials/reading-in-the-text.pdf">open pdf</a>
-            <button class="icon-btn share-btn" data-title="reading in the text (pdf)" data-url="/materials/reading-in-the-text.pdf" aria-label="Share reading in the text (pdf)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2" stroke="currentColor" stroke-width="2.2"/></svg></button>
-            <button class="icon-btn qr-btn" data-title="reading in the text (pdf)" data-url="/materials/reading-in-the-text.pdf" aria-label="Show QR code for reading in the text (pdf)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="13" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><path d="M14 14h3v3h-3zM20 20h1M14 20h2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-          </div>
-        </div>
-      </article>
-      <article class="card reveal" data-cats="paraphrase reading">
-        <div class="card-cover cover-lime"><svg width="150" height="110" viewBox="0 0 150 110" aria-hidden="true"><circle cx="26" cy="24" r="7" fill="#8ee000" stroke="#2e1065" stroke-width="2.5"/><path d="M118 14l3.5 8 8 3.5-8 3.5L118 37l-3.5-8-8-3.5 8-3.5z" fill="#8ee000" stroke="#2e1065" stroke-width="2"/><text x="75" y="72" text-anchor="middle" font-family="Lilita One,cursive" font-size="34" fill="#2e1065">ielts</text></svg></div>
-        <div class="card-body">
-          <h3>paraphrase reading completion (pdf)</h3>
-          <p>IELTS-style sentence and summary completion across four academic texts — learn how examiners hide answers inside different words.</p>
-          <div class="tags"><span class="tag tag-grape">Paraphrase</span><span class="tag tag-grape">Reading</span><span class="tag tag-lime">40 questions</span><span class="tag tag-lime">PDF</span></div>
-          <div class="quest-actions">
-            <a class="btn btn-lime btn-small" href="/materials/paraphrase-reading-completion.pdf">open pdf</a>
-            <button class="icon-btn share-btn" data-title="paraphrase reading completion (pdf)" data-url="/materials/paraphrase-reading-completion.pdf" aria-label="Share paraphrase reading completion (pdf)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2" stroke="currentColor" stroke-width="2.2"/></svg></button>
-            <button class="icon-btn qr-btn" data-title="paraphrase reading completion (pdf)" data-url="/materials/paraphrase-reading-completion.pdf" aria-label="Show QR code for paraphrase reading completion (pdf)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="13" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><path d="M14 14h3v3h-3zM20 20h1M14 20h2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-          </div>
-        </div>
-      </article>
-      <article class="card reveal" data-cats="paraphrase reading">
-        <div class="card-cover cover-soft"><svg width="150" height="110" viewBox="0 0 150 110" aria-hidden="true"><circle cx="26" cy="24" r="7" fill="#8ee000" stroke="#2e1065" stroke-width="2.5"/><path d="M118 14l3.5 8 8 3.5-8 3.5L118 37l-3.5-8-8-3.5 8-3.5z" fill="#8ee000" stroke="#2e1065" stroke-width="2"/><text x="75" y="72" text-anchor="middle" font-family="Lilita One,cursive" font-size="34" fill="#6d28d9">fill</text></svg></div>
-        <div class="card-body">
-          <h3>sentence completion: paraphrase (pdf)</h3>
-          <p>Complete each sentence with no more than two words from the passage — the sentences paraphrase the text, so hunt the meaning, not the words.</p>
-          <div class="tags"><span class="tag tag-grape">Paraphrase</span><span class="tag tag-grape">Reading</span><span class="tag tag-lime">10 questions</span><span class="tag tag-lime">PDF</span></div>
-          <div class="quest-actions">
-            <a class="btn btn-lime btn-small" href="/materials/sentence-completion-paraphrase.pdf">open pdf</a>
-            <button class="icon-btn share-btn" data-title="sentence completion: paraphrase (pdf)" data-url="/materials/sentence-completion-paraphrase.pdf" aria-label="Share sentence completion: paraphrase (pdf)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2" stroke="currentColor" stroke-width="2.2"/></svg></button>
-            <button class="icon-btn qr-btn" data-title="sentence completion: paraphrase (pdf)" data-url="/materials/sentence-completion-paraphrase.pdf" aria-label="Show QR code for sentence completion: paraphrase (pdf)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="13" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><path d="M14 14h3v3h-3zM20 20h1M14 20h2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-          </div>
-        </div>
-      </article>
-      <article class="card reveal" data-cats="reading">
-        <div class="card-cover cover-grape"><svg width="150" height="110" viewBox="0 0 150 110" aria-hidden="true"><circle cx="26" cy="24" r="7" fill="#8ee000" stroke="#2e1065" stroke-width="2.5"/><path d="M118 14l3.5 8 8 3.5-8 3.5L118 37l-3.5-8-8-3.5 8-3.5z" fill="#8ee000" stroke="#2e1065" stroke-width="2"/><text x="75" y="72" text-anchor="middle" font-family="Lilita One,cursive" font-size="34" fill="#fff">clues</text></svg></div>
-        <div class="card-body">
-          <h3>reading between the lines (pdf)</h3>
-          <p>Three academic passages, 30 stated and unstated questions. Prove three options from the text — the unproven one is your answer.</p>
-          <div class="tags"><span class="tag tag-grape">Reading</span><span class="tag tag-lime">30 questions</span><span class="tag tag-lime">PDF</span></div>
-          <div class="quest-actions">
-            <a class="btn btn-lime btn-small" href="/materials/reading-between-the-lines.pdf">open pdf</a>
-            <button class="icon-btn share-btn" data-title="reading between the lines (pdf)" data-url="/materials/reading-between-the-lines.pdf" aria-label="Share reading between the lines (pdf)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2" stroke="currentColor" stroke-width="2.2"/></svg></button>
-            <button class="icon-btn qr-btn" data-title="reading between the lines (pdf)" data-url="/materials/reading-between-the-lines.pdf" aria-label="Show QR code for reading between the lines (pdf)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="13" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><path d="M14 14h3v3h-3zM20 20h1M14 20h2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-          </div>
-        </div>
-      </article>
-      <article class="card reveal" data-cats="reading">
-        <div class="card-cover cover-lime"><svg width="150" height="110" viewBox="0 0 150 110" aria-hidden="true"><circle cx="26" cy="24" r="7" fill="#8ee000" stroke="#2e1065" stroke-width="2.5"/><path d="M118 14l3.5 8 8 3.5-8 3.5L118 37l-3.5-8-8-3.5 8-3.5z" fill="#8ee000" stroke="#2e1065" stroke-width="2"/><text x="75" y="72" text-anchor="middle" font-family="Lilita One,cursive" font-size="34" fill="#2e1065">signals</text></svg></div>
-        <div class="card-body">
-          <h3>signals in the noise (pdf)</h3>
-          <p>Echo chambers, hidden biases and the arrow of time — 15 stated and 15 unstated questions on harder academic texts.</p>
-          <div class="tags"><span class="tag tag-grape">Reading</span><span class="tag tag-lime">30 questions</span><span class="tag tag-lime">PDF</span></div>
-          <div class="quest-actions">
-            <a class="btn btn-lime btn-small" href="/materials/signals-in-the-noise.pdf">open pdf</a>
-            <button class="icon-btn share-btn" data-title="signals in the noise (pdf)" data-url="/materials/signals-in-the-noise.pdf" aria-label="Share signals in the noise (pdf)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2" stroke="currentColor" stroke-width="2.2"/></svg></button>
-            <button class="icon-btn qr-btn" data-title="signals in the noise (pdf)" data-url="/materials/signals-in-the-noise.pdf" aria-label="Show QR code for signals in the noise (pdf)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="13" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><path d="M14 14h3v3h-3zM20 20h1M14 20h2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-          </div>
-        </div>
-      </article>
-      <article class="card reveal" data-cats="vocabulary reading">
-        <div class="card-cover cover-soft"><svg width="150" height="110" viewBox="0 0 150 110" aria-hidden="true"><circle cx="26" cy="24" r="7" fill="#8ee000" stroke="#2e1065" stroke-width="2.5"/><path d="M118 14l3.5 8 8 3.5-8 3.5L118 37l-3.5-8-8-3.5 8-3.5z" fill="#8ee000" stroke="#2e1065" stroke-width="2"/><text x="75" y="72" text-anchor="middle" font-family="Lilita One,cursive" font-size="34" fill="#6d28d9">words</text></svg></div>
-        <div class="card-body">
-          <h3>same word, different world (pdf)</h3>
-          <p>Vocabulary in context: 20 short texts, 60 questions. Familiar words with hidden meanings, difficult words with close synonyms.</p>
-          <div class="tags"><span class="tag tag-grape">Vocabulary</span><span class="tag tag-grape">Reading</span><span class="tag tag-lime">60 questions</span><span class="tag tag-lime">PDF</span></div>
-          <div class="quest-actions">
-            <a class="btn btn-lime btn-small" href="/materials/same-word-different-world.pdf">open pdf</a>
-            <button class="icon-btn share-btn" data-title="same word, different world (pdf)" data-url="/materials/same-word-different-world.pdf" aria-label="Share same word, different world (pdf)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2" stroke="currentColor" stroke-width="2.2"/></svg></button>
-            <button class="icon-btn qr-btn" data-title="same word, different world (pdf)" data-url="/materials/same-word-different-world.pdf" aria-label="Show QR code for same word, different world (pdf)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="13" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><path d="M14 14h3v3h-3zM20 20h1M14 20h2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-          </div>
-        </div>
-      </article>
-      <article class="card reveal" data-cats="reading vocabulary">
-        <div class="card-cover cover-grape"><svg width="150" height="110" viewBox="0 0 150 110" aria-hidden="true"><circle cx="26" cy="24" r="7" fill="#8ee000" stroke="#2e1065" stroke-width="2.5"/><path d="M118 14l3.5 8 8 3.5-8 3.5L118 37l-3.5-8-8-3.5 8-3.5z" fill="#8ee000" stroke="#2e1065" stroke-width="2"/><text x="75" y="72" text-anchor="middle" font-family="Lilita One,cursive" font-size="34" fill="#fff">implied</text></svg></div>
-        <div class="card-body">
-          <h3>the word that gives it away (pdf)</h3>
-          <p>30 implied-meaning mysteries across three levels. Every passage hides its answer inside one loaded clue word — find it.</p>
-          <div class="tags"><span class="tag tag-grape">Reading</span><span class="tag tag-grape">Vocabulary</span><span class="tag tag-lime">30 questions</span><span class="tag tag-lime">PDF</span></div>
-          <div class="quest-actions">
-            <a class="btn btn-lime btn-small" href="/materials/the-word-that-gives-it-away.pdf">open pdf</a>
-            <button class="icon-btn share-btn" data-title="the word that gives it away (pdf)" data-url="/materials/the-word-that-gives-it-away.pdf" aria-label="Share the word that gives it away (pdf)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2" stroke="currentColor" stroke-width="2.2"/></svg></button>
-            <button class="icon-btn qr-btn" data-title="the word that gives it away (pdf)" data-url="/materials/the-word-that-gives-it-away.pdf" aria-label="Show QR code for the word that gives it away (pdf)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="13" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><path d="M14 14h3v3h-3zM20 20h1M14 20h2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-          </div>
-        </div>
-      </article>
-      <article class="card reveal" data-cats="toefl grammar">
-        <div class="card-cover cover-lime"><svg width="150" height="110" viewBox="0 0 150 110" aria-hidden="true"><circle cx="26" cy="24" r="7" fill="#8ee000" stroke="#2e1065" stroke-width="2.5"/><path d="M118 14l3.5 8 8 3.5-8 3.5L118 37l-3.5-8-8-3.5 8-3.5z" fill="#8ee000" stroke="#2e1065" stroke-width="2"/><text x="75" y="72" text-anchor="middle" font-family="Lilita One,cursive" font-size="34" fill="#2e1065">print</text></svg></div>
-        <div class="card-body">
-          <h3>structure 200: print pack (pdf)</h3>
-          <p>The printable companion to Structure 200 — all 200 ETS-style questions as a clean PDF for class or homework.</p>
-          <div class="tags"><span class="tag tag-grape">TOEFL</span><span class="tag tag-grape">Grammar</span><span class="tag tag-lime">200 questions</span><span class="tag tag-lime">PDF</span></div>
-          <div class="quest-actions">
-            <a class="btn btn-lime btn-small" href="/materials/structure-200-print.pdf">open pdf</a>
-            <button class="icon-btn share-btn" data-title="structure 200: print pack (pdf)" data-url="/materials/structure-200-print.pdf" aria-label="Share structure 200: print pack (pdf)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2" stroke="currentColor" stroke-width="2.2"/></svg></button>
-            <button class="icon-btn qr-btn" data-title="structure 200: print pack (pdf)" data-url="/materials/structure-200-print.pdf" aria-label="Show QR code for structure 200: print pack (pdf)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="13" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><path d="M14 14h3v3h-3zM20 20h1M14 20h2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-          </div>
-        </div>
-      </article>
-  </section>
-
+  <section class="path-wrap" id="cardGrid" aria-label="Exam and material quest path">
+<div class="path-section" data-section="0"><div class="unit-banner banner-lime"><div><span class="unit-kicker">quest path</span><h2>unit 1 · exams &amp; dungeon runs</h2></div><img src="/assets/hero/battle.webp" alt="" loading="lazy" width="120" height="160"></div><div class="path-track">
+<div class="node-row reveal" data-cats="exams reading" style="--x:0px"><a class="node node-lime" href="/play/academic-reading-exam" data-title="academic reading exam" data-desc="A full seven-paragraph academic text — stated, unstated, implied and vocabulary in context. Timed, tracked, and seriously satisfying to finish." data-badges="Exams|Reading|30 questions" data-playlabel="▶ play" data-slug="academic-reading-exam" aria-label="academic reading exam — open details"><span class="node-gloss"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 8 12 13l7.5-3.9V16h2V8z" fill="currentColor"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5l-6 3.1z" fill="#fff" opacity=".85"/></svg><span class="node-star"></span></a><button class="node-label" type="button" data-node-label aria-label="academic reading exam — open details"><strong>academic reading exam</strong><span>30 questions</span></button></div>
+<div class="node-row reveal" data-cats="exams grammar" style="--x:-64px"><a class="node node-grape" href="/play/structure-test-1" data-title="dungeon game: toefl structure" data-desc="TOEFL-style sentence structure practice. Find the pattern, spot the error trap, and build exam-day confidence one question at a time." data-badges="Exams|Grammar|40 questions" data-playlabel="▶ play" data-slug="structure-test-1" aria-label="dungeon game: toefl structure — open details"><span class="node-gloss"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V11a6 6 0 0 1 12 0v10h-3V11a3 3 0 0 0-6 0v10z" fill="currentColor"/><circle cx="15.5" cy="15" r="1.4" fill="#ffc800"/></svg><span class="node-star"></span></a><button class="node-label" type="button" data-node-label aria-label="dungeon game: toefl structure — open details"><strong>dungeon game: toefl structure</strong><span>40 questions</span></button></div>
+<div class="node-row reveal" data-cats="exams grammar" style="--x:-104px"><a class="node node-amber" href="/play/dungeon-b5-week1-exam" data-title="dungeon — b5 week 1 exam" data-desc="The Week 1 exam as a dungeon run: open the right doors, answer under pressure, and escape with a score worth bragging about." data-badges="Exams|Grammar|Dungeon mode|Timed" data-playlabel="▶ play" data-slug="dungeon-b5-week1-exam" aria-label="dungeon — b5 week 1 exam — open details"><span class="node-gloss"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V11a6 6 0 0 1 12 0v10h-3V11a3 3 0 0 0-6 0v10z" fill="currentColor"/><circle cx="15.5" cy="15" r="1.4" fill="#ffc800"/></svg><span class="node-star"></span></a><button class="node-label" type="button" data-node-label aria-label="dungeon — b5 week 1 exam — open details"><strong>dungeon — b5 week 1 exam</strong><span>Timed</span></button></div>
+</div></div>
+<div class="path-section" data-section="1"><div class="unit-banner banner-grape"><div><span class="unit-kicker">quest path</span><h2>unit 2 · grammar games</h2></div><img src="/assets/hero/grammar.webp" alt="" loading="lazy" width="120" height="160"></div><div class="path-track">
+<div class="node-row reveal" data-cats="grammar" style="--x:0px"><a class="node node-teal" href="/play/tense-quest" data-title="tense quest: 30-level test" data-desc="Thirty tense questions from easy to master level — present, past, perfect, conditionals, and beyond, with an explanation for every answer." data-badges="Grammar|30 questions|Levels" data-playlabel="▶ play" data-slug="tense-quest" aria-label="tense quest: 30-level test — open details"><span class="node-gloss"></span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#fff"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span class="node-star"></span></a><button class="node-label" type="button" data-node-label aria-label="tense quest: 30-level test — open details"><strong>tense quest: 30-level test</strong><span>30 questions</span></button></div>
+<div class="node-row reveal" data-cats="grammar" style="--x:-64px"><a class="node node-berry" href="/play/suffix-match" data-title="suffix match: word builder" data-desc="Match 30 base words to their noun and adjective suffix forms — happy to happiness, teach to teacher — across three rounds." data-badges="Grammar|Vocabulary|30 pairs" data-playlabel="▶ play" data-slug="suffix-match" aria-label="suffix match: word builder — open details"><span class="node-gloss"></span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="10" height="10" rx="3" fill="#fff"/><rect x="12" y="7" width="9" height="10" rx="3" fill="currentColor"/></svg><span class="node-star"></span></a><button class="node-label" type="button" data-node-label aria-label="suffix match: word builder — open details"><strong>suffix match: word builder</strong><span>30 pairs</span></button></div>
+<div class="node-row reveal" data-cats="grammar" style="--x:-104px"><a class="node node-lime" href="/play/question-unjumble" data-title="question unjumble" data-desc="Tap the words in order and build 30 perfect questions — what, where, when, why, who, and how, in every tense." data-badges="Grammar|30 questions|Unjumble" data-playlabel="▶ play" data-slug="question-unjumble" aria-label="question unjumble — open details"><span class="node-gloss"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4.6 2.3c-.9.5-1.6 1-1.6 2.2" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="12" cy="17.5" r="1.6" fill="#fff"/></svg><span class="node-star"></span></a><button class="node-label" type="button" data-node-label aria-label="question unjumble — open details"><strong>question unjumble</strong><span>30 questions</span></button></div>
+</div></div>
+<div class="path-section" data-section="2"><div class="unit-banner banner-amber"><div><span class="unit-kicker">quest path</span><h2>unit 3 · paraphrase lab</h2></div><img src="/assets/hero/reading.webp" alt="" loading="lazy" width="120" height="160"></div><div class="path-track">
+<div class="node-row reveal" data-cats="paraphrase reading" style="--x:0px"><a class="node node-grape" href="/play/paraphrase-exercises-25" data-title="paraphrase exercises" data-desc="Same meaning, different words — 25 paraphrase questions from warm-up to boss level. Find the one option that truly keeps the meaning." data-badges="Paraphrase|Reading|25 questions" data-playlabel="▶ play" data-url="/play/paraphrase-exercises-25" aria-label="paraphrase exercises — open details"><span class="node-gloss"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="node-star"></span></a><button class="node-label" type="button" data-node-label aria-label="paraphrase exercises — open details"><strong>paraphrase exercises</strong><span>25 questions</span></button></div>
+<div class="node-row reveal" data-cats="paraphrase reading" style="--x:-64px"><a class="node node-amber" href="/play/paraphrase-level-4-5" data-title="paraphrase: level 4–5" data-desc="The hard ones — 25 advanced paraphrase questions with six options each. Watch the contrast, cause and comparison traps." data-badges="Paraphrase|Reading|25 questions" data-playlabel="▶ play" data-url="/play/paraphrase-level-4-5" aria-label="paraphrase: level 4–5 — open details"><span class="node-gloss"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="node-star"></span></a><button class="node-label" type="button" data-node-label aria-label="paraphrase: level 4–5 — open details"><strong>paraphrase: level 4–5</strong><span>25 questions</span></button></div>
+</div></div>
+<div class="path-section" data-section="3"><div class="unit-banner banner-teal"><div><span class="unit-kicker">quest path</span><h2>unit 4 · listening quests</h2></div><img src="/assets/hero/listening.webp" alt="" loading="lazy" width="120" height="160"></div><div class="path-track">
+<div class="node-row reveal" data-cats="toefl listening" style="--x:0px"><a class="node node-lime" href="/play/toefl-listening-20" data-title="toefl listening 20" data-desc="TOEFL-style short conversations with implied-meaning questions. Read each dialogue script, then choose what the speaker really means." data-badges="TOEFL|Listening|20 questions" data-playlabel="▶ play" data-url="/play/toefl-listening-20" aria-label="toefl listening 20 — open details"><span class="node-gloss"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-2a8 8 0 0 1 16 0v2" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/><rect x="3" y="14" width="5" height="7" rx="2.5" fill="#fff"/><rect x="16" y="14" width="5" height="7" rx="2.5" fill="#fff"/></svg><span class="node-star"></span></a><button class="node-label" type="button" data-node-label aria-label="toefl listening 20 — open details"><strong>toefl listening 20</strong><span>20 questions</span></button></div>
+<div class="node-row reveal" data-cats="listening grammar" style="--x:-64px"><a class="node node-grape" href="/play/listening-present-past-40" data-title="listening: present &amp; past" data-desc="40 everyday stories in simple present and simple past. Read each script and answer the detail question — who, where, when, why." data-badges="Listening|Grammar|40 questions" data-playlabel="▶ play" data-url="/play/listening-present-past-40" aria-label="listening: present &amp; past — open details"><span class="node-gloss"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-2a8 8 0 0 1 16 0v2" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/><rect x="3" y="14" width="5" height="7" rx="2.5" fill="#fff"/><rect x="16" y="14" width="5" height="7" rx="2.5" fill="#fff"/></svg><span class="node-star"></span></a><button class="node-label" type="button" data-node-label aria-label="listening: present &amp; past — open details"><strong>listening: present &amp; past</strong><span>40 questions</span></button></div>
+<div class="node-row reveal" data-cats="listening grammar" style="--x:-104px"><a class="node node-amber" href="/play/listening-present-past-set-2" data-title="listening: present &amp; past — set 2" data-desc="40 fresh stories, same mission: simple present routines and simple past events, one detail question each." data-badges="Listening|Grammar|40 questions" data-playlabel="▶ play" data-url="/play/listening-present-past-set-2" aria-label="listening: present &amp; past — set 2 — open details"><span class="node-gloss"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-2a8 8 0 0 1 16 0v2" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/><rect x="3" y="14" width="5" height="7" rx="2.5" fill="#fff"/><rect x="16" y="14" width="5" height="7" rx="2.5" fill="#fff"/></svg><span class="node-star"></span></a><button class="node-label" type="button" data-node-label aria-label="listening: present &amp; past — set 2 — open details"><strong>listening: present &amp; past — set 2</strong><span>40 questions</span></button></div>
+</div></div>
+<div class="path-section" data-section="4"><div class="unit-banner banner-berry"><div><span class="unit-kicker">quest path</span><h2>unit 5 · toefl structure arena</h2></div><img src="/assets/hero/structure.webp" alt="" loading="lazy" width="120" height="160"></div><div class="path-track">
+<div class="node-row reveal" data-cats="toefl grammar exams" style="--x:0px"><a class="node node-teal" href="/play/structure-200" data-title="structure 200: ets style" data-desc="200 TOEFL ITP-style structure questions in five sets of 40 — sentence completion and error analysis, easy to hard." data-badges="TOEFL|Grammar|Exams|200 questions" data-playlabel="▶ play" data-url="/play/structure-200" aria-label="structure 200: ets style — open details"><span class="node-gloss"></span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#fff"/><circle cx="12" cy="12" r="5.5" fill="currentColor"/><circle cx="12" cy="12" r="2.2" fill="#ffc800"/></svg><span class="node-star"></span></a><button class="node-label" type="button" data-node-label aria-label="structure 200: ets style — open details"><strong>structure 200: ets style</strong><span>200 questions</span></button></div>
+<div class="node-row reveal" data-cats="toefl grammar exams" style="--x:-64px"><a class="node node-berry" href="/play/toefl-structure-test-40" data-title="toefl structure test 40" data-desc="A full 40-question TOEFL structure test: 15 sentence completions and 25 error-analysis items, just like the real section." data-badges="TOEFL|Grammar|Exams|40 questions" data-playlabel="▶ play" data-url="/play/toefl-structure-test-40" aria-label="toefl structure test 40 — open details"><span class="node-gloss"></span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#fff"/><circle cx="12" cy="12" r="5.5" fill="currentColor"/><circle cx="12" cy="12" r="2.2" fill="#ffc800"/></svg><span class="node-star"></span></a><button class="node-label" type="button" data-node-label aria-label="toefl structure test 40 — open details"><strong>toefl structure test 40</strong><span>40 questions</span></button></div>
+<div class="node-row reveal" data-cats="toefl grammar" style="--x:-104px"><a class="node node-lime" href="/play/toefl-structure-fill-error-40" data-title="toefl structure: fill &amp; error" data-desc="40 more structure items mixing fill-in-the-blank completions with spot-the-error analysis." data-badges="TOEFL|Grammar|40 questions" data-playlabel="▶ play" data-url="/play/toefl-structure-fill-error-40" aria-label="toefl structure: fill &amp; error — open details"><span class="node-gloss"></span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#fff"/><circle cx="12" cy="12" r="5.5" fill="currentColor"/><circle cx="12" cy="12" r="2.2" fill="#ffc800"/></svg><span class="node-star"></span></a><button class="node-label" type="button" data-node-label aria-label="toefl structure: fill &amp; error — open details"><strong>toefl structure: fill &amp; error</strong><span>40 questions</span></button></div>
+<div class="node-row reveal" data-cats="toefl grammar" style="--x:-64px"><a class="node node-grape" href="/play/toefl-structure-practice-40" data-title="toefl structure practice" data-desc="40 practice questions on parallelism, inversion, reduced clauses and more — with an explanation for every answer." data-badges="TOEFL|Grammar|40 questions" data-playlabel="▶ play" data-url="/play/toefl-structure-practice-40" aria-label="toefl structure practice — open details"><span class="node-gloss"></span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#fff"/><circle cx="12" cy="12" r="5.5" fill="currentColor"/><circle cx="12" cy="12" r="2.2" fill="#ffc800"/></svg><span class="node-star"></span></a><button class="node-label" type="button" data-node-label aria-label="toefl structure practice — open details"><strong>toefl structure practice</strong><span>40 questions</span></button></div>
+</div></div>
+<div class="path-section" data-section="5"><div class="unit-banner banner-lime"><div><span class="unit-kicker">quest path</span><h2>unit 6 · pdf library</h2></div><img src="/assets/hero/writing.webp" alt="" loading="lazy" width="120" height="160"></div><div class="path-track">
+<div class="node-row reveal" data-cats="paraphrase reading" style="--x:0px"><a class="node node-amber" href="/materials/paraphrasing-for-reading-25.pdf" data-title="paraphrasing for reading (pdf)" data-desc="Printable pack: 25 paraphrase questions, easy to hard. Four options reuse the original words but change the meaning — find the true paraphrase." data-badges="Paraphrase|Reading|25 questions|PDF" data-playlabel="open pdf" data-url="/materials/paraphrasing-for-reading-25.pdf" aria-label="paraphrasing for reading (pdf) — open details"><span class="node-gloss"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z" fill="#fff"/><path d="M14 3v4h4" fill="currentColor"/><path d="M9.5 12h5M9.5 15.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="node-star"></span></a><button class="node-label" type="button" data-node-label aria-label="paraphrasing for reading (pdf) — open details"><strong>paraphrasing for reading (pdf)</strong><span>25 questions</span></button></div>
+<div class="node-row reveal" data-cats="reading paraphrase" style="--x:-64px"><a class="node node-lime" href="/materials/reading-in-the-text.pdf" data-title="reading in the text (pdf)" data-desc="Five reading texts, ten questions each — choose the option that paraphrases the text and dodge the familiar-word traps." data-badges="Reading|Paraphrase|50 questions|PDF" data-playlabel="open pdf" data-url="/materials/reading-in-the-text.pdf" aria-label="reading in the text (pdf) — open details"><span class="node-gloss"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z" fill="#fff"/><path d="M14 3v4h4" fill="currentColor"/><path d="M9.5 12h5M9.5 15.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="node-star"></span></a><button class="node-label" type="button" data-node-label aria-label="reading in the text (pdf) — open details"><strong>reading in the text (pdf)</strong><span>50 questions</span></button></div>
+<div class="node-row reveal" data-cats="paraphrase reading" style="--x:-104px"><a class="node node-grape" href="/materials/paraphrase-reading-completion.pdf" data-title="paraphrase reading completion (pdf)" data-desc="IELTS-style sentence and summary completion across four academic texts — learn how examiners hide answers inside different words." data-badges="Paraphrase|Reading|40 questions|PDF" data-playlabel="open pdf" data-url="/materials/paraphrase-reading-completion.pdf" aria-label="paraphrase reading completion (pdf) — open details"><span class="node-gloss"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z" fill="#fff"/><path d="M14 3v4h4" fill="currentColor"/><path d="M9.5 12h5M9.5 15.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="node-star"></span></a><button class="node-label" type="button" data-node-label aria-label="paraphrase reading completion (pdf) — open details"><strong>paraphrase reading completion (pdf)</strong><span>40 questions</span></button></div>
+<div class="node-row reveal" data-cats="paraphrase reading" style="--x:-64px"><a class="node node-amber" href="/materials/sentence-completion-paraphrase.pdf" data-title="sentence completion: paraphrase (pdf)" data-desc="Complete each sentence with no more than two words from the passage — the sentences paraphrase the text, so hunt the meaning, not the words." data-badges="Paraphrase|Reading|10 questions|PDF" data-playlabel="open pdf" data-url="/materials/sentence-completion-paraphrase.pdf" aria-label="sentence completion: paraphrase (pdf) — open details"><span class="node-gloss"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z" fill="#fff"/><path d="M14 3v4h4" fill="currentColor"/><path d="M9.5 12h5M9.5 15.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="node-star"></span></a><button class="node-label" type="button" data-node-label aria-label="sentence completion: paraphrase (pdf) — open details"><strong>sentence completion: paraphrase (pdf)</strong><span>10 questions</span></button></div>
+<div class="node-row reveal" data-cats="reading" style="--x:0px"><a class="node node-teal" href="/materials/reading-between-the-lines.pdf" data-title="reading between the lines (pdf)" data-desc="Three academic passages, 30 stated and unstated questions. Prove three options from the text — the unproven one is your answer." data-badges="Reading|30 questions|PDF" data-playlabel="open pdf" data-url="/materials/reading-between-the-lines.pdf" aria-label="reading between the lines (pdf) — open details"><span class="node-gloss"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z" fill="#fff"/><path d="M14 3v4h4" fill="currentColor"/><path d="M9.5 12h5M9.5 15.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="node-star"></span></a><button class="node-label" type="button" data-node-label aria-label="reading between the lines (pdf) — open details"><strong>reading between the lines (pdf)</strong><span>30 questions</span></button></div>
+<div class="node-row reveal" data-cats="reading" style="--x:64px"><a class="node node-berry" href="/materials/signals-in-the-noise.pdf" data-title="signals in the noise (pdf)" data-desc="Echo chambers, hidden biases and the arrow of time — 15 stated and 15 unstated questions on harder academic texts." data-badges="Reading|30 questions|PDF" data-playlabel="open pdf" data-url="/materials/signals-in-the-noise.pdf" aria-label="signals in the noise (pdf) — open details"><span class="node-gloss"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z" fill="#fff"/><path d="M14 3v4h4" fill="currentColor"/><path d="M9.5 12h5M9.5 15.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="node-star"></span></a><button class="node-label" type="button" data-node-label aria-label="signals in the noise (pdf) — open details"><strong>signals in the noise (pdf)</strong><span>30 questions</span></button></div>
+<div class="node-row reveal" data-cats="vocabulary reading" style="--x:104px"><a class="node node-lime" href="/materials/same-word-different-world.pdf" data-title="same word, different world (pdf)" data-desc="Vocabulary in context: 20 short texts, 60 questions. Familiar words with hidden meanings, difficult words with close synonyms." data-badges="Vocabulary|Reading|60 questions|PDF" data-playlabel="open pdf" data-url="/materials/same-word-different-world.pdf" aria-label="same word, different world (pdf) — open details"><span class="node-gloss"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z" fill="#fff"/><path d="M14 3v4h4" fill="currentColor"/><path d="M9.5 12h5M9.5 15.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="node-star"></span></a><button class="node-label" type="button" data-node-label aria-label="same word, different world (pdf) — open details"><strong>same word, different world (pdf)</strong><span>60 questions</span></button></div>
+<div class="node-row reveal" data-cats="reading vocabulary" style="--x:64px"><a class="node node-grape" href="/materials/the-word-that-gives-it-away.pdf" data-title="the word that gives it away (pdf)" data-desc="30 implied-meaning mysteries across three levels. Every passage hides its answer inside one loaded clue word — find it." data-badges="Reading|Vocabulary|30 questions|PDF" data-playlabel="open pdf" data-url="/materials/the-word-that-gives-it-away.pdf" aria-label="the word that gives it away (pdf) — open details"><span class="node-gloss"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z" fill="#fff"/><path d="M14 3v4h4" fill="currentColor"/><path d="M9.5 12h5M9.5 15.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="node-star"></span></a><button class="node-label" type="button" data-node-label aria-label="the word that gives it away (pdf) — open details"><strong>the word that gives it away (pdf)</strong><span>30 questions</span></button></div>
+<div class="node-row reveal" data-cats="toefl grammar" style="--x:0px"><a class="node node-amber" href="/materials/structure-200-print.pdf" data-title="structure 200: print pack (pdf)" data-desc="The printable companion to Structure 200 — all 200 ETS-style questions as a clean PDF for class or homework." data-badges="TOEFL|Grammar|200 questions|PDF" data-playlabel="open pdf" data-url="/materials/structure-200-print.pdf" aria-label="structure 200: print pack (pdf) — open details"><span class="node-gloss"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z" fill="#fff"/><path d="M14 3v4h4" fill="currentColor"/><path d="M9.5 12h5M9.5 15.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="node-star"></span></a><button class="node-label" type="button" data-node-label aria-label="structure 200: print pack (pdf) — open details"><strong>structure 200: print pack (pdf)</strong><span>200 questions</span></button></div>
+</div></div>
+</section>
   <div class="empty" id="emptyState">
     <h3>nothing here… yet!</h3>
     <p>Try another filter — a quest is waiting for you somewhere.</p>
@@ -623,6 +390,20 @@ footer{margin-top:56px;background:var(--ink);color:#e9e2fb;border-top:6px solid 
   <div class="foot-base">al-ternative learning · play &amp; learn english!</div>
 </footer>
 
+
+<div class="sheet-back" id="sheetBack"></div>
+<div class="sheet" id="detailSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true">
+  <div class="sheet-grip"></div>
+  <button class="sheet-close" id="sheetClose" aria-label="Close details">✕</button>
+  <h3 id="sheetTitle"></h3>
+  <p id="sheetDesc"></p>
+  <div class="tags" id="sheetTags"></div>
+  <div class="sheet-actions">
+    <a class="btn btn-lime" id="sheetPlay" href="/play/academic-reading-exam">▶ play</a>
+    <button class="icon-btn share-btn" id="sheetShare" data-title="" aria-label="Share link"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2" stroke="currentColor" stroke-width="2.2"/></svg></button>
+    <button class="icon-btn qr-btn" id="sheetQr" data-title="" aria-label="Show QR code"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="13" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><path d="M14 14h3v3h-3zM20 20h1M14 20h2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  </div>
+</div>
 <div class="modal-back" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
   <div class="modal">
     <h3 id="qrTitle">scan to play!</h3>
@@ -693,9 +474,57 @@ footer{margin-top:56px;background:var(--ink);color:#e9e2fb;border-top:6px solid 
     if (e.key === "Escape" && modal.classList.contains("open")) closeQr();
   });
 
+
+  /* node detail sheet */
+  var sheet = document.getElementById("detailSheet");
+  var sheetBack = document.getElementById("sheetBack");
+  var sheetLastFocus = null;
+  function openSheet(node){
+    document.getElementById("sheetTitle").textContent = node.getAttribute("data-title");
+    document.getElementById("sheetDesc").textContent = node.getAttribute("data-desc");
+    var tags = document.getElementById("sheetTags"); tags.innerHTML = "";
+    (node.getAttribute("data-badges") || "").split("|").forEach(function(b, i){
+      if(!b) return;
+      var sp = document.createElement("span");
+      sp.className = "tag" + (i === 0 ? " tag-grape" : (i === 2 ? " tag-lime" : ""));
+      sp.textContent = b; tags.appendChild(sp);
+    });
+    var play = document.getElementById("sheetPlay");
+    play.setAttribute("href", node.getAttribute("href"));
+    play.textContent = node.getAttribute("data-playlabel") || "▶ play";
+    ["sheetShare","sheetQr"].forEach(function(id){
+      var btn = document.getElementById(id);
+      btn.setAttribute("data-title", node.getAttribute("data-title"));
+      if(node.getAttribute("data-slug")){ btn.setAttribute("data-slug", node.getAttribute("data-slug")); btn.removeAttribute("data-url"); }
+      else { btn.setAttribute("data-url", node.getAttribute("data-url")); btn.removeAttribute("data-slug"); }
+    });
+    sheetLastFocus = document.activeElement;
+    sheetBack.classList.add("open"); sheet.classList.add("open");
+    sheet.setAttribute("aria-hidden","false");
+    document.getElementById("sheetClose").focus();
+  }
+  function closeSheet(){
+    sheetBack.classList.remove("open"); sheet.classList.remove("open");
+    sheet.setAttribute("aria-hidden","true");
+    if(sheetLastFocus) sheetLastFocus.focus();
+  }
+  document.querySelectorAll(".node").forEach(function(node){
+    node.addEventListener("click", function(e){ e.preventDefault(); openSheet(node); });
+  });
+  document.querySelectorAll("[data-node-label]").forEach(function(label){
+    label.addEventListener("click", function(){
+      openSheet(label.parentElement.querySelector(".node"));
+    });
+  });
+  document.getElementById("sheetClose").addEventListener("click", closeSheet);
+  sheetBack.addEventListener("click", closeSheet);
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && sheet.classList.contains("open") && !modal.classList.contains("open")) closeSheet();
+  });
+
   /* filters */
   var filterBtns = document.querySelectorAll(".filter-btn");
-  var cards = document.querySelectorAll("#cardGrid .card");
+  var cards = document.querySelectorAll("#cardGrid .node-row");
   var countLine = document.getElementById("countLine");
   var emptyState = document.getElementById("emptyState");
   var labels = { all:"all", exams:"Exams", reading:"Reading", grammar:"Grammar", paraphrase:"Paraphrase", toefl:"TOEFL", vocabulary:"Vocabulary", listening:"Listening" };
@@ -711,6 +540,15 @@ footer{margin-top:56px;background:var(--ink);color:#e9e2fb;border-top:6px solid 
       var on = b.getAttribute("data-filter") === name;
       b.classList.toggle("active", on);
       b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    document.querySelectorAll(".path-section").forEach(function(sec){
+      var any = false;
+      sec.querySelectorAll(".node-row").forEach(function(r){ if(!r.classList.contains("hide")) any = true; });
+      sec.classList.toggle("hide", !any);
+      var offs = [0,-64,-104,-64,0,64,104,64], vi = 0;
+      sec.querySelectorAll(".node-row").forEach(function(r){
+        if(!r.classList.contains("hide")){ r.style.setProperty("--x", offs[vi % 8] + "px"); vi++; }
+      });
     });
     emptyState.classList.toggle("show", shown === 0);
     countLine.textContent = name === "all"
