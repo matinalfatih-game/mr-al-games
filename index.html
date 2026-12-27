@@ -104,18 +104,8 @@ button{font-family:inherit;cursor:pointer}
 .skill-card{position:relative;display:flex;flex-direction:column;background:#fff;border:3px solid var(--line);border-radius:26px;box-shadow:var(--shadow);overflow:hidden;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
 .skill-card:hover{transform:translateY(-5px) rotate(-.6deg);border-color:var(--grape-mid);box-shadow:0 8px 0 var(--grape-soft)}
 .skill-card:nth-child(even):hover{transform:translateY(-5px) rotate(.6deg)}
-.skill-media{line-height:0;background:linear-gradient(160deg,#efe9ff,#e4d7ff)}
-.skill-media img{width:100%;height:auto;aspect-ratio:280/373;object-fit:contain;display:block}
-.skill-card:nth-child(1) .skill-media{background:linear-gradient(160deg,#efe9ff,#dccbff)}
-.skill-card:nth-child(2) .skill-media{background:linear-gradient(160deg,#eefbd8,#d9f7ae)}
-.skill-card:nth-child(3) .skill-media{background:linear-gradient(160deg,#f3e8ff,#e9d5ff)}
-.skill-card:nth-child(4) .skill-media{background:linear-gradient(160deg,#e0fbf3,#b8f1de)}
-.skill-card:nth-child(5) .skill-media{background:linear-gradient(160deg,#fff3d6,#ffe3a3)}
-.skill-card:nth-child(6) .skill-media{background:linear-gradient(160deg,#e8f0ff,#c7dbff)}
-.skill-card:nth-child(7) .skill-media{background:linear-gradient(160deg,#ffe9f3,#ffc9e0)}
-.skill-card:nth-child(8) .skill-media{background:linear-gradient(160deg,#e6fbe9,#bdefc6)}
-.skill-card:nth-child(9) .skill-media{background:linear-gradient(160deg,#efe9ff,#d3f8c9)}
-.skill-card:nth-child(10) .skill-media{background:linear-gradient(160deg,#f3e0ff,#ffd6c2)}
+.skill-media{line-height:0;background:#fff}
+.skill-media video{width:100%;height:auto;aspect-ratio:360/480;object-fit:contain;display:block;background:#fff}
 .skill-body{padding:2px 14px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px;flex:1}
 .skill-body h3{font-size:1.28rem;color:var(--ink)}
 .skill-body p{color:var(--muted);font-weight:800;font-size:.86rem;line-height:1.35;flex:1}
@@ -322,52 +312,52 @@ footer{margin-top:56px;background:var(--ink);color:#e9e2fb;border-top:6px solid 
     <div class="skill-grid">
       <a class="skill-card" href="/exam-materials" aria-label="Reading — stated, unstated, implied">
         <span class="skill-badge badge-grape">read it!</span>
-        <span class="skill-media"><img loading="lazy" src="/assets/hero/reading-alpha.webp" alt="Mr. Al — Reading" width="280" height="373"></span>
+        <span class="skill-media"><video class="hero-loop" muted loop playsinline preload="none" poster="/assets/hero/reading.webp" aria-label="Mr. Al animated"><source data-src="/assets/hero/reading.webm" type="video/webm"><source data-src="/assets/hero/reading.mp4" type="video/mp4"></video></span>
         <span class="skill-body"><h3>Reading</h3><p>stated, unstated, implied</p><span class="skill-go">▶ play</span></span>
       </a>
       <a class="skill-card" href="/play/talk-to-neighbor" aria-label="Listening — hear it, catch it">
         <span class="skill-badge badge-lime">listen!</span>
-        <span class="skill-media"><img loading="lazy" src="/assets/hero/listening-alpha.webp" alt="Mr. Al — Listening" width="280" height="373"></span>
+        <span class="skill-media"><video class="hero-loop" muted loop playsinline preload="none" poster="/assets/hero/listening.webp" aria-label="Mr. Al animated"><source data-src="/assets/hero/listening.webm" type="video/webm"><source data-src="/assets/hero/listening.mp4" type="video/mp4"></video></span>
         <span class="skill-body"><h3>Listening</h3><p>hear it, catch it</p><span class="skill-go">▶ play</span></span>
       </a>
       <a class="skill-card" href="/play/tense-quest" aria-label="Grammar — tenses under control">
         <span class="skill-badge badge-grape">level up!</span>
-        <span class="skill-media"><img loading="lazy" src="/assets/hero/grammar-alpha.webp" alt="Mr. Al — Grammar" width="280" height="373"></span>
+        <span class="skill-media"><video class="hero-loop" muted loop playsinline preload="none" poster="/assets/hero/grammar.webp" aria-label="Mr. Al animated"><source data-src="/assets/hero/grammar.webm" type="video/webm"><source data-src="/assets/hero/grammar.mp4" type="video/mp4"></video></span>
         <span class="skill-body"><h3>Grammar</h3><p>tenses under control</p><span class="skill-go">▶ play</span></span>
       </a>
       <a class="skill-card" href="/exam-materials" aria-label="Pronunciation — say it clearly">
         <span class="skill-badge badge-lime">say it!</span>
-        <span class="skill-media"><img loading="lazy" src="/assets/hero/pronunciation-alpha.webp" alt="Mr. Al — Pronunciation" width="280" height="373"></span>
+        <span class="skill-media"><video class="hero-loop" muted loop playsinline preload="none" poster="/assets/hero/pronunciation.webp" aria-label="Mr. Al animated"><source data-src="/assets/hero/pronunciation.webm" type="video/webm"><source data-src="/assets/hero/pronunciation.mp4" type="video/mp4"></video></span>
         <span class="skill-body"><h3>Pronunciation</h3><p>say it clearly</p><span class="skill-go">▶ play</span></span>
       </a>
       <a class="skill-card" href="/play/suffix-match" aria-label="Vocabulary — words that stick">
         <span class="skill-badge badge-grape">new words!</span>
-        <span class="skill-media"><img loading="lazy" src="/assets/hero/vocabulary-alpha.webp" alt="Mr. Al — Vocabulary" width="280" height="373"></span>
+        <span class="skill-media"><video class="hero-loop" muted loop playsinline preload="none" poster="/assets/hero/vocabulary.webp" aria-label="Mr. Al animated"><source data-src="/assets/hero/vocabulary.webm" type="video/webm"><source data-src="/assets/hero/vocabulary.mp4" type="video/mp4"></video></span>
         <span class="skill-body"><h3>Vocabulary</h3><p>words that stick</p><span class="skill-go">▶ play</span></span>
       </a>
       <a class="skill-card" href="/play/structure-test-1" aria-label="Structure — build strong sentences">
         <span class="skill-badge badge-lime">build it!</span>
-        <span class="skill-media"><img loading="lazy" src="/assets/hero/structure-alpha.webp" alt="Mr. Al — Structure" width="280" height="373"></span>
+        <span class="skill-media"><video class="hero-loop" muted loop playsinline preload="none" poster="/assets/hero/structure.webp" aria-label="Mr. Al animated"><source data-src="/assets/hero/structure.webm" type="video/webm"><source data-src="/assets/hero/structure.mp4" type="video/mp4"></video></span>
         <span class="skill-body"><h3>Structure</h3><p>build strong sentences</p><span class="skill-go">▶ play</span></span>
       </a>
       <a class="skill-card" href="/exam-materials" aria-label="Writing — from idea to paragraph">
         <span class="skill-badge badge-grape">write it!</span>
-        <span class="skill-media"><img loading="lazy" src="/assets/hero/writing-alpha.webp" alt="Mr. Al — Writing" width="280" height="373"></span>
+        <span class="skill-media"><video class="hero-loop" muted loop playsinline preload="none" poster="/assets/hero/writing.webp" aria-label="Mr. Al animated"><source data-src="/assets/hero/writing.webm" type="video/webm"><source data-src="/assets/hero/writing.mp4" type="video/mp4"></video></span>
         <span class="skill-body"><h3>Writing</h3><p>from idea to paragraph</p><span class="skill-go">▶ play</span></span>
       </a>
       <a class="skill-card" href="/play/talk-to-neighbor" aria-label="Speaking — talk with confidence">
         <span class="skill-badge badge-lime">talk!</span>
-        <span class="skill-media"><img loading="lazy" src="/assets/hero/speaking-alpha.webp" alt="Mr. Al — Speaking" width="280" height="373"></span>
+        <span class="skill-media"><video class="hero-loop" muted loop playsinline preload="none" poster="/assets/hero/speaking.webp" aria-label="Mr. Al animated"><source data-src="/assets/hero/speaking.webm" type="video/webm"><source data-src="/assets/hero/speaking.mp4" type="video/mp4"></video></span>
         <span class="skill-body"><h3>Speaking</h3><p>talk with confidence</p><span class="skill-go">▶ play</span></span>
       </a>
       <a class="skill-card" href="/play/talk-to-neighbor" aria-label="Co-op — win together">
         <span class="skill-badge badge-grape">team up!</span>
-        <span class="skill-media"><img loading="lazy" src="/assets/hero/coop-alpha.webp" alt="Mr. Al — Co-op" width="280" height="373"></span>
+        <span class="skill-media"><video class="hero-loop" muted loop playsinline preload="none" poster="/assets/hero/coop.webp" aria-label="Mr. Al animated"><source data-src="/assets/hero/coop.webm" type="video/webm"><source data-src="/assets/hero/coop.mp4" type="video/mp4"></video></span>
         <span class="skill-body"><h3>Co-op</h3><p>win together</p><span class="skill-go">▶ play</span></span>
       </a>
       <a class="skill-card" href="/play/talk-to-neighbor" aria-label="Battle — fastest brain wins">
         <span class="skill-badge badge-lime">versus!</span>
-        <span class="skill-media"><img loading="lazy" src="/assets/hero/battle-alpha.webp" alt="Mr. Al — Battle" width="280" height="373"></span>
+        <span class="skill-media"><video class="hero-loop" muted loop playsinline preload="none" poster="/assets/hero/battle.webp" aria-label="Mr. Al animated"><source data-src="/assets/hero/battle.webm" type="video/webm"><source data-src="/assets/hero/battle.mp4" type="video/mp4"></video></span>
         <span class="skill-body"><h3>Battle</h3><p>fastest brain wins</p><span class="skill-go">▶ play</span></span>
       </a>
     </div>
@@ -711,6 +701,17 @@ footer{margin-top:56px;background:var(--ink);color:#e9e2fb;border-top:6px solid 
     document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
   }
 
+})();
+</script>
+<script>
+(function(){
+  var vids=document.querySelectorAll('.skill-media video.hero-loop');
+  if(!vids.length)return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return; // poster only
+  function load(v){if(v.dataset.loaded)return;v.dataset.loaded='1';v.querySelectorAll('source[data-src]').forEach(function(src){src.src=src.dataset.src;});v.load();}
+  if(!('IntersectionObserver' in window)){vids.forEach(function(v){load(v);v.play().catch(function(){});});return;}
+  var io=new IntersectionObserver(function(entries){entries.forEach(function(e){var v=e.target;if(e.isIntersecting){load(v);v.play().catch(function(){});}else{v.pause();}});},{rootMargin:'240px 0px',threshold:0.01});
+  vids.forEach(function(v){io.observe(v);});
 })();
 </script>
 </body>
